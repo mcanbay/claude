@@ -475,6 +475,8 @@ def dxf_yaz(r: dict, path: Path):
 
 def olculer(r):
     """Planda gösterilecek ölçü çizgileri, yerel çerçevede (p, q, metin)."""
+    if "olculer" in r:
+        return r["olculer"]
     out = []
     blk = r["bloklar"]
     for s in ("bati", "dogu"):
@@ -621,13 +623,13 @@ def svg_yaz(r: dict, path: Path) -> str:
     yb = r["yol"].bounds
     rcx = sum(r["rx"]) / 2
     gD = sorted([b_["geom"] for b_ in r["bloklar"] if b_["sutun"] == "dogu"], key=lambda g: g.bounds[1])[3]
-    s.append(text("YAYA VE ACİL DURUM YOLU", (rcx, (gD.bounds[1] + gD.bounds[3]) / 2 + 4), 1.3, "etiket2", aci_ek=90))
+    s.append(text("YAYA VE ACİL DURUM YOLU", r.get("yol_etiket", (rcx, (gD.bounds[1] + gD.bounds[3]) / 2 + 4)), 1.3, "etiket2", aci_ek=90))
     gy = dikey_aralik(r["P"], *r["rx"])[0]
     s.append(text("GİRİŞ", (rcx, gy - 3.0), 2.0, "giris"))
     rc = r["rampa"].centroid
-    s.append(text("RAMPA ↓", (rc.x, rc.y), 1.4, "etiket", aci_ek=90))
+    s.append(text("RAMPA ↓", (rc.x, rc.y), 1.4, "etiket", aci_ek=r.get("rampa_aci", 90)))
     gC = sorted([b_["geom"] for b_ in r["bloklar"] if b_["sutun"] == "bati"], key=lambda g: g.bounds[1])[1]
-    s.append(text("KAPALI OTOPARK (−1)", ((r["zx"][0] + r["zx"][1]) / 2, (gC.bounds[1] + gC.bounds[3]) / 2), 1.3, "etiket3", aci_ek=90))
+    s.append(text("KAPALI OTOPARK (−1)", (r.get("garaj_etiket_x", (r["zx"][0] + r["zx"][1]) / 2), (gC.bounds[1] + gC.bounds[3]) / 2), 1.3, "etiket3", aci_ek=90))
     oc_ = r["oyun"].centroid
     if not r["oyun"].is_empty:
         s.append(text("OYUN ALANI", (oc_.x, oc_.y), 1.5, "etiket"))
@@ -699,12 +701,15 @@ def png_yaz(r: dict, path: Path):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
     r = hesapla()
-    dxf_yaz(r, OUT / "vaziyet_plani.dxf")
-    svg_yaz(r, OUT / "vaziyet_plani.svg")
-    png_yaz(r, OUT / "vaziyet_plani.png")
+    cikti_yaz(r, OUT)
 
+
+def cikti_yaz(r: dict, out: Path):
+    out.mkdir(parents=True, exist_ok=True)
+    dxf_yaz(r, out / "vaziyet_plani.dxf")
+    svg_yaz(r, out / "vaziyet_plani.svg")
+    png_yaz(r, out / "vaziyet_plani.png")
     T = r["tmye"]
     ozet = {
         "parsel": {
@@ -733,7 +738,7 @@ def main():
                     for b in r["bloklar"]],
         "kontroller": [{"madde": m, "uygun": bool(ok)} for m, ok in r["kontroller"]],
     }
-    (OUT / "ozet.json").write_text(json.dumps(ozet, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "ozet.json").write_text(json.dumps(ozet, ensure_ascii=False, indent=2), encoding="utf-8")
     for m, ok in r["kontroller"]:
         print(("✔" if ok else "✘"), m)
     print(f"Konut: {r['a']:.2f} x {r['b']:.2f} m = {r['F']:.2f} m² taban, {r['F'] * KAT:.2f} m² brüt;"

@@ -22,6 +22,18 @@
 - Giriş güneyde. Batı sırasının güneyinde havuz, oyun alanı, 3 misafir cebi ve güvenlik kulübesi var.
 - Özel bahçeler, her konuta en yakın zemin paylaştırılarak çizildi (Voronoi).
 
+## Seçenek B: şaşırtmalı avlu düzeni (`vaziyet_b.py`, önerilen)
+
+Aynı villa, aynı imar hesabı ve aynı doğu sırası; farklı oturma şekli. Pocket neighborhood (ortak avlu çevresinde toplanan konutlar) ve woonerf (yayaya ayrılmış, kıvrılan paylaşımlı sokak) örneklerinden esinlenildi.
+
+- Batı sırası yarım adım kaydırıldı: her blok karşısında bir blok aralığı görüyor, iki sıra satranç tahtası gibi oturuyor.
+- Orta şeritteki 4 m yaya ve itfaiye yolu zikzak çiziyor; her bloğun önünden uzaklaşarak 5,77 m'ye kadar ön bahçe bırakıyor.
+- Batıdaki bir blok arası 12 m'ye açıldı: havuz (9 × 4,5 m) ve oyun alanlı avlu.
+- Araçlar batı sokağından 22,4 m'lik rampayla kapalı otoparka iniyor (41 yer); sitenin yüzeyinde araç yok.
+- En küçük özel bahçe 57,0 m², ortalama 88,8 m² (A'da 60,8 / 84,5 m²).
+
+Çıktılar `cikti/B/` klasöründe. `python sayfa_olustur.py` iki seçeneği tek sayfada karşılaştırır.
+
 ## Varsayımlar ve teyit edilmesi gerekenler
 
 - Ada 169'un yalnızca bu iki parselden oluştuğu ve dört yandan yola cepheli olduğu varsayıldı. Bu nedenle tüm cephelerde **5 m çekme** alındı.
@@ -35,8 +47,9 @@
 
 ```bash
 pip install shapely ezdxf pyproj matplotlib
-python vaziyet.py         # cikti/ altına DXF, SVG, PNG ve ozet.json yazar
-python sayfa_olustur.py   # cikti/vaziyet.html sunum sayfasını üretir
+python vaziyet.py         # Seçenek A: cikti/ altına DXF, SVG, PNG ve ozet.json yazar
+python vaziyet_b.py       # Seçenek B: cikti/B/ altına aynı çıktıları yazar
+python sayfa_olustur.py   # cikti/vaziyet.html: iki seçenekli sunum sayfası
 ```
 
 `vaziyet.py` başındaki parametreler (çekme, bloklar arası mesafe, yol ve otopark ölçüleri, emsal/TAKS) değiştirilerek yerleşim yeniden hesaplanabilir. Betik konut ölçüsünü ve yerleşim açısını kendisi arar, sonra çekme, bloklar arası mesafe, TAKS, emsal ve otopark kontrollerini yazdırır.

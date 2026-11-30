@@ -1,0 +1,22556 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1024
+  9
+$ACADMAINTVER
+ 70
+6
+  9
+$DWGCODEPAGE
+  3
+ANSI_1252
+  9
+$LASTSAVEDBY
+  1
+ezdxf
+  9
+$INSBASE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$EXTMIN
+ 10
+1e+20
+ 20
+1e+20
+ 30
+1e+20
+  9
+$EXTMAX
+ 10
+-1e+20
+ 20
+-1e+20
+ 30
+-1e+20
+  9
+$LIMMIN
+ 10
+0.0
+ 20
+0.0
+  9
+$LIMMAX
+ 10
+420.0
+ 20
+297.0
+  9
+$ORTHOMODE
+ 70
+0
+  9
+$REGENMODE
+ 70
+1
+  9
+$FILLMODE
+ 70
+1
+  9
+$QTEXTMODE
+ 70
+0
+  9
+$MIRRTEXT
+ 70
+1
+  9
+$LTSCALE
+ 40
+1.0
+  9
+$ATTMODE
+ 70
+1
+  9
+$TEXTSIZE
+ 40
+2.5
+  9
+$TRACEWID
+ 40
+1.0
+  9
+$TEXTSTYLE
+  7
+OpenSans
+  9
+$CLAYER
+  8
+0
+  9
+$CELTYPE
+  6
+ByLayer
+  9
+$CECOLOR
+ 62
+256
+  9
+$CELTSCALE
+ 40
+1.0
+  9
+$DISPSILH
+ 70
+0
+  9
+$DIMSCALE
+ 40
+1.0
+  9
+$DIMASZ
+ 40
+0.175
+  9
+$DIMEXO
+ 40
+0.125
+  9
+$DIMDLI
+ 40
+3.75
+  9
+$DIMRND
+ 40
+0.0
+  9
+$DIMDLE
+ 40
+0.0
+  9
+$DIMEXE
+ 40
+0.375
+  9
+$DIMTP
+ 40
+0.0
+  9
+$DIMTM
+ 40
+0.0
+  9
+$DIMTXT
+ 40
+0.25
+  9
+$DIMCEN
+ 40
+2.5
+  9
+$DIMTSZ
+ 40
+0.0
+  9
+$DIMTOL
+ 70
+0
+  9
+$DIMLIM
+ 70
+0
+  9
+$DIMTIH
+ 70
+0
+  9
+$DIMTOH
+ 70
+0
+  9
+$DIMSE1
+ 70
+0
+  9
+$DIMSE2
+ 70
+0
+  9
+$DIMTAD
+ 70
+1
+  9
+$DIMZIN
+ 70
+12
+  9
+$DIMBLK
+  1
+ARCHTICK
+  9
+$DIMASO
+ 70
+1
+  9
+$DIMSHO
+ 70
+1
+  9
+$DIMPOST
+  1
+
+  9
+$DIMAPOST
+  1
+
+  9
+$DIMALT
+ 70
+0
+  9
+$DIMALTD
+ 70
+3
+  9
+$DIMALTF
+ 40
+0.03937007874
+  9
+$DIMLFAC
+ 40
+100.0
+  9
+$DIMTOFL
+ 70
+1
+  9
+$DIMTVP
+ 40
+0.0
+  9
+$DIMTIX
+ 70
+0
+  9
+$DIMSOXD
+ 70
+0
+  9
+$DIMSAH
+ 70
+0
+  9
+$DIMBLK1
+  1
+
+  9
+$DIMBLK2
+  1
+
+  9
+$DIMSTYLE
+  2
+EZDXF
+  9
+$DIMCLRD
+ 70
+0
+  9
+$DIMCLRE
+ 70
+0
+  9
+$DIMCLRT
+ 70
+0
+  9
+$DIMTFAC
+ 40
+0.5
+  9
+$DIMGAP
+ 40
+0.1
+  9
+$DIMJUST
+ 70
+0
+  9
+$DIMSD1
+ 70
+0
+  9
+$DIMSD2
+ 70
+0
+  9
+$DIMTOLJ
+ 70
+0
+  9
+$DIMTZIN
+ 70
+8
+  9
+$DIMALTZ
+ 70
+0
+  9
+$DIMALTTZ
+ 70
+0
+  9
+$DIMUPT
+ 70
+1
+  9
+$DIMDEC
+ 70
+2
+  9
+$DIMTDEC
+ 70
+2
+  9
+$DIMALTU
+ 70
+2
+  9
+$DIMALTTD
+ 70
+3
+  9
+$DIMTXSTY
+  7
+OpenSansCondensed-Light
+  9
+$DIMAUNIT
+ 70
+0
+  9
+$DIMADEC
+ 70
+2
+  9
+$DIMALTRND
+ 40
+0.0
+  9
+$DIMAZIN
+ 70
+3
+  9
+$DIMDSEP
+ 70
+46
+  9
+$DIMATFIT
+ 70
+3
+  9
+$DIMFRAC
+ 70
+0
+  9
+$DIMLDRBLK
+  1
+
+  9
+$DIMLUNIT
+ 70
+2
+  9
+$DIMLWD
+ 70
+-2
+  9
+$DIMLWE
+ 70
+-2
+  9
+$DIMTMOVE
+ 70
+2
+  9
+$DIMFXL
+ 40
+1.0
+  9
+$DIMFXLON
+ 70
+0
+  9
+$DIMJOGANG
+ 40
+0.785398163397
+  9
+$DIMTFILL
+ 70
+0
+  9
+$DIMTFILLCLR
+ 70
+0
+  9
+$DIMARCSYM
+ 70
+0
+  9
+$DIMLTYPE
+  6
+
+  9
+$DIMLTEX1
+  6
+
+  9
+$DIMLTEX2
+  6
+
+  9
+$DIMTXTDIRECTION
+ 70
+0
+  9
+$LUNITS
+ 70
+2
+  9
+$LUPREC
+ 70
+4
+  9
+$SKETCHINC
+ 40
+1.0
+  9
+$FILLETRAD
+ 40
+10.0
+  9
+$AUNITS
+ 70
+0
+  9
+$AUPREC
+ 70
+2
+  9
+$MENU
+  1
+.
+  9
+$ELEVATION
+ 40
+0.0
+  9
+$PELEVATION
+ 40
+0.0
+  9
+$THICKNESS
+ 40
+0.0
+  9
+$LIMCHECK
+ 70
+0
+  9
+$CHAMFERA
+ 40
+0.0
+  9
+$CHAMFERB
+ 40
+0.0
+  9
+$CHAMFERC
+ 40
+0.0
+  9
+$CHAMFERD
+ 40
+0.0
+  9
+$SKPOLY
+ 70
+0
+  9
+$TDCREATE
+ 40
+2461375.3506944445
+  9
+$TDUCREATE
+ 40
+2458532.153996898
+  9
+$TDUPDATE
+ 40
+2461375.3506944445
+  9
+$TDUUPDATE
+ 40
+2458532.1544311
+  9
+$TDINDWG
+ 40
+0.0
+  9
+$TDUSRTIMER
+ 40
+0.0
+  9
+$USRTIMER
+ 70
+1
+  9
+$ANGBASE
+ 50
+0.0
+  9
+$ANGDIR
+ 70
+0
+  9
+$PDMODE
+ 70
+0
+  9
+$PDSIZE
+ 40
+0.0
+  9
+$PLINEWID
+ 40
+0.0
+  9
+$SPLFRAME
+ 70
+0
+  9
+$SPLINETYPE
+ 70
+6
+  9
+$SPLINESEGS
+ 70
+8
+  9
+$HANDSEED
+  5
+1A1
+  9
+$SURFTAB1
+ 70
+6
+  9
+$SURFTAB2
+ 70
+6
+  9
+$SURFTYPE
+ 70
+6
+  9
+$SURFU
+ 70
+6
+  9
+$SURFV
+ 70
+6
+  9
+$UCSBASE
+  2
+
+  9
+$UCSNAME
+  2
+
+  9
+$UCSORG
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSXDIR
+ 10
+1.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSYDIR
+ 10
+0.0
+ 20
+1.0
+ 30
+0.0
+  9
+$UCSORTHOREF
+  2
+
+  9
+$UCSORTHOVIEW
+ 70
+0
+  9
+$UCSORGTOP
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGBOTTOM
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGLEFT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGRIGHT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGFRONT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGBACK
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSBASE
+  2
+
+  9
+$PUCSNAME
+  2
+
+  9
+$PUCSORG
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSXDIR
+ 10
+1.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSYDIR
+ 10
+0.0
+ 20
+1.0
+ 30
+0.0
+  9
+$PUCSORTHOREF
+  2
+
+  9
+$PUCSORTHOVIEW
+ 70
+0
+  9
+$PUCSORGTOP
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGBOTTOM
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGLEFT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGRIGHT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGFRONT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGBACK
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$USERI1
+ 70
+0
+  9
+$USERI2
+ 70
+0
+  9
+$USERI3
+ 70
+0
+  9
+$USERI4
+ 70
+0
+  9
+$USERI5
+ 70
+0
+  9
+$USERR1
+ 40
+0.0
+  9
+$USERR2
+ 40
+0.0
+  9
+$USERR3
+ 40
+0.0
+  9
+$USERR4
+ 40
+0.0
+  9
+$USERR5
+ 40
+0.0
+  9
+$WORLDVIEW
+ 70
+1
+  9
+$SHADEDGE
+ 70
+3
+  9
+$SHADEDIF
+ 70
+70
+  9
+$TILEMODE
+ 70
+1
+  9
+$MAXACTVP
+ 70
+64
+  9
+$PINSBASE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PLIMCHECK
+ 70
+0
+  9
+$PEXTMIN
+ 10
+1e+20
+ 20
+1e+20
+ 30
+1e+20
+  9
+$PEXTMAX
+ 10
+-1e+20
+ 20
+-1e+20
+ 30
+-1e+20
+  9
+$PLIMMIN
+ 10
+0.0
+ 20
+0.0
+  9
+$PLIMMAX
+ 10
+420.0
+ 20
+297.0
+  9
+$UNITMODE
+ 70
+0
+  9
+$VISRETAIN
+ 70
+1
+  9
+$PLINEGEN
+ 70
+0
+  9
+$PSLTSCALE
+ 70
+1
+  9
+$TREEDEPTH
+ 70
+3020
+  9
+$CMLSTYLE
+  2
+Standard
+  9
+$CMLJUST
+ 70
+0
+  9
+$CMLSCALE
+ 40
+20.0
+  9
+$PROXYGRAPHICS
+ 70
+1
+  9
+$MEASUREMENT
+ 70
+1
+  9
+$CELWEIGHT
+370
+-1
+  9
+$ENDCAPS
+280
+0
+  9
+$JOINSTYLE
+280
+0
+  9
+$LWDISPLAY
+290
+0
+  9
+$INSUNITS
+ 70
+6
+  9
+$HYPERLINKBASE
+  1
+
+  9
+$STYLESHEET
+  1
+
+  9
+$XEDIT
+290
+1
+  9
+$CEPSNTYPE
+380
+0
+  9
+$PSTYLEMODE
+290
+1
+  9
+$FINGERPRINTGUID
+  2
+{3BD3C496-CE62-4832-BC6E-BF0789121494}
+  9
+$VERSIONGUID
+  2
+{C1809FDA-E747-49DC-92BF-4D7304D3A925}
+  9
+$EXTNAMES
+290
+1
+  9
+$PSVPSCALE
+ 40
+0.0
+  9
+$OLESTARTUP
+290
+0
+  9
+$SORTENTS
+280
+127
+  9
+$INDEXCTL
+280
+0
+  9
+$HIDETEXT
+280
+1
+  9
+$XCLIPFRAME
+280
+1
+  9
+$HALOGAP
+280
+0
+  9
+$OBSCOLOR
+ 70
+257
+  9
+$OBSLTYPE
+280
+0
+  9
+$INTERSECTIONDISPLAY
+280
+0
+  9
+$INTERSECTIONCOLOR
+ 70
+257
+  9
+$DIMASSOC
+280
+2
+  9
+$PROJECTNAME
+  1
+
+  9
+$CAMERADISPLAY
+290
+0
+  9
+$LENSLENGTH
+ 40
+50.0
+  9
+$CAMERAHEIGHT
+ 40
+0.0
+  9
+$STEPSPERSEC
+ 40
+24.0
+  9
+$STEPSIZE
+ 40
+100.0
+  9
+$3DDWFPREC
+ 40
+2.0
+  9
+$PSOLWIDTH
+ 40
+0.005
+  9
+$PSOLHEIGHT
+ 40
+0.08
+  9
+$LOFTANG1
+ 40
+1.570796326795
+  9
+$LOFTANG2
+ 40
+1.570796326795
+  9
+$LOFTMAG1
+ 40
+0.0
+  9
+$LOFTMAG2
+ 40
+0.0
+  9
+$LOFTPARAM
+ 70
+7
+  9
+$LOFTNORMALS
+280
+1
+  9
+$LATITUDE
+ 40
+37.795
+  9
+$LONGITUDE
+ 40
+-122.394
+  9
+$NORTHDIRECTION
+ 40
+0.0
+  9
+$TIMEZONE
+ 70
+-8000
+  9
+$LIGHTGLYPHDISPLAY
+280
+1
+  9
+$TILEMODELIGHTSYNCH
+280
+1
+  9
+$CMATERIAL
+347
+20
+  9
+$SOLIDHIST
+280
+0
+  9
+$SHOWHIST
+280
+1
+  9
+$DWFFRAME
+280
+2
+  9
+$DGNFRAME
+280
+2
+  9
+$REALWORLDSCALE
+290
+1
+  9
+$INTERFERECOLOR
+ 62
+256
+  9
+$CSHADOW
+280
+0
+  9
+$SHADOWPLANELOCATION
+ 40
+0.0
+  0
+ENDSEC
+  0
+SECTION
+  2
+CLASSES
+  0
+CLASS
+  1
+ACDBDICTIONARYWDFLT
+  2
+AcDbDictionaryWithDefault
+  3
+ObjectDBX Classes
+ 90
+0
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+SUN
+  2
+AcDbSun
+  3
+SCENEOE
+ 90
+1153
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+VISUALSTYLE
+  2
+AcDbVisualStyle
+  3
+ObjectDBX Classes
+ 90
+4095
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+MATERIAL
+  2
+AcDbMaterial
+  3
+ObjectDBX Classes
+ 90
+1153
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+SCALE
+  2
+AcDbScale
+  3
+ObjectDBX Classes
+ 90
+1153
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+TABLESTYLE
+  2
+AcDbTableStyle
+  3
+ObjectDBX Classes
+ 90
+4095
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+MLEADERSTYLE
+  2
+AcDbMLeaderStyle
+  3
+ACDB_MLEADERSTYLE_CLASS
+ 90
+4095
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+DICTIONARYVAR
+  2
+AcDbDictionaryVar
+  3
+ObjectDBX Classes
+ 90
+0
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+CELLSTYLEMAP
+  2
+AcDbCellStyleMap
+  3
+ObjectDBX Classes
+ 90
+1152
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+MENTALRAYRENDERSETTINGS
+  2
+AcDbMentalRayRenderSettings
+  3
+SCENEOE
+ 90
+1024
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+ACDBDETAILVIEWSTYLE
+  2
+AcDbDetailViewStyle
+  3
+ObjectDBX Classes
+ 90
+1025
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+ACDBSECTIONVIEWSTYLE
+  2
+AcDbSectionViewStyle
+  3
+ObjectDBX Classes
+ 90
+1025
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+RASTERVARIABLES
+  2
+AcDbRasterVariables
+  3
+ISM
+ 90
+0
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+LAYOUT
+  2
+AcDbLayout
+  3
+ObjectDBX Classes
+ 90
+0
+ 91
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+ACDBPLACEHOLDER
+  2
+AcDbPlaceHolder
+  3
+ObjectDBX Classes
+ 90
+0
+ 91
+0
+280
+0
+281
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+VPORT
+  5
+8
+330
+0
+100
+AcDbSymbolTable
+ 70
+1
+  0
+VPORT
+  5
+23
+330
+8
+100
+AcDbSymbolTableRecord
+100
+AcDbViewportTableRecord
+  2
+*Active
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 11
+1.0
+ 21
+1.0
+ 12
+0.0
+ 22
+0.0
+ 13
+0.0
+ 23
+0.0
+ 14
+0.5
+ 24
+0.5
+ 15
+0.5
+ 25
+0.5
+ 16
+0.0
+ 26
+0.0
+ 36
+1.0
+ 17
+0.0
+ 27
+0.0
+ 37
+0.0
+ 40
+1000.0
+ 41
+1.34
+ 42
+50.0
+ 43
+0.0
+ 44
+0.0
+ 50
+0.0
+ 51
+0.0
+ 71
+0
+ 72
+1000
+ 73
+1
+ 74
+3
+ 75
+0
+ 76
+0
+ 77
+0
+ 78
+0
+281
+0
+ 65
+0
+146
+0.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LTYPE
+  5
+2
+330
+0
+100
+AcDbSymbolTable
+ 70
+21
+  0
+LTYPE
+  5
+24
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+ByBlock
+ 70
+0
+  3
+
+ 72
+65
+ 73
+0
+ 40
+0.0
+  0
+LTYPE
+  5
+25
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+ByLayer
+ 70
+0
+  3
+
+ 72
+65
+ 73
+0
+ 40
+0.0
+  0
+LTYPE
+  5
+26
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+Continuous
+ 70
+0
+  3
+
+ 72
+65
+ 73
+0
+ 40
+0.0
+  0
+LTYPE
+  5
+2F
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+CENTER
+ 70
+0
+  3
+Center ____ _ ____ _ ____ _ ____ _ ____ _ ____
+ 72
+65
+ 73
+4
+ 40
+5.08
+ 49
+3.175
+ 74
+0
+ 49
+-0.635
+ 74
+0
+ 49
+0.635
+ 74
+0
+ 49
+-0.635
+ 74
+0
+  0
+LTYPE
+  5
+30
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+CENTERX2
+ 70
+0
+  3
+Center (2x) ________  __  ________  __  ________
+ 72
+65
+ 73
+4
+ 40
+8.89
+ 49
+6.35
+ 74
+0
+ 49
+-0.635
+ 74
+0
+ 49
+1.27
+ 74
+0
+ 49
+-0.635
+ 74
+0
+  0
+LTYPE
+  5
+31
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+CENTER2
+ 70
+0
+  3
+Center (.5x) ____ _ ____ _ ____ _ ____ _ ____
+ 72
+65
+ 73
+4
+ 40
+2.54
+ 49
+1.587
+ 74
+0
+ 49
+-0.318
+ 74
+0
+ 49
+0.318
+ 74
+0
+ 49
+-0.318
+ 74
+0
+  0
+LTYPE
+  5
+32
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DASHED
+ 70
+0
+  3
+Dashed __ __ __ __ __ __ __ __ __ __ __ __ __ _
+ 72
+65
+ 73
+2
+ 40
+1.524
+ 49
+1.27
+ 74
+0
+ 49
+-0.254
+ 74
+0
+  0
+LTYPE
+  5
+33
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DASHEDX2
+ 70
+0
+  3
+Dashed (2x) ____  ____  ____  ____  ____  ____
+ 72
+65
+ 73
+2
+ 40
+3.048
+ 49
+2.54
+ 74
+0
+ 49
+-0.508
+ 74
+0
+  0
+LTYPE
+  5
+34
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DASHED2
+ 70
+0
+  3
+Dashed (.5x) _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ 72
+65
+ 73
+2
+ 40
+0.762
+ 49
+0.635
+ 74
+0
+ 49
+-0.127
+ 74
+0
+  0
+LTYPE
+  5
+35
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+PHANTOM
+ 70
+0
+  3
+Phantom ______  __  __  ______  __  __  ______
+ 72
+65
+ 73
+6
+ 40
+6.35
+ 49
+3.175
+ 74
+0
+ 49
+-0.635
+ 74
+0
+ 49
+0.635
+ 74
+0
+ 49
+-0.635
+ 74
+0
+ 49
+0.635
+ 74
+0
+ 49
+-0.635
+ 74
+0
+  0
+LTYPE
+  5
+36
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+PHANTOMX2
+ 70
+0
+  3
+Phantom (2x)____________    ____    ____    ____________
+ 72
+65
+ 73
+6
+ 40
+10.795
+ 49
+6.35
+ 74
+0
+ 49
+-0.635
+ 74
+0
+ 49
+1.27
+ 74
+0
+ 49
+-0.635
+ 74
+0
+ 49
+1.27
+ 74
+0
+ 49
+-0.635
+ 74
+0
+  0
+LTYPE
+  5
+37
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+PHANTOM2
+ 70
+0
+  3
+Phantom (.5x) ___ _ _ ___ _ _ ___ _ _ ___ _ _ ___
+ 72
+65
+ 73
+6
+ 40
+3.175
+ 49
+1.587
+ 74
+0
+ 49
+-0.318
+ 74
+0
+ 49
+0.318
+ 74
+0
+ 49
+-0.318
+ 74
+0
+ 49
+0.318
+ 74
+0
+ 49
+-0.318
+ 74
+0
+  0
+LTYPE
+  5
+38
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DASHDOT
+ 70
+0
+  3
+Dash dot __ . __ . __ . __ . __ . __ . __ . __
+ 72
+65
+ 73
+4
+ 40
+3.556
+ 49
+2.54
+ 74
+0
+ 49
+-0.508
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.508
+ 74
+0
+  0
+LTYPE
+  5
+39
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DASHDOTX2
+ 70
+0
+  3
+Dash dot (2x) ____  .  ____  .  ____  .  ____
+ 72
+65
+ 73
+4
+ 40
+6.096
+ 49
+5.08
+ 74
+0
+ 49
+-0.508
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.508
+ 74
+0
+  0
+LTYPE
+  5
+3A
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DASHDOT2
+ 70
+0
+  3
+Dash dot (.5x) _ . _ . _ . _ . _ . _ . _ . _
+ 72
+65
+ 73
+4
+ 40
+1.778
+ 49
+1.27
+ 74
+0
+ 49
+-0.254
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.254
+ 74
+0
+  0
+LTYPE
+  5
+3B
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DOT
+ 70
+0
+  3
+Dot .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 72
+65
+ 73
+2
+ 40
+0.508
+ 49
+0.0
+ 74
+0
+ 49
+-0.508
+ 74
+0
+  0
+LTYPE
+  5
+3C
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DOTX2
+ 70
+0
+  3
+Dot (2x) .    .    .    .    .    .    .    . 
+ 72
+65
+ 73
+2
+ 40
+1.016
+ 49
+0.0
+ 74
+0
+ 49
+-1.016
+ 74
+0
+  0
+LTYPE
+  5
+3D
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DOT2
+ 70
+0
+  3
+Dot (.5) . . . . . . . . . . . . . . . . . . . 
+ 72
+65
+ 73
+2
+ 40
+0.254
+ 49
+0.0
+ 74
+0
+ 49
+-0.254
+ 74
+0
+  0
+LTYPE
+  5
+3E
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DIVIDE
+ 70
+0
+  3
+Divide __ . . __ . . __ . . __ . . __ . . __
+ 72
+65
+ 73
+6
+ 40
+4.064
+ 49
+2.54
+ 74
+0
+ 49
+-0.508
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.508
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.508
+ 74
+0
+  0
+LTYPE
+  5
+3F
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DIVIDEX2
+ 70
+0
+  3
+Divide (2x) ____  . .  ____  . .  ____  . .  ____
+ 72
+65
+ 73
+6
+ 40
+6.604
+ 49
+5.08
+ 74
+0
+ 49
+-0.508
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.508
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.508
+ 74
+0
+  0
+LTYPE
+  5
+40
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+DIVIDE2
+ 70
+0
+  3
+Divide(.5x) _ . _ . _ . _ . _ . _ . _ . _
+ 72
+65
+ 73
+6
+ 40
+2.032
+ 49
+1.27
+ 74
+0
+ 49
+-0.254
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.254
+ 74
+0
+ 49
+0.0
+ 74
+0
+ 49
+-0.254
+ 74
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+  5
+1
+330
+0
+100
+AcDbSymbolTable
+ 70
+19
+  0
+LAYER
+  5
+27
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+0
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+28
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Defpoints
+ 70
+0
+ 62
+7
+  6
+Continuous
+290
+0
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8A
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PARSEL
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8B
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+ESKI_PARSEL
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8C
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+CEKME
+ 70
+0
+ 62
+1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8D
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+BLOK
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8E
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+KONUT
+ 70
+0
+ 62
+4
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8F
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+YOL
+ 70
+0
+ 62
+9
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+90
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+YESIL
+ 70
+0
+ 62
+3
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+91
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+OYUN
+ 70
+0
+ 62
+40
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+92
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+OTOPARK
+ 70
+0
+ 62
+3
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+93
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+KAPALI_OTOPARK
+ 70
+0
+ 62
+30
+  6
+DASHED
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+94
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+RAMPA
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+95
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+BAHCE
+ 70
+0
+ 62
+82
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+96
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+ORTAK
+ 70
+0
+ 62
+62
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+97
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+HAVUZ
+ 70
+0
+ 62
+150
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+98
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+YAZI
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+99
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+OLCU
+ 70
+0
+ 62
+2
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+9A
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+KUZEY
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+  5
+5
+330
+0
+100
+AcDbSymbolTable
+ 70
+26
+  0
+STYLE
+  5
+29
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+Standard
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+txt
+  4
+
+  0
+STYLE
+  5
+41
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-Light
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-Light.ttf
+  4
+
+  0
+STYLE
+  5
+42
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-Light-Italic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-LightItalic.ttf
+  4
+
+  0
+STYLE
+  5
+43
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-Regular.ttf
+  4
+
+  0
+STYLE
+  5
+44
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-Italic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-Italic.ttf
+  4
+
+  0
+STYLE
+  5
+45
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-SemiBold
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-SemiBold.ttf
+  4
+
+  0
+STYLE
+  5
+46
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-SemiBoldItalic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-SemiBoldItalic.ttf
+  4
+
+  0
+STYLE
+  5
+47
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-Bold
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-Bold.ttf
+  4
+
+  0
+STYLE
+  5
+48
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-BoldItalic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-BoldItalic.ttf
+  4
+
+  0
+STYLE
+  5
+49
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-ExtraBold
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-ExtraBold.ttf
+  4
+
+  0
+STYLE
+  5
+4A
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSans-ExtraBoldItalic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSans-ExtraBoldItalic.ttf
+  4
+
+  0
+STYLE
+  5
+4B
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSansCondensed-Bold
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSansCondensed-Bold.ttf
+  4
+
+  0
+STYLE
+  5
+4C
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSansCondensed-Light
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSansCondensed-Light.ttf
+  4
+
+  0
+STYLE
+  5
+4D
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+OpenSansCondensed-Italic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+OpenSansCondensed-LightItalic.ttf
+  4
+
+  0
+STYLE
+  5
+4E
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationSans
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationSans-Regular.ttf
+  4
+
+  0
+STYLE
+  5
+4F
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationSans-Bold
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationSans-Bold.ttf
+  4
+
+  0
+STYLE
+  5
+50
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationSans-BoldItalic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationSans-BoldItalic.ttf
+  4
+
+  0
+STYLE
+  5
+51
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationSans-Italic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationSans-Italic.ttf
+  4
+
+  0
+STYLE
+  5
+52
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationSerif
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationSerif-Regular.ttf
+  4
+
+  0
+STYLE
+  5
+53
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationSerif-Bold
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationSerif-Bold.ttf
+  4
+
+  0
+STYLE
+  5
+54
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationSerif-BoldItalic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationSerif-BoldItalic.ttf
+  4
+
+  0
+STYLE
+  5
+55
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationSerif-Italic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationSerif-Italic.ttf
+  4
+
+  0
+STYLE
+  5
+56
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationMono
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationMono-Regular.ttf
+  4
+
+  0
+STYLE
+  5
+57
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationMono-Bold
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationMono-Bold.ttf
+  4
+
+  0
+STYLE
+  5
+58
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationMono-BoldItalic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationMono-BoldItalic.ttf
+  4
+
+  0
+STYLE
+  5
+59
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+LiberationMono-Italic
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+LiberationMono-Italic.ttf
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+  5
+7
+330
+0
+100
+AcDbSymbolTable
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+UCS
+  5
+6
+330
+0
+100
+AcDbSymbolTable
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+APPID
+  5
+3
+330
+0
+100
+AcDbSymbolTable
+ 70
+3
+  0
+APPID
+  5
+2A
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+ACAD
+ 70
+0
+  0
+APPID
+  5
+19E
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+HATCHBACKGROUNDCOLOR
+ 70
+0
+  0
+APPID
+  5
+19F
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+EZDXF
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+DIMSTYLE
+  5
+4
+330
+0
+100
+AcDbSymbolTable
+ 70
+12
+100
+AcDbDimStyleTable
+  0
+DIMSTYLE
+105
+2B
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+Standard
+ 70
+0
+ 40
+1.0
+ 41
+2.5
+ 42
+0.625
+ 43
+3.75
+ 44
+1.25
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+2.5
+141
+2.5
+142
+0.0
+143
+0.03937007874
+144
+1.0
+145
+0.0
+146
+1.0
+147
+0.625
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+8
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+44
+279
+0
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+0
+289
+3
+290
+0
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+73
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZDXF
+ 70
+0
+ 40
+1.0
+ 41
+0.175
+ 42
+0.125
+ 43
+3.75
+ 44
+0.375
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.25
+141
+2.5
+142
+0.0
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.1
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+342
+74
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+7C
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_M_100_H25_CM
+ 70
+0
+ 40
+1.0
+ 41
+0.25
+ 42
+0.125
+ 43
+3.75
+ 44
+0.375
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.25
+141
+2.5
+142
+0.125
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.1
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+7D
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_M_50_H25_CM
+ 70
+0
+ 40
+1.0
+ 41
+0.125
+ 42
+0.0625
+ 43
+3.75
+ 44
+0.1875
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.125
+141
+2.5
+142
+0.0625
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.05
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+7E
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_M_25_H25_CM
+ 70
+0
+ 40
+1.0
+ 41
+0.0625
+ 42
+0.03125
+ 43
+3.75
+ 44
+0.09375
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.0625
+141
+2.5
+142
+0.03125
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.025
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+7F
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_M_20_H25_CM
+ 70
+0
+ 40
+1.0
+ 41
+0.05
+ 42
+0.025
+ 43
+3.75
+ 44
+0.07500000000000001
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.05
+141
+2.5
+142
+0.025
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.020000000000000004
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+80
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_M_10_H25_CM
+ 70
+0
+ 40
+1.0
+ 41
+0.025
+ 42
+0.0125
+ 43
+3.75
+ 44
+0.037500000000000006
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.025
+141
+2.5
+142
+0.0125
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.010000000000000002
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+81
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_M_5_H25_CM
+ 70
+0
+ 40
+1.0
+ 41
+0.0125
+ 42
+0.00625
+ 43
+3.75
+ 44
+0.018750000000000003
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.0125
+141
+2.5
+142
+0.00625
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.005000000000000001
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+82
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_M_1_H25_CM
+ 70
+0
+ 40
+1.0
+ 41
+0.0025
+ 42
+0.00125
+ 43
+3.75
+ 44
+0.00375
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.0025
+141
+2.5
+142
+0.00125
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.001
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+83
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_RADIUS
+ 70
+0
+ 40
+1.0
+ 41
+0.25
+ 42
+0.125
+ 43
+3.75
+ 44
+0.375
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.25
+141
+0.0
+142
+0.0
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.1
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+0
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+1
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+342
+84
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+88
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_RADIUS_INSIDE
+ 70
+0
+ 40
+1.0
+ 41
+0.25
+ 42
+0.125
+ 43
+3.75
+ 44
+0.375
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.25
+141
+0.0
+142
+0.0
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.1
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+0
+ 78
+12
+ 79
+3
+170
+0
+171
+3
+172
+0
+173
+0
+174
+1
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+0
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+0
+290
+0
+340
+4C
+342
+84
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+89
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+EZ_CURVED
+ 70
+0
+ 40
+1.0
+ 41
+0.25
+ 42
+0.125
+ 43
+3.75
+ 44
+0.375
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+2.5
+140
+0.25
+141
+2.5
+142
+0.0
+143
+0.03937007874
+144
+100.0
+145
+0.0
+146
+0.5
+147
+0.1
+148
+0.0
+ 69
+0
+ 70
+0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+12
+ 79
+2
+ 90
+2
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+46
+279
+2
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+1
+289
+3
+290
+0
+340
+4C
+371
+-2
+372
+-2
+  0
+ENDTAB
+  0
+TABLE
+  2
+BLOCK_RECORD
+  5
+9
+330
+0
+100
+AcDbSymbolTable
+ 70
+5
+  0
+BLOCK_RECORD
+  5
+17
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Model_Space
+340
+1A
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+1B
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Paper_Space
+340
+1E
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+74
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+_ARCHTICK
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+78
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+_CLOSEDFILLED
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+84
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+_CLOSEDBLANK
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  5
+18
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Model_Space
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*Model_Space
+  1
+
+  0
+ENDBLK
+  5
+19
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+1C
+330
+1B
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Paper_Space
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*Paper_Space
+  1
+
+  0
+ENDBLK
+  5
+1D
+330
+1B
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+75
+330
+74
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+_ARCHTICK
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+_ARCHTICK
+  1
+
+  0
+LWPOLYLINE
+  5
+77
+330
+74
+100
+AcDbEntity
+  8
+0
+  6
+BYBLOCK
+ 62
+0
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.15
+ 10
+-0.5
+ 20
+-0.5
+ 10
+0.5
+ 20
+0.5
+  0
+ENDBLK
+  5
+76
+330
+74
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+79
+330
+78
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+_CLOSEDFILLED
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+_CLOSEDFILLED
+  1
+
+  0
+SOLID
+  5
+7B
+330
+78
+100
+AcDbEntity
+  8
+0
+  6
+BYBLOCK
+ 62
+0
+100
+AcDbTrace
+ 10
+-1.0
+ 20
+0.16439898372402537
+ 30
+0.0
+ 11
+0.0
+ 21
+0.0
+ 31
+0.0
+ 12
+-1.0
+ 22
+-0.16439898372402537
+ 32
+0.0
+ 13
+-1.0
+ 23
+-0.16439898372402537
+ 33
+0.0
+  0
+ENDBLK
+  5
+7A
+330
+78
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+85
+330
+84
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+_CLOSEDBLANK
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+_CLOSEDBLANK
+  1
+
+  0
+LWPOLYLINE
+  5
+87
+330
+84
+100
+AcDbEntity
+  8
+0
+  6
+BYBLOCK
+ 62
+0
+100
+AcDbPolyline
+ 90
+3
+ 70
+1
+ 10
+-1.0
+ 20
+0.16439898372402537
+ 10
+0.0
+ 20
+0.0
+ 10
+-1.0
+ 20
+-0.16439898372402537
+  0
+ENDBLK
+  5
+86
+330
+84
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LWPOLYLINE
+  5
+9B
+330
+17
+100
+AcDbEntity
+  8
+PARSEL
+100
+AcDbPolyline
+ 90
+10
+ 70
+1
+ 10
+399170.46600144124
+ 20
+4455747.492857496
+ 10
+399146.8281578088
+ 20
+4455762.246788585
+ 10
+399122.33931226505
+ 20
+4455777.0121689355
+ 10
+399139.1332156897
+ 20
+4455823.4341773195
+ 10
+399158.6136779908
+ 20
+4455879.815989866
+ 10
+399164.6009148724
+ 20
+4455881.957267867
+ 10
+399207.6946992766
+ 20
+4455858.058545677
+ 10
+399209.3227351387
+ 20
+4455852.48366535
+ 10
+399182.85590769805
+ 20
+4455782.867492678
+ 10
+399178.43730964797
+ 20
+4455770.7095908625
+  0
+LWPOLYLINE
+  5
+9C
+330
+17
+100
+AcDbEntity
+  8
+ESKI_PARSEL
+100
+AcDbPolyline
+ 90
+10
+ 70
+1
+ 10
+399139.1332156897
+ 20
+4455823.4341773195
+ 10
+399122.33931226505
+ 20
+4455777.0121689355
+ 10
+399146.8281578088
+ 20
+4455762.246788585
+ 10
+399154.79952597327
+ 20
+4455785.463498582
+ 10
+399178.43730964797
+ 20
+4455770.7095908625
+ 10
+399182.85590769805
+ 20
+4455782.867492678
+ 10
+399209.3227351387
+ 20
+4455852.48366535
+ 10
+399207.6946992766
+ 20
+4455858.058545677
+ 10
+399164.6009148724
+ 20
+4455881.957267867
+ 10
+399158.6136779908
+ 20
+4455879.815989866
+  0
+LWPOLYLINE
+  5
+9D
+330
+17
+100
+AcDbEntity
+  8
+ESKI_PARSEL
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399154.79952597327
+ 20
+4455785.463498582
+ 10
+399146.8281578088
+ 20
+4455762.246788585
+ 10
+399170.46600144124
+ 20
+4455747.492857496
+ 10
+399178.43730964797
+ 20
+4455770.7095908625
+  0
+LWPOLYLINE
+  5
+9E
+330
+17
+100
+AcDbEntity
+  8
+CEKME
+100
+AcDbPolyline
+ 90
+10
+ 70
+1
+ 10
+399167.77900476335
+ 20
+4455755.064017008
+ 10
+399149.4429074313
+ 20
+4455766.508779935
+ 10
+399128.4382903134
+ 20
+4455779.173368811
+ 10
+399143.84728957864
+ 20
+4455821.767200334
+ 10
+399162.5561676495
+ 20
+4455875.915836031
+ 10
+399164.15445567796
+ 20
+4455876.487448456
+ 10
+399203.4715683843
+ 20
+4455854.683172807
+ 10
+399204.05293592036
+ 20
+4455852.692396981
+ 10
+399178.1692004391
+ 20
+4455784.609941586
+ 10
+399173.722785628
+ 20
+4455772.375501139
+  0
+LWPOLYLINE
+  5
+9F
+330
+17
+100
+AcDbEntity
+  8
+YOL
+100
+AcDbPolyline
+ 90
+461
+ 70
+1
+ 10
+399145.57081925665
+ 20
+4455767.855363466
+ 10
+399145.6525618315
+ 20
+4455768.349735802
+ 10
+399145.7356350833
+ 20
+4455768.871153694
+ 10
+399145.81999692525
+ 20
+4455769.419468121
+ 10
+399145.90561376617
+ 20
+4455769.9945550505
+ 10
+399145.9930445897
+ 20
+4455770.60037135
+ 10
+399146.0055245702
+ 20
+4455770.67644486
+ 10
+399146.11695956625
+ 20
+4455771.282368371
+ 10
+399146.13236259535
+ 20
+4455771.3579070745
+ 10
+399146.2671644966
+ 20
+4455771.959522112
+ 10
+399146.28540949966
+ 20
+4455772.034192851
+ 10
+399146.44357830606
+ 20
+4455772.631499416
+ 10
+399146.46454733616
+ 20
+4455772.704983417
+ 10
+399146.64608304785
+ 20
+4455773.297981511
+ 10
+399146.6696246647
+ 20
+4455773.369981053
+ 10
+399146.87452728156
+ 20
+4455773.958670674
+ 10
+399146.9004610322
+ 20
+4455774.028914814
+ 10
+399147.12873055425
+ 20
+4455774.613295962
+ 10
+399147.15685227816
+ 20
+4455774.681545064
+ 10
+399147.40848870546
+ 20
+4455775.26161774
+ 10
+399147.43857634807
+ 20
+4455775.327666686
+ 10
+399147.71357968054
+ 20
+4455775.903430889
+ 10
+399147.74539928907
+ 20
+4455775.967110909
+ 10
+399148.04376952676
+ 20
+4455776.538566639
+ 10
+399148.07708112476
+ 20
+4455776.5997458035
+ 10
+399148.3988182677
+ 20
+4455777.166893061
+ 10
+399148.4333813459
+ 20
+4455777.225475583
+ 10
+399148.778485394
+ 20
+4455777.788314368
+ 10
+399148.8140638138
+ 20
+4455777.844238868
+ 10
+399149.18253476714
+ 20
+4455778.40276918
+ 10
+399149.21890093933
+ 20
+4455778.45600615
+ 10
+399149.61073879787
+ 20
+4455779.010227989
+ 10
+399149.64767706295
+ 20
+4455779.060776671
+ 10
+399150.06288182666
+ 20
+4455779.610690039
+ 10
+399150.1001910205
+ 20
+4455779.658574944
+ 10
+399150.53876268945
+ 20
+4455780.204179838
+ 10
+399150.57625792804
+ 20
+4455780.249447102
+ 10
+399151.01110031136
+ 20
+4455780.758992394
+ 10
+399151.391435646
+ 20
+4455781.244296976
+ 10
+399151.74399171874
+ 20
+4455781.736245586
+ 10
+399152.06923352776
+ 20
+4455782.235014108
+ 10
+399152.3676224044
+ 20
+4455782.740860332
+ 10
+399152.63960000756
+ 20
+4455783.2541238
+ 10
+399152.88557171833
+ 20
+4455783.775221344
+ 10
+399153.1058906701
+ 20
+4455784.304638123
+ 10
+399153.3008437175
+ 20
+4455784.842914483
+ 10
+399153.47064054577
+ 20
+4455785.390629374
+ 10
+399153.61540684523
+ 20
+4455785.948381516
+ 10
+399153.73518206144
+ 20
+4455786.516769677
+ 10
+399153.82992175384
+ 20
+4455787.0963736065
+ 10
+399153.89950412686
+ 20
+4455787.687736918
+ 10
+399153.94373992085
+ 20
+4455788.291353033
+ 10
+399153.962384613
+ 20
+4455788.907654809
+ 10
+399153.9546866844
+ 20
+4455789.577479446
+ 10
+399153.95546920924
+ 20
+4455789.660940241
+ 10
+399153.97667386354
+ 20
+4455790.361861768
+ 10
+399153.9811083783
+ 20
+4455790.447561651
+ 10
+399154.0316952939
+ 20
+4455791.137841505
+ 10
+399154.0400489653
+ 20
+4455791.225380566
+ 10
+399154.1200181423
+ 20
+4455791.905018747
+ 10
+399154.1325094709
+ 20
+4455791.993932652
+ 10
+399154.24186090915
+ 20
+4455792.662929159
+ 10
+399154.25864678214
+ 20
+4455792.752697529
+ 10
+399154.3973804817
+ 20
+4455793.411052361
+ 10
+399154.4185449715
+ 20
+4455793.501111049
+ 10
+399154.5866609324
+ 20
+4455794.1488242075
+ 10
+399154.612206955
+ 20
+4455794.23858102
+ 10
+399154.8097051772
+ 20
+4455794.875652505
+ 10
+399154.8395499638
+ 20
+4455794.964505497
+ 10
+399155.0664304474
+ 20
+4455795.590935309
+ 10
+399155.1004054705
+ 20
+4455795.678292411
+ 10
+399155.3566682154
+ 20
+4455796.294080549
+ 10
+399155.39452377823
+ 20
+4455796.37937909
+ 10
+399155.68016878446
+ 20
+4455796.984525554
+ 10
+399155.72158299666
+ 20
+4455797.067250192
+ 10
+399156.0366102642
+ 20
+4455797.661754983
+ 10
+399156.08120166935
+ 20
+4455797.74145274
+ 10
+399156.4256111982
+ 20
+4455798.325315855
+ 10
+399156.4729539645
+ 20
+4455798.401607261
+ 10
+399156.84674575465
+ 20
+4455798.974828703
+ 10
+399156.89638615
+ 20
+4455799.047414531
+ 10
+399157.29956020147
+ 20
+4455799.609994301
+ 10
+399157.3510330589
+ 20
+4455799.678657826
+ 10
+399157.7835893717
+ 20
+4455800.230595921
+ 10
+399157.8364334014
+ 20
+4455800.295201069
+ 10
+399158.27127578465
+ 20
+4455800.804746361
+ 10
+399158.65161111933
+ 20
+4455801.290050942
+ 10
+399159.00416719203
+ 20
+4455801.781999553
+ 10
+399159.32940900105
+ 20
+4455802.280768075
+ 10
+399159.62779787777
+ 20
+4455802.786614299
+ 10
+399159.8997754809
+ 20
+4455803.2998777665
+ 10
+399160.1457471917
+ 20
+4455803.82097531
+ 10
+399160.36606614344
+ 20
+4455804.350392089
+ 10
+399160.56101919076
+ 20
+4455804.888668449
+ 10
+399160.7308160191
+ 20
+4455805.436383341
+ 10
+399160.8755823186
+ 20
+4455805.994135483
+ 10
+399160.9953575348
+ 20
+4455806.562523644
+ 10
+399161.0900972272
+ 20
+4455807.142127573
+ 10
+399161.1596796002
+ 20
+4455807.733490885
+ 10
+399161.2039153942
+ 20
+4455808.337106999
+ 10
+399161.2225600863
+ 20
+4455808.953408775
+ 10
+399161.21486215777
+ 20
+4455809.623233413
+ 10
+399161.2156446826
+ 20
+4455809.706694208
+ 10
+399161.2368493368
+ 20
+4455810.407615735
+ 10
+399161.2412838517
+ 20
+4455810.493315618
+ 10
+399161.29187076725
+ 20
+4455811.183595471
+ 10
+399161.30022443866
+ 20
+4455811.271134533
+ 10
+399161.38019361557
+ 20
+4455811.950772713
+ 10
+399161.39268494427
+ 20
+4455812.039686619
+ 10
+399161.5020363825
+ 20
+4455812.708683126
+ 10
+399161.5188222555
+ 20
+4455812.798451495
+ 10
+399161.65755595505
+ 20
+4455813.456806328
+ 10
+399161.6787204448
+ 20
+4455813.546865015
+ 10
+399161.8468364057
+ 20
+4455814.1945781745
+ 10
+399161.8723824283
+ 20
+4455814.284334987
+ 10
+399162.0698806505
+ 20
+4455814.921406472
+ 10
+399162.0997254372
+ 20
+4455815.010259464
+ 10
+399162.32660592074
+ 20
+4455815.636689276
+ 10
+399162.3605809439
+ 20
+4455815.724046378
+ 10
+399162.6168436887
+ 20
+4455816.339834516
+ 10
+399162.6546992516
+ 20
+4455816.425133057
+ 10
+399162.94034425775
+ 20
+4455817.030279521
+ 10
+399162.98175847
+ 20
+4455817.113004159
+ 10
+399163.2967857375
+ 20
+4455817.70750895
+ 10
+399163.3413771427
+ 20
+4455817.787206706
+ 10
+399163.6857866715
+ 20
+4455818.371069822
+ 10
+399163.73312943784
+ 20
+4455818.447361227
+ 10
+399164.106921228
+ 20
+4455819.02058267
+ 10
+399164.1565616233
+ 20
+4455819.093168498
+ 10
+399164.5597356748
+ 20
+4455819.655748267
+ 10
+399164.61120853224
+ 20
+4455819.724411792
+ 10
+399165.04376484506
+ 20
+4455820.276349888
+ 10
+399165.09660887474
+ 20
+4455820.340955035
+ 10
+399165.531451258
+ 20
+4455820.8505003285
+ 10
+399165.9117865927
+ 20
+4455821.3358049095
+ 10
+399166.2643426654
+ 20
+4455821.827753519
+ 10
+399166.5895844744
+ 20
+4455822.326522042
+ 10
+399166.88797335105
+ 20
+4455822.832368266
+ 10
+399167.15995095426
+ 20
+4455823.345631734
+ 10
+399167.405922665
+ 20
+4455823.866729277
+ 10
+399167.6262416168
+ 20
+4455824.396146056
+ 10
+399167.8211946641
+ 20
+4455824.934422416
+ 10
+399167.9909914924
+ 20
+4455825.482137308
+ 10
+399168.1357577919
+ 20
+4455826.039889449
+ 10
+399168.25553300814
+ 20
+4455826.6082776105
+ 10
+399168.35027270054
+ 20
+4455827.18788154
+ 10
+399168.4198550735
+ 20
+4455827.779244852
+ 10
+399168.4640908675
+ 20
+4455828.382860966
+ 10
+399168.48273555964
+ 20
+4455828.999162742
+ 10
+399168.47503763105
+ 20
+4455829.66898738
+ 10
+399168.47582015593
+ 20
+4455829.752448174
+ 10
+399168.4970248102
+ 20
+4455830.453369702
+ 10
+399168.50145932497
+ 20
+4455830.539069585
+ 10
+399168.5520462406
+ 20
+4455831.229349438
+ 10
+399168.560399912
+ 20
+4455831.3168885
+ 10
+399168.6403690889
+ 20
+4455831.99652668
+ 10
+399168.6528604176
+ 20
+4455832.085440586
+ 10
+399168.76221185585
+ 20
+4455832.754437093
+ 10
+399168.77899772883
+ 20
+4455832.844205462
+ 10
+399168.9177314284
+ 20
+4455833.502560295
+ 10
+399168.93889591814
+ 20
+4455833.592618982
+ 10
+399169.10701187904
+ 20
+4455834.2403321415
+ 10
+399169.1325579016
+ 20
+4455834.3300889535
+ 10
+399169.33005612384
+ 20
+4455834.967160439
+ 10
+399169.3599009105
+ 20
+4455835.056013431
+ 10
+399169.586781394
+ 20
+4455835.6824432425
+ 10
+399169.6207564172
+ 20
+4455835.769800345
+ 10
+399169.87701916206
+ 20
+4455836.385588483
+ 10
+399169.9148747249
+ 20
+4455836.470887023
+ 10
+399170.2005197311
+ 20
+4455837.076033488
+ 10
+399170.24193394335
+ 20
+4455837.158758126
+ 10
+399170.55696121085
+ 20
+4455837.753262917
+ 10
+399170.601552616
+ 20
+4455837.832960673
+ 10
+399170.9459621449
+ 20
+4455838.4168237895
+ 10
+399170.9933049111
+ 20
+4455838.493115194
+ 10
+399171.36709670135
+ 20
+4455839.066336637
+ 10
+399171.4167370966
+ 20
+4455839.138922465
+ 10
+399171.8199111481
+ 20
+4455839.701502234
+ 10
+399171.8713840055
+ 20
+4455839.770165759
+ 10
+399172.30394031835
+ 20
+4455840.322103855
+ 10
+399172.356784348
+ 20
+4455840.386709002
+ 10
+399172.79162673134
+ 20
+4455840.8962542955
+ 10
+399173.171962066
+ 20
+4455841.3815588765
+ 10
+399173.5245181387
+ 20
+4455841.873507486
+ 10
+399173.84975994774
+ 20
+4455842.372276009
+ 10
+399174.1481488244
+ 20
+4455842.878122232
+ 10
+399174.42012642755
+ 20
+4455843.391385701
+ 10
+399174.6660981383
+ 20
+4455843.912483244
+ 10
+399174.8864170901
+ 20
+4455844.441900023
+ 10
+399175.08137013746
+ 20
+4455844.980176383
+ 10
+399175.25116696575
+ 20
+4455845.5278912755
+ 10
+399175.3959332652
+ 20
+4455846.085643416
+ 10
+399175.5157084814
+ 20
+4455846.6540315775
+ 10
+399175.61044817383
+ 20
+4455847.233635507
+ 10
+399175.68003054685
+ 20
+4455847.824998819
+ 10
+399175.72426634084
+ 20
+4455848.428614933
+ 10
+399175.742911033
+ 20
+4455849.044916709
+ 10
+399175.7352131044
+ 20
+4455849.714741346
+ 10
+399175.7357343833
+ 20
+4455849.788841684
+ 10
+399175.754036371
+ 20
+4455850.504690724
+ 10
+399175.757238823
+ 20
+4455850.57770399
+ 10
+399175.8020204054
+ 20
+4455851.297838869
+ 10
+399175.8077715776
+ 20
+4455851.369503374
+ 10
+399175.87903275486
+ 20
+4455852.093924091
+ 10
+399175.8871772464
+ 20
+4455852.164006633
+ 10
+399175.9849180184
+ 20
+4455852.892713189
+ 10
+399175.9952825168
+ 20
+4455852.961011509
+ 10
+399176.1195028836
+ 20
+4455853.694003905
+ 10
+399176.13190127566
+ 20
+4455853.760347963
+ 10
+399176.28260123724
+ 20
+4455854.4976261975
+ 10
+399176.2968395559
+ 20
+4455854.561878346
+ 10
+399176.47401911224
+ 20
+4455855.303442419
+ 10
+399176.4899001262
+ 20
+4455855.365496606
+ 10
+399176.6935592773
+ 20
+4455856.111346518
+ 10
+399176.7108865801
+ 20
+4455856.171126715
+ 10
+399176.94102532597
+ 20
+4455856.921262465
+ 10
+399176.9596068352
+ 20
+4455856.978720475
+ 10
+399177.2162251758
+ 20
+4455857.733142065
+ 10
+399177.23587599944
+ 20
+4455857.788254909
+ 10
+399177.5189739348
+ 20
+4455858.546962338
+ 10
+399177.53951860534
+ 20
+4455858.599729399
+ 10
+399177.84909613547
+ 20
+4455859.362722667
+ 10
+399177.87037024274
+ 20
+4455859.413162722
+ 10
+399178.2064273677
+ 20
+4455860.1804418275
+ 10
+399178.2282786452
+ 20
+4455860.228590098
+ 10
+399178.5908153649
+ 20
+4455861.000155043
+ 10
+399178.61310429743
+ 20
+4455861.046060367
+ 10
+399179.0021206119
+ 20
+4455861.82191115
+ 10
+399179.02472064056
+ 20
+4455861.865633332
+ 10
+399182.55643586913
+ 20
+4455868.496794621
+ 10
+399186.0869312026
+ 20
+4455866.616474781
+ 10
+399182.5667849974
+ 20
+4455860.007035532
+ 10
+399182.20023699885
+ 20
+4455859.275995364
+ 10
+399181.85979579587
+ 20
+4455858.55145497
+ 10
+399181.5453282941
+ 20
+4455857.833468872
+ 10
+399181.25668849854
+ 20
+4455857.12207932
+ 10
+399180.9937179118
+ 20
+4455856.417313539
+ 10
+399180.75624637376
+ 20
+4455855.719180838
+ 10
+399180.54409341526
+ 20
+4455855.027669646
+ 10
+399180.35707018786
+ 20
+4455854.342744579
+ 10
+399180.19498201355
+ 20
+4455853.6643437
+ 10
+399180.0576315713
+ 20
+4455852.992376099
+ 10
+399179.9448226995
+ 20
+4455852.326719997
+ 10
+399179.8563647496
+ 20
+4455851.667221543
+ 10
+399179.79207737395
+ 20
+4455851.013694496
+ 10
+399179.75179557956
+ 20
+4455850.365920935
+ 10
+399179.73537483043
+ 20
+4455849.723653127
+ 10
+399179.7431265846
+ 20
+4455849.049144925
+ 10
+399179.7423440598
+ 20
+4455848.96568413
+ 10
+399179.72113940556
+ 20
+4455848.264762603
+ 10
+399179.7167048907
+ 20
+4455848.17906272
+ 10
+399179.66611797514
+ 20
+4455847.488782867
+ 10
+399179.65776430373
+ 20
+4455847.401243805
+ 10
+399179.5777951268
+ 20
+4455846.721605625
+ 10
+399179.5653037981
+ 20
+4455846.632691719
+ 10
+399179.4559523599
+ 20
+4455845.963695212
+ 10
+399179.4391664869
+ 20
+4455845.873926843
+ 10
+399179.30043278734
+ 20
+4455845.21557201
+ 10
+399179.27926829754
+ 20
+4455845.125513323
+ 10
+399179.1111523367
+ 20
+4455844.477800163
+ 10
+399179.08560631407
+ 20
+4455844.388043351
+ 10
+399178.8881080919
+ 20
+4455843.750971866
+ 10
+399178.8582633052
+ 20
+4455843.662118874
+ 10
+399178.63138282165
+ 20
+4455843.0356890615
+ 10
+399178.5974077985
+ 20
+4455842.94833196
+ 10
+399178.3411450536
+ 20
+4455842.332543822
+ 10
+399178.3032894908
+ 20
+4455842.247245281
+ 10
+399178.01764448464
+ 20
+4455841.642098817
+ 10
+399177.9762302724
+ 20
+4455841.559374179
+ 10
+399177.6612030048
+ 20
+4455840.964869388
+ 10
+399177.6166115997
+ 20
+4455840.885171632
+ 10
+399177.27220207086
+ 20
+4455840.3013085155
+ 10
+399177.22485930455
+ 20
+4455840.22501711
+ 10
+399176.8510675144
+ 20
+4455839.651795668
+ 10
+399176.80142711906
+ 20
+4455839.57920984
+ 10
+399176.3982530676
+ 20
+4455839.016630071
+ 10
+399176.34678021015
+ 20
+4455838.947966546
+ 10
+399175.9142238973
+ 20
+4455838.39602845
+ 10
+399175.86137986765
+ 20
+4455838.331423302
+ 10
+399175.4265374844
+ 20
+4455837.8218780095
+ 10
+399175.0462021497
+ 20
+4455837.3365734285
+ 10
+399174.693646077
+ 20
+4455836.844624819
+ 10
+399174.368404268
+ 20
+4455836.345856296
+ 10
+399174.0700153913
+ 20
+4455835.840010072
+ 10
+399173.79803778813
+ 20
+4455835.326746604
+ 10
+399173.55206607736
+ 20
+4455834.805649061
+ 10
+399173.3317471256
+ 20
+4455834.276232282
+ 10
+399173.1367940783
+ 20
+4455833.737955922
+ 10
+399172.96699725
+ 20
+4455833.1902410295
+ 10
+399172.82223095046
+ 20
+4455832.632488889
+ 10
+399172.70245573425
+ 20
+4455832.0641007265
+ 10
+399172.60771604185
+ 20
+4455831.484496798
+ 10
+399172.5381336689
+ 20
+4455830.893133486
+ 10
+399172.49389787484
+ 20
+4455830.289517372
+ 10
+399172.47525318275
+ 20
+4455829.673215596
+ 10
+399172.48295111133
+ 20
+4455829.003390958
+ 10
+399172.48216858646
+ 20
+4455828.919930164
+ 10
+399172.4609639322
+ 20
+4455828.219008636
+ 10
+399172.4565294174
+ 20
+4455828.133308753
+ 10
+399172.4059425018
+ 20
+4455827.4430289
+ 10
+399172.3975888304
+ 20
+4455827.355489838
+ 10
+399172.3176196535
+ 20
+4455826.675851658
+ 10
+399172.3051283248
+ 20
+4455826.586937752
+ 10
+399172.19577688654
+ 20
+4455825.917941245
+ 10
+399172.17899101356
+ 20
+4455825.828172876
+ 10
+399172.040257314
+ 20
+4455825.169818043
+ 10
+399172.01909282425
+ 20
+4455825.079759356
+ 10
+399171.85097686335
+ 20
+4455824.432046196
+ 10
+399171.8254308408
+ 20
+4455824.342289384
+ 10
+399171.62793261855
+ 20
+4455823.705217899
+ 10
+399171.59808783187
+ 20
+4455823.616364907
+ 10
+399171.37120734836
+ 20
+4455822.989935095
+ 10
+399171.33723232517
+ 20
+4455822.9025779925
+ 10
+399171.08096958033
+ 20
+4455822.286789855
+ 10
+399171.04311401746
+ 20
+4455822.201491315
+ 10
+399170.7574690113
+ 20
+4455821.59634485
+ 10
+399170.71605479904
+ 20
+4455821.513620212
+ 10
+399170.40102753154
+ 20
+4455820.919115421
+ 10
+399170.3564361264
+ 20
+4455820.839417665
+ 10
+399170.0120265975
+ 20
+4455820.255554548
+ 10
+399169.9646838312
+ 20
+4455820.179263144
+ 10
+399169.59089204104
+ 20
+4455819.606041701
+ 10
+399169.5412516458
+ 20
+4455819.533455873
+ 10
+399169.1380775943
+ 20
+4455818.970876104
+ 10
+399169.08660473686
+ 20
+4455818.902212579
+ 10
+399168.65404842404
+ 20
+4455818.350274483
+ 10
+399168.60120439436
+ 20
+4455818.285669336
+ 10
+399168.16636201105
+ 20
+4455817.776124042
+ 10
+399167.7860266764
+ 20
+4455817.290819461
+ 10
+399167.43347060366
+ 20
+4455816.798870852
+ 10
+399167.10822879465
+ 20
+4455816.300102329
+ 10
+399166.809839918
+ 20
+4455815.794256106
+ 10
+399166.53786231484
+ 20
+4455815.280992637
+ 10
+399166.2918906041
+ 20
+4455814.759895094
+ 10
+399166.0715716523
+ 20
+4455814.230478315
+ 10
+399165.87661860493
+ 20
+4455813.692201955
+ 10
+399165.70682177664
+ 20
+4455813.1444870625
+ 10
+399165.5620554772
+ 20
+4455812.586734922
+ 10
+399165.44228026096
+ 20
+4455812.01834676
+ 10
+399165.34754056856
+ 20
+4455811.438742831
+ 10
+399165.27795819554
+ 20
+4455810.847379519
+ 10
+399165.23372240155
+ 20
+4455810.243763405
+ 10
+399165.2150777094
+ 20
+4455809.627461629
+ 10
+399165.222775638
+ 20
+4455808.957636991
+ 10
+399165.22199311317
+ 20
+4455808.874176197
+ 10
+399165.20078845887
+ 20
+4455808.17325467
+ 10
+399165.1963539441
+ 20
+4455808.087554786
+ 10
+399165.1457670285
+ 20
+4455807.397274933
+ 10
+399165.1374133571
+ 20
+4455807.309735871
+ 10
+399165.0574441801
+ 20
+4455806.630097691
+ 10
+399165.0449528515
+ 20
+4455806.541183786
+ 10
+399164.93560141325
+ 20
+4455805.872187279
+ 10
+399164.9188155402
+ 20
+4455805.782418909
+ 10
+399164.7800818407
+ 20
+4455805.124064076
+ 10
+399164.7589173509
+ 20
+4455805.034005389
+ 10
+399164.59080139
+ 20
+4455804.386292229
+ 10
+399164.56525536743
+ 20
+4455804.296535417
+ 10
+399164.3677571452
+ 20
+4455803.659463932
+ 10
+399164.3379123586
+ 20
+4455803.5706109395
+ 10
+399164.111031875
+ 20
+4455802.944181128
+ 10
+399164.0770568519
+ 20
+4455802.856824026
+ 10
+399163.820794107
+ 20
+4455802.241035888
+ 10
+399163.7829385442
+ 20
+4455802.155737348
+ 10
+399163.49729353795
+ 20
+4455801.550590884
+ 10
+399163.4558793257
+ 20
+4455801.467866246
+ 10
+399163.1408520582
+ 20
+4455800.873361455
+ 10
+399163.09626065305
+ 20
+4455800.793663698
+ 10
+399162.7518511242
+ 20
+4455800.209800581
+ 10
+399162.7045083579
+ 20
+4455800.133509177
+ 10
+399162.33071656775
+ 20
+4455799.560287734
+ 10
+399162.2810761724
+ 20
+4455799.487701907
+ 10
+399161.87790212093
+ 20
+4455798.925122137
+ 10
+399161.8264292635
+ 20
+4455798.856458612
+ 10
+399161.3938729507
+ 20
+4455798.304520517
+ 10
+399161.341028921
+ 20
+4455798.239915369
+ 10
+399160.90618653776
+ 20
+4455797.730370076
+ 10
+399160.52585120307
+ 20
+4455797.245065494
+ 10
+399160.1732951304
+ 20
+4455796.753116885
+ 10
+399159.84805332136
+ 20
+4455796.254348363
+ 10
+399159.54966444464
+ 20
+4455795.748502139
+ 10
+399159.2776868415
+ 20
+4455795.23523867
+ 10
+399159.0317151307
+ 20
+4455794.714141128
+ 10
+399158.81139617896
+ 20
+4455794.184724348
+ 10
+399158.61644313164
+ 20
+4455793.646447988
+ 10
+399158.4466463033
+ 20
+4455793.098733096
+ 10
+399158.3018800038
+ 20
+4455792.540980955
+ 10
+399158.1821047876
+ 20
+4455791.972592793
+ 10
+399158.0873650952
+ 20
+4455791.392988864
+ 10
+399158.0177827222
+ 20
+4455790.801625553
+ 10
+399157.9735469282
+ 20
+4455790.198009438
+ 10
+399157.9549022361
+ 20
+4455789.581707662
+ 10
+399157.96260016464
+ 20
+4455788.9118830245
+ 10
+399157.9618176398
+ 20
+4455788.82842223
+ 10
+399157.9406129856
+ 20
+4455788.127500703
+ 10
+399157.9361784707
+ 20
+4455788.04180082
+ 10
+399157.88559155515
+ 20
+4455787.351520966
+ 10
+399157.87723788375
+ 20
+4455787.263981905
+ 10
+399157.79726870684
+ 20
+4455786.584343724
+ 10
+399157.78477737814
+ 20
+4455786.4954298185
+ 10
+399157.6754259399
+ 20
+4455785.826433312
+ 10
+399157.6586400669
+ 20
+4455785.736664942
+ 10
+399157.51990636735
+ 20
+4455785.07831011
+ 10
+399157.4987418776
+ 20
+4455784.988251422
+ 10
+399157.3306259167
+ 20
+4455784.340538263
+ 10
+399157.3050798941
+ 20
+4455784.25078145
+ 10
+399157.1075816719
+ 20
+4455783.613709966
+ 10
+399157.0777368852
+ 20
+4455783.524856973
+ 10
+399156.85085640167
+ 20
+4455782.898427161
+ 10
+399156.81688137853
+ 20
+4455782.811070059
+ 10
+399156.56061863364
+ 20
+4455782.195281922
+ 10
+399156.5227630708
+ 20
+4455782.109983381
+ 10
+399156.23711806466
+ 20
+4455781.504836917
+ 10
+399156.1957038524
+ 20
+4455781.422112279
+ 10
+399155.88067658484
+ 20
+4455780.827607488
+ 10
+399155.8360851797
+ 20
+4455780.747909731
+ 10
+399155.4916756509
+ 20
+4455780.164046615
+ 10
+399155.44433288457
+ 20
+4455780.08775521
+ 10
+399155.0705410944
+ 20
+4455779.5145337675
+ 10
+399155.0209006991
+ 20
+4455779.44194794
+ 10
+399154.6177266476
+ 20
+4455778.87936817
+ 10
+399154.56625379017
+ 20
+4455778.810704645
+ 10
+399154.13369747734
+ 20
+4455778.25876655
+ 10
+399154.08085344767
+ 20
+4455778.194161402
+ 10
+399153.6379951266
+ 20
+4455777.675223089
+ 10
+399153.2368564309
+ 20
+4455777.176186669
+ 10
+399152.8588076404
+ 20
+4455776.67548412
+ 10
+399152.50365546026
+ 20
+4455776.173151101
+ 10
+399152.1711911245
+ 20
+4455775.669199819
+ 10
+399151.8611925686
+ 20
+4455775.163615456
+ 10
+399151.57342740527
+ 20
+4455774.656352844
+ 10
+399151.3076567113
+ 20
+4455774.147333623
+ 10
+399151.063639584
+ 20
+4455773.636444081
+ 10
+399150.84113835945
+ 20
+4455773.123533919
+ 10
+399150.63992432243
+ 20
+4455772.608416137
+ 10
+399150.4597836743
+ 20
+4455772.090868184
+ 10
+399150.30052347237
+ 20
+4455771.570634479
+ 10
+399150.1619772244
+ 20
+4455771.04743028
+ 10
+399150.04400981293
+ 20
+4455770.520946839
+ 10
+399149.94652145053
+ 20
+4455769.990857613
+ 10
+399149.8639601467
+ 20
+4455769.418782667
+ 10
+399149.86266591825
+ 20
+4455769.4099541865
+ 10
+399149.77567517024
+ 20
+4455768.825638746
+ 10
+399149.7742178404
+ 20
+4455768.816010865
+ 10
+399149.6883044352
+ 20
+4455768.257611968
+ 10
+399149.68665396416
+ 20
+4455768.247071761
+ 10
+399149.6018179018
+ 20
+4455767.714589406
+ 10
+399149.5999368566
+ 20
+4455767.703001804
+ 10
+399149.5161781371
+ 20
+4455767.196435992
+ 10
+399149.5140193757
+ 20
+4455767.183638126
+ 10
+399149.431337999
+ 20
+4455766.7029888565
+ 10
+399149.42884146
+ 20
+4455766.688782603
+ 10
+399149.3472374261
+ 20
+4455766.234049876
+ 10
+399149.3443256042
+ 20
+4455766.2181918835
+ 10
+399149.3302375149
+ 20
+4455766.143170787
+ 10
+399151.5542651957
+ 20
+4455765.337671964
+ 10
+399149.8515974017
+ 20
+4455760.636510152
+ 10
+399148.7948638727
+ 20
+4455761.019238128
+ 10
+399146.8281578088
+ 20
+4455762.246788585
+ 10
+399142.80485772504
+ 20
+4455764.672609594
+ 10
+399144.03240629635
+ 20
+4455768.061940434
+ 10
+399145.5140451454
+ 20
+4455767.525320158
+  0
+HATCH
+  5
+A0
+330
+17
+100
+AcDbEntity
+  8
+YOL
+ 62
+9
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+461
+ 10
+399145.57081925665
+ 20
+4455767.855363466
+ 10
+399145.6525618315
+ 20
+4455768.349735802
+ 10
+399145.7356350833
+ 20
+4455768.871153694
+ 10
+399145.81999692525
+ 20
+4455769.419468121
+ 10
+399145.90561376617
+ 20
+4455769.9945550505
+ 10
+399145.9930445897
+ 20
+4455770.60037135
+ 10
+399146.0055245702
+ 20
+4455770.67644486
+ 10
+399146.11695956625
+ 20
+4455771.282368371
+ 10
+399146.13236259535
+ 20
+4455771.3579070745
+ 10
+399146.2671644966
+ 20
+4455771.959522112
+ 10
+399146.28540949966
+ 20
+4455772.034192851
+ 10
+399146.44357830606
+ 20
+4455772.631499416
+ 10
+399146.46454733616
+ 20
+4455772.704983417
+ 10
+399146.64608304785
+ 20
+4455773.297981511
+ 10
+399146.6696246647
+ 20
+4455773.369981053
+ 10
+399146.87452728156
+ 20
+4455773.958670674
+ 10
+399146.9004610322
+ 20
+4455774.028914814
+ 10
+399147.12873055425
+ 20
+4455774.613295962
+ 10
+399147.15685227816
+ 20
+4455774.681545064
+ 10
+399147.40848870546
+ 20
+4455775.26161774
+ 10
+399147.43857634807
+ 20
+4455775.327666686
+ 10
+399147.71357968054
+ 20
+4455775.903430889
+ 10
+399147.74539928907
+ 20
+4455775.967110909
+ 10
+399148.04376952676
+ 20
+4455776.538566639
+ 10
+399148.07708112476
+ 20
+4455776.5997458035
+ 10
+399148.3988182677
+ 20
+4455777.166893061
+ 10
+399148.4333813459
+ 20
+4455777.225475583
+ 10
+399148.778485394
+ 20
+4455777.788314368
+ 10
+399148.8140638138
+ 20
+4455777.844238868
+ 10
+399149.18253476714
+ 20
+4455778.40276918
+ 10
+399149.21890093933
+ 20
+4455778.45600615
+ 10
+399149.61073879787
+ 20
+4455779.010227989
+ 10
+399149.64767706295
+ 20
+4455779.060776671
+ 10
+399150.06288182666
+ 20
+4455779.610690039
+ 10
+399150.1001910205
+ 20
+4455779.658574944
+ 10
+399150.53876268945
+ 20
+4455780.204179838
+ 10
+399150.57625792804
+ 20
+4455780.249447102
+ 10
+399151.01110031136
+ 20
+4455780.758992394
+ 10
+399151.391435646
+ 20
+4455781.244296976
+ 10
+399151.74399171874
+ 20
+4455781.736245586
+ 10
+399152.06923352776
+ 20
+4455782.235014108
+ 10
+399152.3676224044
+ 20
+4455782.740860332
+ 10
+399152.63960000756
+ 20
+4455783.2541238
+ 10
+399152.88557171833
+ 20
+4455783.775221344
+ 10
+399153.1058906701
+ 20
+4455784.304638123
+ 10
+399153.3008437175
+ 20
+4455784.842914483
+ 10
+399153.47064054577
+ 20
+4455785.390629374
+ 10
+399153.61540684523
+ 20
+4455785.948381516
+ 10
+399153.73518206144
+ 20
+4455786.516769677
+ 10
+399153.82992175384
+ 20
+4455787.0963736065
+ 10
+399153.89950412686
+ 20
+4455787.687736918
+ 10
+399153.94373992085
+ 20
+4455788.291353033
+ 10
+399153.962384613
+ 20
+4455788.907654809
+ 10
+399153.9546866844
+ 20
+4455789.577479446
+ 10
+399153.95546920924
+ 20
+4455789.660940241
+ 10
+399153.97667386354
+ 20
+4455790.361861768
+ 10
+399153.9811083783
+ 20
+4455790.447561651
+ 10
+399154.0316952939
+ 20
+4455791.137841505
+ 10
+399154.0400489653
+ 20
+4455791.225380566
+ 10
+399154.1200181423
+ 20
+4455791.905018747
+ 10
+399154.1325094709
+ 20
+4455791.993932652
+ 10
+399154.24186090915
+ 20
+4455792.662929159
+ 10
+399154.25864678214
+ 20
+4455792.752697529
+ 10
+399154.3973804817
+ 20
+4455793.411052361
+ 10
+399154.4185449715
+ 20
+4455793.501111049
+ 10
+399154.5866609324
+ 20
+4455794.1488242075
+ 10
+399154.612206955
+ 20
+4455794.23858102
+ 10
+399154.8097051772
+ 20
+4455794.875652505
+ 10
+399154.8395499638
+ 20
+4455794.964505497
+ 10
+399155.0664304474
+ 20
+4455795.590935309
+ 10
+399155.1004054705
+ 20
+4455795.678292411
+ 10
+399155.3566682154
+ 20
+4455796.294080549
+ 10
+399155.39452377823
+ 20
+4455796.37937909
+ 10
+399155.68016878446
+ 20
+4455796.984525554
+ 10
+399155.72158299666
+ 20
+4455797.067250192
+ 10
+399156.0366102642
+ 20
+4455797.661754983
+ 10
+399156.08120166935
+ 20
+4455797.74145274
+ 10
+399156.4256111982
+ 20
+4455798.325315855
+ 10
+399156.4729539645
+ 20
+4455798.401607261
+ 10
+399156.84674575465
+ 20
+4455798.974828703
+ 10
+399156.89638615
+ 20
+4455799.047414531
+ 10
+399157.29956020147
+ 20
+4455799.609994301
+ 10
+399157.3510330589
+ 20
+4455799.678657826
+ 10
+399157.7835893717
+ 20
+4455800.230595921
+ 10
+399157.8364334014
+ 20
+4455800.295201069
+ 10
+399158.27127578465
+ 20
+4455800.804746361
+ 10
+399158.65161111933
+ 20
+4455801.290050942
+ 10
+399159.00416719203
+ 20
+4455801.781999553
+ 10
+399159.32940900105
+ 20
+4455802.280768075
+ 10
+399159.62779787777
+ 20
+4455802.786614299
+ 10
+399159.8997754809
+ 20
+4455803.2998777665
+ 10
+399160.1457471917
+ 20
+4455803.82097531
+ 10
+399160.36606614344
+ 20
+4455804.350392089
+ 10
+399160.56101919076
+ 20
+4455804.888668449
+ 10
+399160.7308160191
+ 20
+4455805.436383341
+ 10
+399160.8755823186
+ 20
+4455805.994135483
+ 10
+399160.9953575348
+ 20
+4455806.562523644
+ 10
+399161.0900972272
+ 20
+4455807.142127573
+ 10
+399161.1596796002
+ 20
+4455807.733490885
+ 10
+399161.2039153942
+ 20
+4455808.337106999
+ 10
+399161.2225600863
+ 20
+4455808.953408775
+ 10
+399161.21486215777
+ 20
+4455809.623233413
+ 10
+399161.2156446826
+ 20
+4455809.706694208
+ 10
+399161.2368493368
+ 20
+4455810.407615735
+ 10
+399161.2412838517
+ 20
+4455810.493315618
+ 10
+399161.29187076725
+ 20
+4455811.183595471
+ 10
+399161.30022443866
+ 20
+4455811.271134533
+ 10
+399161.38019361557
+ 20
+4455811.950772713
+ 10
+399161.39268494427
+ 20
+4455812.039686619
+ 10
+399161.5020363825
+ 20
+4455812.708683126
+ 10
+399161.5188222555
+ 20
+4455812.798451495
+ 10
+399161.65755595505
+ 20
+4455813.456806328
+ 10
+399161.6787204448
+ 20
+4455813.546865015
+ 10
+399161.8468364057
+ 20
+4455814.1945781745
+ 10
+399161.8723824283
+ 20
+4455814.284334987
+ 10
+399162.0698806505
+ 20
+4455814.921406472
+ 10
+399162.0997254372
+ 20
+4455815.010259464
+ 10
+399162.32660592074
+ 20
+4455815.636689276
+ 10
+399162.3605809439
+ 20
+4455815.724046378
+ 10
+399162.6168436887
+ 20
+4455816.339834516
+ 10
+399162.6546992516
+ 20
+4455816.425133057
+ 10
+399162.94034425775
+ 20
+4455817.030279521
+ 10
+399162.98175847
+ 20
+4455817.113004159
+ 10
+399163.2967857375
+ 20
+4455817.70750895
+ 10
+399163.3413771427
+ 20
+4455817.787206706
+ 10
+399163.6857866715
+ 20
+4455818.371069822
+ 10
+399163.73312943784
+ 20
+4455818.447361227
+ 10
+399164.106921228
+ 20
+4455819.02058267
+ 10
+399164.1565616233
+ 20
+4455819.093168498
+ 10
+399164.5597356748
+ 20
+4455819.655748267
+ 10
+399164.61120853224
+ 20
+4455819.724411792
+ 10
+399165.04376484506
+ 20
+4455820.276349888
+ 10
+399165.09660887474
+ 20
+4455820.340955035
+ 10
+399165.531451258
+ 20
+4455820.8505003285
+ 10
+399165.9117865927
+ 20
+4455821.3358049095
+ 10
+399166.2643426654
+ 20
+4455821.827753519
+ 10
+399166.5895844744
+ 20
+4455822.326522042
+ 10
+399166.88797335105
+ 20
+4455822.832368266
+ 10
+399167.15995095426
+ 20
+4455823.345631734
+ 10
+399167.405922665
+ 20
+4455823.866729277
+ 10
+399167.6262416168
+ 20
+4455824.396146056
+ 10
+399167.8211946641
+ 20
+4455824.934422416
+ 10
+399167.9909914924
+ 20
+4455825.482137308
+ 10
+399168.1357577919
+ 20
+4455826.039889449
+ 10
+399168.25553300814
+ 20
+4455826.6082776105
+ 10
+399168.35027270054
+ 20
+4455827.18788154
+ 10
+399168.4198550735
+ 20
+4455827.779244852
+ 10
+399168.4640908675
+ 20
+4455828.382860966
+ 10
+399168.48273555964
+ 20
+4455828.999162742
+ 10
+399168.47503763105
+ 20
+4455829.66898738
+ 10
+399168.47582015593
+ 20
+4455829.752448174
+ 10
+399168.4970248102
+ 20
+4455830.453369702
+ 10
+399168.50145932497
+ 20
+4455830.539069585
+ 10
+399168.5520462406
+ 20
+4455831.229349438
+ 10
+399168.560399912
+ 20
+4455831.3168885
+ 10
+399168.6403690889
+ 20
+4455831.99652668
+ 10
+399168.6528604176
+ 20
+4455832.085440586
+ 10
+399168.76221185585
+ 20
+4455832.754437093
+ 10
+399168.77899772883
+ 20
+4455832.844205462
+ 10
+399168.9177314284
+ 20
+4455833.502560295
+ 10
+399168.93889591814
+ 20
+4455833.592618982
+ 10
+399169.10701187904
+ 20
+4455834.2403321415
+ 10
+399169.1325579016
+ 20
+4455834.3300889535
+ 10
+399169.33005612384
+ 20
+4455834.967160439
+ 10
+399169.3599009105
+ 20
+4455835.056013431
+ 10
+399169.586781394
+ 20
+4455835.6824432425
+ 10
+399169.6207564172
+ 20
+4455835.769800345
+ 10
+399169.87701916206
+ 20
+4455836.385588483
+ 10
+399169.9148747249
+ 20
+4455836.470887023
+ 10
+399170.2005197311
+ 20
+4455837.076033488
+ 10
+399170.24193394335
+ 20
+4455837.158758126
+ 10
+399170.55696121085
+ 20
+4455837.753262917
+ 10
+399170.601552616
+ 20
+4455837.832960673
+ 10
+399170.9459621449
+ 20
+4455838.4168237895
+ 10
+399170.9933049111
+ 20
+4455838.493115194
+ 10
+399171.36709670135
+ 20
+4455839.066336637
+ 10
+399171.4167370966
+ 20
+4455839.138922465
+ 10
+399171.8199111481
+ 20
+4455839.701502234
+ 10
+399171.8713840055
+ 20
+4455839.770165759
+ 10
+399172.30394031835
+ 20
+4455840.322103855
+ 10
+399172.356784348
+ 20
+4455840.386709002
+ 10
+399172.79162673134
+ 20
+4455840.8962542955
+ 10
+399173.171962066
+ 20
+4455841.3815588765
+ 10
+399173.5245181387
+ 20
+4455841.873507486
+ 10
+399173.84975994774
+ 20
+4455842.372276009
+ 10
+399174.1481488244
+ 20
+4455842.878122232
+ 10
+399174.42012642755
+ 20
+4455843.391385701
+ 10
+399174.6660981383
+ 20
+4455843.912483244
+ 10
+399174.8864170901
+ 20
+4455844.441900023
+ 10
+399175.08137013746
+ 20
+4455844.980176383
+ 10
+399175.25116696575
+ 20
+4455845.5278912755
+ 10
+399175.3959332652
+ 20
+4455846.085643416
+ 10
+399175.5157084814
+ 20
+4455846.6540315775
+ 10
+399175.61044817383
+ 20
+4455847.233635507
+ 10
+399175.68003054685
+ 20
+4455847.824998819
+ 10
+399175.72426634084
+ 20
+4455848.428614933
+ 10
+399175.742911033
+ 20
+4455849.044916709
+ 10
+399175.7352131044
+ 20
+4455849.714741346
+ 10
+399175.7357343833
+ 20
+4455849.788841684
+ 10
+399175.754036371
+ 20
+4455850.504690724
+ 10
+399175.757238823
+ 20
+4455850.57770399
+ 10
+399175.8020204054
+ 20
+4455851.297838869
+ 10
+399175.8077715776
+ 20
+4455851.369503374
+ 10
+399175.87903275486
+ 20
+4455852.093924091
+ 10
+399175.8871772464
+ 20
+4455852.164006633
+ 10
+399175.9849180184
+ 20
+4455852.892713189
+ 10
+399175.9952825168
+ 20
+4455852.961011509
+ 10
+399176.1195028836
+ 20
+4455853.694003905
+ 10
+399176.13190127566
+ 20
+4455853.760347963
+ 10
+399176.28260123724
+ 20
+4455854.4976261975
+ 10
+399176.2968395559
+ 20
+4455854.561878346
+ 10
+399176.47401911224
+ 20
+4455855.303442419
+ 10
+399176.4899001262
+ 20
+4455855.365496606
+ 10
+399176.6935592773
+ 20
+4455856.111346518
+ 10
+399176.7108865801
+ 20
+4455856.171126715
+ 10
+399176.94102532597
+ 20
+4455856.921262465
+ 10
+399176.9596068352
+ 20
+4455856.978720475
+ 10
+399177.2162251758
+ 20
+4455857.733142065
+ 10
+399177.23587599944
+ 20
+4455857.788254909
+ 10
+399177.5189739348
+ 20
+4455858.546962338
+ 10
+399177.53951860534
+ 20
+4455858.599729399
+ 10
+399177.84909613547
+ 20
+4455859.362722667
+ 10
+399177.87037024274
+ 20
+4455859.413162722
+ 10
+399178.2064273677
+ 20
+4455860.1804418275
+ 10
+399178.2282786452
+ 20
+4455860.228590098
+ 10
+399178.5908153649
+ 20
+4455861.000155043
+ 10
+399178.61310429743
+ 20
+4455861.046060367
+ 10
+399179.0021206119
+ 20
+4455861.82191115
+ 10
+399179.02472064056
+ 20
+4455861.865633332
+ 10
+399182.55643586913
+ 20
+4455868.496794621
+ 10
+399186.0869312026
+ 20
+4455866.616474781
+ 10
+399182.5667849974
+ 20
+4455860.007035532
+ 10
+399182.20023699885
+ 20
+4455859.275995364
+ 10
+399181.85979579587
+ 20
+4455858.55145497
+ 10
+399181.5453282941
+ 20
+4455857.833468872
+ 10
+399181.25668849854
+ 20
+4455857.12207932
+ 10
+399180.9937179118
+ 20
+4455856.417313539
+ 10
+399180.75624637376
+ 20
+4455855.719180838
+ 10
+399180.54409341526
+ 20
+4455855.027669646
+ 10
+399180.35707018786
+ 20
+4455854.342744579
+ 10
+399180.19498201355
+ 20
+4455853.6643437
+ 10
+399180.0576315713
+ 20
+4455852.992376099
+ 10
+399179.9448226995
+ 20
+4455852.326719997
+ 10
+399179.8563647496
+ 20
+4455851.667221543
+ 10
+399179.79207737395
+ 20
+4455851.013694496
+ 10
+399179.75179557956
+ 20
+4455850.365920935
+ 10
+399179.73537483043
+ 20
+4455849.723653127
+ 10
+399179.7431265846
+ 20
+4455849.049144925
+ 10
+399179.7423440598
+ 20
+4455848.96568413
+ 10
+399179.72113940556
+ 20
+4455848.264762603
+ 10
+399179.7167048907
+ 20
+4455848.17906272
+ 10
+399179.66611797514
+ 20
+4455847.488782867
+ 10
+399179.65776430373
+ 20
+4455847.401243805
+ 10
+399179.5777951268
+ 20
+4455846.721605625
+ 10
+399179.5653037981
+ 20
+4455846.632691719
+ 10
+399179.4559523599
+ 20
+4455845.963695212
+ 10
+399179.4391664869
+ 20
+4455845.873926843
+ 10
+399179.30043278734
+ 20
+4455845.21557201
+ 10
+399179.27926829754
+ 20
+4455845.125513323
+ 10
+399179.1111523367
+ 20
+4455844.477800163
+ 10
+399179.08560631407
+ 20
+4455844.388043351
+ 10
+399178.8881080919
+ 20
+4455843.750971866
+ 10
+399178.8582633052
+ 20
+4455843.662118874
+ 10
+399178.63138282165
+ 20
+4455843.0356890615
+ 10
+399178.5974077985
+ 20
+4455842.94833196
+ 10
+399178.3411450536
+ 20
+4455842.332543822
+ 10
+399178.3032894908
+ 20
+4455842.247245281
+ 10
+399178.01764448464
+ 20
+4455841.642098817
+ 10
+399177.9762302724
+ 20
+4455841.559374179
+ 10
+399177.6612030048
+ 20
+4455840.964869388
+ 10
+399177.6166115997
+ 20
+4455840.885171632
+ 10
+399177.27220207086
+ 20
+4455840.3013085155
+ 10
+399177.22485930455
+ 20
+4455840.22501711
+ 10
+399176.8510675144
+ 20
+4455839.651795668
+ 10
+399176.80142711906
+ 20
+4455839.57920984
+ 10
+399176.3982530676
+ 20
+4455839.016630071
+ 10
+399176.34678021015
+ 20
+4455838.947966546
+ 10
+399175.9142238973
+ 20
+4455838.39602845
+ 10
+399175.86137986765
+ 20
+4455838.331423302
+ 10
+399175.4265374844
+ 20
+4455837.8218780095
+ 10
+399175.0462021497
+ 20
+4455837.3365734285
+ 10
+399174.693646077
+ 20
+4455836.844624819
+ 10
+399174.368404268
+ 20
+4455836.345856296
+ 10
+399174.0700153913
+ 20
+4455835.840010072
+ 10
+399173.79803778813
+ 20
+4455835.326746604
+ 10
+399173.55206607736
+ 20
+4455834.805649061
+ 10
+399173.3317471256
+ 20
+4455834.276232282
+ 10
+399173.1367940783
+ 20
+4455833.737955922
+ 10
+399172.96699725
+ 20
+4455833.1902410295
+ 10
+399172.82223095046
+ 20
+4455832.632488889
+ 10
+399172.70245573425
+ 20
+4455832.0641007265
+ 10
+399172.60771604185
+ 20
+4455831.484496798
+ 10
+399172.5381336689
+ 20
+4455830.893133486
+ 10
+399172.49389787484
+ 20
+4455830.289517372
+ 10
+399172.47525318275
+ 20
+4455829.673215596
+ 10
+399172.48295111133
+ 20
+4455829.003390958
+ 10
+399172.48216858646
+ 20
+4455828.919930164
+ 10
+399172.4609639322
+ 20
+4455828.219008636
+ 10
+399172.4565294174
+ 20
+4455828.133308753
+ 10
+399172.4059425018
+ 20
+4455827.4430289
+ 10
+399172.3975888304
+ 20
+4455827.355489838
+ 10
+399172.3176196535
+ 20
+4455826.675851658
+ 10
+399172.3051283248
+ 20
+4455826.586937752
+ 10
+399172.19577688654
+ 20
+4455825.917941245
+ 10
+399172.17899101356
+ 20
+4455825.828172876
+ 10
+399172.040257314
+ 20
+4455825.169818043
+ 10
+399172.01909282425
+ 20
+4455825.079759356
+ 10
+399171.85097686335
+ 20
+4455824.432046196
+ 10
+399171.8254308408
+ 20
+4455824.342289384
+ 10
+399171.62793261855
+ 20
+4455823.705217899
+ 10
+399171.59808783187
+ 20
+4455823.616364907
+ 10
+399171.37120734836
+ 20
+4455822.989935095
+ 10
+399171.33723232517
+ 20
+4455822.9025779925
+ 10
+399171.08096958033
+ 20
+4455822.286789855
+ 10
+399171.04311401746
+ 20
+4455822.201491315
+ 10
+399170.7574690113
+ 20
+4455821.59634485
+ 10
+399170.71605479904
+ 20
+4455821.513620212
+ 10
+399170.40102753154
+ 20
+4455820.919115421
+ 10
+399170.3564361264
+ 20
+4455820.839417665
+ 10
+399170.0120265975
+ 20
+4455820.255554548
+ 10
+399169.9646838312
+ 20
+4455820.179263144
+ 10
+399169.59089204104
+ 20
+4455819.606041701
+ 10
+399169.5412516458
+ 20
+4455819.533455873
+ 10
+399169.1380775943
+ 20
+4455818.970876104
+ 10
+399169.08660473686
+ 20
+4455818.902212579
+ 10
+399168.65404842404
+ 20
+4455818.350274483
+ 10
+399168.60120439436
+ 20
+4455818.285669336
+ 10
+399168.16636201105
+ 20
+4455817.776124042
+ 10
+399167.7860266764
+ 20
+4455817.290819461
+ 10
+399167.43347060366
+ 20
+4455816.798870852
+ 10
+399167.10822879465
+ 20
+4455816.300102329
+ 10
+399166.809839918
+ 20
+4455815.794256106
+ 10
+399166.53786231484
+ 20
+4455815.280992637
+ 10
+399166.2918906041
+ 20
+4455814.759895094
+ 10
+399166.0715716523
+ 20
+4455814.230478315
+ 10
+399165.87661860493
+ 20
+4455813.692201955
+ 10
+399165.70682177664
+ 20
+4455813.1444870625
+ 10
+399165.5620554772
+ 20
+4455812.586734922
+ 10
+399165.44228026096
+ 20
+4455812.01834676
+ 10
+399165.34754056856
+ 20
+4455811.438742831
+ 10
+399165.27795819554
+ 20
+4455810.847379519
+ 10
+399165.23372240155
+ 20
+4455810.243763405
+ 10
+399165.2150777094
+ 20
+4455809.627461629
+ 10
+399165.222775638
+ 20
+4455808.957636991
+ 10
+399165.22199311317
+ 20
+4455808.874176197
+ 10
+399165.20078845887
+ 20
+4455808.17325467
+ 10
+399165.1963539441
+ 20
+4455808.087554786
+ 10
+399165.1457670285
+ 20
+4455807.397274933
+ 10
+399165.1374133571
+ 20
+4455807.309735871
+ 10
+399165.0574441801
+ 20
+4455806.630097691
+ 10
+399165.0449528515
+ 20
+4455806.541183786
+ 10
+399164.93560141325
+ 20
+4455805.872187279
+ 10
+399164.9188155402
+ 20
+4455805.782418909
+ 10
+399164.7800818407
+ 20
+4455805.124064076
+ 10
+399164.7589173509
+ 20
+4455805.034005389
+ 10
+399164.59080139
+ 20
+4455804.386292229
+ 10
+399164.56525536743
+ 20
+4455804.296535417
+ 10
+399164.3677571452
+ 20
+4455803.659463932
+ 10
+399164.3379123586
+ 20
+4455803.5706109395
+ 10
+399164.111031875
+ 20
+4455802.944181128
+ 10
+399164.0770568519
+ 20
+4455802.856824026
+ 10
+399163.820794107
+ 20
+4455802.241035888
+ 10
+399163.7829385442
+ 20
+4455802.155737348
+ 10
+399163.49729353795
+ 20
+4455801.550590884
+ 10
+399163.4558793257
+ 20
+4455801.467866246
+ 10
+399163.1408520582
+ 20
+4455800.873361455
+ 10
+399163.09626065305
+ 20
+4455800.793663698
+ 10
+399162.7518511242
+ 20
+4455800.209800581
+ 10
+399162.7045083579
+ 20
+4455800.133509177
+ 10
+399162.33071656775
+ 20
+4455799.560287734
+ 10
+399162.2810761724
+ 20
+4455799.487701907
+ 10
+399161.87790212093
+ 20
+4455798.925122137
+ 10
+399161.8264292635
+ 20
+4455798.856458612
+ 10
+399161.3938729507
+ 20
+4455798.304520517
+ 10
+399161.341028921
+ 20
+4455798.239915369
+ 10
+399160.90618653776
+ 20
+4455797.730370076
+ 10
+399160.52585120307
+ 20
+4455797.245065494
+ 10
+399160.1732951304
+ 20
+4455796.753116885
+ 10
+399159.84805332136
+ 20
+4455796.254348363
+ 10
+399159.54966444464
+ 20
+4455795.748502139
+ 10
+399159.2776868415
+ 20
+4455795.23523867
+ 10
+399159.0317151307
+ 20
+4455794.714141128
+ 10
+399158.81139617896
+ 20
+4455794.184724348
+ 10
+399158.61644313164
+ 20
+4455793.646447988
+ 10
+399158.4466463033
+ 20
+4455793.098733096
+ 10
+399158.3018800038
+ 20
+4455792.540980955
+ 10
+399158.1821047876
+ 20
+4455791.972592793
+ 10
+399158.0873650952
+ 20
+4455791.392988864
+ 10
+399158.0177827222
+ 20
+4455790.801625553
+ 10
+399157.9735469282
+ 20
+4455790.198009438
+ 10
+399157.9549022361
+ 20
+4455789.581707662
+ 10
+399157.96260016464
+ 20
+4455788.9118830245
+ 10
+399157.9618176398
+ 20
+4455788.82842223
+ 10
+399157.9406129856
+ 20
+4455788.127500703
+ 10
+399157.9361784707
+ 20
+4455788.04180082
+ 10
+399157.88559155515
+ 20
+4455787.351520966
+ 10
+399157.87723788375
+ 20
+4455787.263981905
+ 10
+399157.79726870684
+ 20
+4455786.584343724
+ 10
+399157.78477737814
+ 20
+4455786.4954298185
+ 10
+399157.6754259399
+ 20
+4455785.826433312
+ 10
+399157.6586400669
+ 20
+4455785.736664942
+ 10
+399157.51990636735
+ 20
+4455785.07831011
+ 10
+399157.4987418776
+ 20
+4455784.988251422
+ 10
+399157.3306259167
+ 20
+4455784.340538263
+ 10
+399157.3050798941
+ 20
+4455784.25078145
+ 10
+399157.1075816719
+ 20
+4455783.613709966
+ 10
+399157.0777368852
+ 20
+4455783.524856973
+ 10
+399156.85085640167
+ 20
+4455782.898427161
+ 10
+399156.81688137853
+ 20
+4455782.811070059
+ 10
+399156.56061863364
+ 20
+4455782.195281922
+ 10
+399156.5227630708
+ 20
+4455782.109983381
+ 10
+399156.23711806466
+ 20
+4455781.504836917
+ 10
+399156.1957038524
+ 20
+4455781.422112279
+ 10
+399155.88067658484
+ 20
+4455780.827607488
+ 10
+399155.8360851797
+ 20
+4455780.747909731
+ 10
+399155.4916756509
+ 20
+4455780.164046615
+ 10
+399155.44433288457
+ 20
+4455780.08775521
+ 10
+399155.0705410944
+ 20
+4455779.5145337675
+ 10
+399155.0209006991
+ 20
+4455779.44194794
+ 10
+399154.6177266476
+ 20
+4455778.87936817
+ 10
+399154.56625379017
+ 20
+4455778.810704645
+ 10
+399154.13369747734
+ 20
+4455778.25876655
+ 10
+399154.08085344767
+ 20
+4455778.194161402
+ 10
+399153.6379951266
+ 20
+4455777.675223089
+ 10
+399153.2368564309
+ 20
+4455777.176186669
+ 10
+399152.8588076404
+ 20
+4455776.67548412
+ 10
+399152.50365546026
+ 20
+4455776.173151101
+ 10
+399152.1711911245
+ 20
+4455775.669199819
+ 10
+399151.8611925686
+ 20
+4455775.163615456
+ 10
+399151.57342740527
+ 20
+4455774.656352844
+ 10
+399151.3076567113
+ 20
+4455774.147333623
+ 10
+399151.063639584
+ 20
+4455773.636444081
+ 10
+399150.84113835945
+ 20
+4455773.123533919
+ 10
+399150.63992432243
+ 20
+4455772.608416137
+ 10
+399150.4597836743
+ 20
+4455772.090868184
+ 10
+399150.30052347237
+ 20
+4455771.570634479
+ 10
+399150.1619772244
+ 20
+4455771.04743028
+ 10
+399150.04400981293
+ 20
+4455770.520946839
+ 10
+399149.94652145053
+ 20
+4455769.990857613
+ 10
+399149.8639601467
+ 20
+4455769.418782667
+ 10
+399149.86266591825
+ 20
+4455769.4099541865
+ 10
+399149.77567517024
+ 20
+4455768.825638746
+ 10
+399149.7742178404
+ 20
+4455768.816010865
+ 10
+399149.6883044352
+ 20
+4455768.257611968
+ 10
+399149.68665396416
+ 20
+4455768.247071761
+ 10
+399149.6018179018
+ 20
+4455767.714589406
+ 10
+399149.5999368566
+ 20
+4455767.703001804
+ 10
+399149.5161781371
+ 20
+4455767.196435992
+ 10
+399149.5140193757
+ 20
+4455767.183638126
+ 10
+399149.431337999
+ 20
+4455766.7029888565
+ 10
+399149.42884146
+ 20
+4455766.688782603
+ 10
+399149.3472374261
+ 20
+4455766.234049876
+ 10
+399149.3443256042
+ 20
+4455766.2181918835
+ 10
+399149.3302375149
+ 20
+4455766.143170787
+ 10
+399151.5542651957
+ 20
+4455765.337671964
+ 10
+399149.8515974017
+ 20
+4455760.636510152
+ 10
+399148.7948638727
+ 20
+4455761.019238128
+ 10
+399146.8281578088
+ 20
+4455762.246788585
+ 10
+399142.80485772504
+ 20
+4455764.672609594
+ 10
+399144.03240629635
+ 20
+4455768.061940434
+ 10
+399145.5140451454
+ 20
+4455767.525320158
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+LWPOLYLINE
+  5
+A1
+330
+17
+100
+AcDbEntity
+  8
+OYUN
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399158.0308021596
+ 20
+4455816.306460247
+ 10
+399160.41453707113
+ 20
+4455822.888086785
+ 10
+399154.7731428966
+ 20
+4455824.931288137
+ 10
+399152.3894079851
+ 20
+4455818.3496616
+  0
+LWPOLYLINE
+  5
+A2
+330
+17
+100
+AcDbEntity
+  8
+ORTAK
+100
+AcDbPolyline
+ 90
+5
+ 70
+1
+ 10
+399159.1006171445
+ 20
+4455814.855427546
+ 10
+399138.7023837925
+ 20
+4455822.243264079
+ 10
+399139.1332156897
+ 20
+4455823.4341773195
+ 10
+399141.65901434765
+ 20
+4455830.744532908
+ 10
+399162.16541917354
+ 20
+4455823.317518809
+  0
+LWPOLYLINE
+  5
+A3
+330
+17
+100
+AcDbEntity
+  8
+ORTAK
+100
+AcDbPolyline
+ 90
+5
+ 70
+1
+ 10
+399157.5449675231
+ 20
+4455876.722848013
+ 10
+399158.6136779908
+ 20
+4455879.815989866
+ 10
+399164.6009148724
+ 20
+4455881.957267867
+ 10
+399180.25863028545
+ 20
+4455873.273895173
+ 10
+399178.72897147294
+ 20
+4455869.050420917
+  0
+LWPOLYLINE
+  5
+A4
+330
+17
+100
+AcDbEntity
+  8
+HAVUZ
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399149.3410241052
+ 20
+4455820.783184527
+ 10
+399150.87342511973
+ 20
+4455825.014230158
+ 10
+399142.411333858
+ 20
+4455828.079032187
+ 10
+399140.8789328434
+ 20
+4455823.847986557
+  0
+HATCH
+  5
+A5
+330
+17
+100
+AcDbEntity
+  8
+HAVUZ
+ 62
+150
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399149.3410241052
+ 20
+4455820.783184527
+ 10
+399150.87342511973
+ 20
+4455825.014230158
+ 10
+399142.411333858
+ 20
+4455828.079032187
+ 10
+399140.8789328434
+ 20
+4455823.847986557
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+LWPOLYLINE
+  5
+A6
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399151.40479016997
+ 20
+4455761.988394845
+ 10
+399152.25612406695
+ 20
+4455764.338975752
+ 10
+399149.9055431609
+ 20
+4455765.190309648
+ 10
+399149.05420926394
+ 20
+4455762.839728743
+  0
+LWPOLYLINE
+  5
+A7
+330
+17
+100
+AcDbEntity
+  8
+RAMPA
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399178.21817113477
+ 20
+4455867.640072373
+ 10
+399176.174969782
+ 20
+4455861.998678198
+ 10
+399155.09544760495
+ 20
+4455869.633264064
+ 10
+399157.0550635394
+ 20
+4455875.304931223
+  0
+LWPOLYLINE
+  5
+A8
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399154.0130084095
+ 20
+4455766.937093563
+ 10
+399189.06306170183
+ 20
+4455863.71226758
+ 10
+399178.21817113477
+ 20
+4455867.640072373
+ 10
+399143.16811784246
+ 20
+4455770.864898357
+  0
+LWPOLYLINE
+  5
+A9
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399154.0130084095
+ 20
+4455766.937093563
+ 10
+399154.8643423065
+ 20
+4455769.28767447
+ 10
+399150.1631804944
+ 20
+4455770.990342264
+ 10
+399149.3118465974
+ 20
+4455768.639761358
+  0
+LWPOLYLINE
+  5
+AA
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399154.8643423065
+ 20
+4455769.28767447
+ 10
+399155.7156762035
+ 20
+4455771.638255375
+ 10
+399151.01451439137
+ 20
+4455773.34092317
+ 10
+399150.1631804944
+ 20
+4455770.990342264
+  0
+LWPOLYLINE
+  5
+AB
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399155.7156762035
+ 20
+4455771.638255375
+ 10
+399156.5670101004
+ 20
+4455773.988836282
+ 10
+399151.86584828835
+ 20
+4455775.691504076
+ 10
+399151.01451439137
+ 20
+4455773.34092317
+  0
+LWPOLYLINE
+  5
+AC
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399156.5670101004
+ 20
+4455773.988836282
+ 10
+399157.4183439974
+ 20
+4455776.339417188
+ 10
+399152.7171821853
+ 20
+4455778.042084982
+ 10
+399151.86584828835
+ 20
+4455775.691504076
+  0
+LWPOLYLINE
+  5
+AD
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399157.4183439974
+ 20
+4455776.339417188
+ 10
+399158.26967789436
+ 20
+4455778.689998094
+ 10
+399153.56851608225
+ 20
+4455780.392665888
+ 10
+399152.7171821853
+ 20
+4455778.042084982
+  0
+LWPOLYLINE
+  5
+AE
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399158.26967789436
+ 20
+4455778.689998094
+ 10
+399159.12101179134
+ 20
+4455781.0405790005
+ 10
+399154.4198499792
+ 20
+4455782.743246794
+ 10
+399153.56851608225
+ 20
+4455780.392665888
+  0
+LWPOLYLINE
+  5
+AF
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399159.12101179134
+ 20
+4455781.0405790005
+ 10
+399159.9723456883
+ 20
+4455783.391159906
+ 10
+399155.2711838762
+ 20
+4455785.0938277
+ 10
+399154.4198499792
+ 20
+4455782.743246794
+  0
+LWPOLYLINE
+  5
+B0
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399159.9723456883
+ 20
+4455783.391159906
+ 10
+399160.82367958524
+ 20
+4455785.741740813
+ 10
+399156.1225177732
+ 20
+4455787.444408606
+ 10
+399155.2711838762
+ 20
+4455785.0938277
+  0
+LWPOLYLINE
+  5
+B1
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399160.82367958524
+ 20
+4455785.741740813
+ 10
+399161.6750134822
+ 20
+4455788.092321718
+ 10
+399156.97385167016
+ 20
+4455789.794989512
+ 10
+399156.1225177732
+ 20
+4455787.444408606
+  0
+LWPOLYLINE
+  5
+B2
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399161.6750134822
+ 20
+4455788.092321718
+ 10
+399162.5263473792
+ 20
+4455790.442902625
+ 10
+399157.8251855671
+ 20
+4455792.145570418
+ 10
+399156.97385167016
+ 20
+4455789.794989512
+  0
+LWPOLYLINE
+  5
+B3
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399162.5263473792
+ 20
+4455790.442902625
+ 10
+399163.3776812762
+ 20
+4455792.79348353
+ 10
+399158.67651946406
+ 20
+4455794.496151324
+ 10
+399157.8251855671
+ 20
+4455792.145570418
+  0
+LWPOLYLINE
+  5
+B4
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399163.3776812762
+ 20
+4455792.79348353
+ 10
+399164.22901517316
+ 20
+4455795.144064437
+ 10
+399159.52785336104
+ 20
+4455796.84673223
+ 10
+399158.67651946406
+ 20
+4455794.496151324
+  0
+LWPOLYLINE
+  5
+B5
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399164.22901517316
+ 20
+4455795.144064437
+ 10
+399165.0803490701
+ 20
+4455797.494645342
+ 10
+399160.379187258
+ 20
+4455799.197313136
+ 10
+399159.52785336104
+ 20
+4455796.84673223
+  0
+LWPOLYLINE
+  5
+B6
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399165.0803490701
+ 20
+4455797.494645342
+ 10
+399165.93168296706
+ 20
+4455799.845226249
+ 10
+399161.23052115494
+ 20
+4455801.547894042
+ 10
+399160.379187258
+ 20
+4455799.197313136
+  0
+LWPOLYLINE
+  5
+B7
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399165.93168296706
+ 20
+4455799.845226249
+ 10
+399166.78301686404
+ 20
+4455802.195807154
+ 10
+399162.0818550519
+ 20
+4455803.8984749485
+ 10
+399161.23052115494
+ 20
+4455801.547894042
+  0
+LWPOLYLINE
+  5
+B8
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399166.78301686404
+ 20
+4455802.195807154
+ 10
+399167.634350761
+ 20
+4455804.546388061
+ 10
+399162.9331889489
+ 20
+4455806.249055854
+ 10
+399162.0818550519
+ 20
+4455803.8984749485
+  0
+LWPOLYLINE
+  5
+B9
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399167.634350761
+ 20
+4455804.546388061
+ 10
+399168.48568465794
+ 20
+4455806.896968966
+ 10
+399163.7845228459
+ 20
+4455808.599636761
+ 10
+399162.9331889489
+ 20
+4455806.249055854
+  0
+LWPOLYLINE
+  5
+BA
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399168.48568465794
+ 20
+4455806.896968966
+ 10
+399169.3370185549
+ 20
+4455809.247549873
+ 10
+399164.63585674285
+ 20
+4455810.950217667
+ 10
+399163.7845228459
+ 20
+4455808.599636761
+  0
+LWPOLYLINE
+  5
+BB
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399169.3370185549
+ 20
+4455809.247549873
+ 10
+399170.1883524519
+ 20
+4455811.598130778
+ 10
+399165.4871906398
+ 20
+4455813.300798573
+ 10
+399164.63585674285
+ 20
+4455810.950217667
+  0
+LWPOLYLINE
+  5
+BC
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399170.1883524519
+ 20
+4455811.598130778
+ 10
+399171.0396863489
+ 20
+4455813.948711685
+ 10
+399166.33852453675
+ 20
+4455815.651379479
+ 10
+399165.4871906398
+ 20
+4455813.300798573
+  0
+LWPOLYLINE
+  5
+BD
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399171.0396863489
+ 20
+4455813.948711685
+ 10
+399171.89102024585
+ 20
+4455816.2992925905
+ 10
+399167.18985843373
+ 20
+4455818.001960385
+ 10
+399166.33852453675
+ 20
+4455815.651379479
+  0
+LWPOLYLINE
+  5
+BE
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399171.89102024585
+ 20
+4455816.2992925905
+ 10
+399172.74235414277
+ 20
+4455818.649873497
+ 10
+399168.0411923307
+ 20
+4455820.352541291
+ 10
+399167.18985843373
+ 20
+4455818.001960385
+  0
+LWPOLYLINE
+  5
+BF
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399172.74235414277
+ 20
+4455818.649873497
+ 10
+399173.59368803975
+ 20
+4455821.0004544025
+ 10
+399168.8925262277
+ 20
+4455822.703122197
+ 10
+399168.0411923307
+ 20
+4455820.352541291
+  0
+LWPOLYLINE
+  5
+C0
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399173.59368803975
+ 20
+4455821.0004544025
+ 10
+399174.4450219367
+ 20
+4455823.351035309
+ 10
+399169.7438601246
+ 20
+4455825.053703103
+ 10
+399168.8925262277
+ 20
+4455822.703122197
+  0
+LWPOLYLINE
+  5
+C1
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399174.4450219367
+ 20
+4455823.351035309
+ 10
+399175.2963558337
+ 20
+4455825.701616215
+ 10
+399170.5951940216
+ 20
+4455827.404284009
+ 10
+399169.7438601246
+ 20
+4455825.053703103
+  0
+LWPOLYLINE
+  5
+C2
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399175.2963558337
+ 20
+4455825.701616215
+ 10
+399176.1476897306
+ 20
+4455828.052197121
+ 10
+399171.44652791857
+ 20
+4455829.754864915
+ 10
+399170.5951940216
+ 20
+4455827.404284009
+  0
+LWPOLYLINE
+  5
+C3
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399176.1476897306
+ 20
+4455828.052197121
+ 10
+399176.9990236276
+ 20
+4455830.402778027
+ 10
+399172.29786181555
+ 20
+4455832.105445821
+ 10
+399171.44652791857
+ 20
+4455829.754864915
+  0
+LWPOLYLINE
+  5
+C4
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399176.9990236276
+ 20
+4455830.402778027
+ 10
+399177.8503575246
+ 20
+4455832.753358933
+ 10
+399173.14919571247
+ 20
+4455834.456026727
+ 10
+399172.29786181555
+ 20
+4455832.105445821
+  0
+LWPOLYLINE
+  5
+C5
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399177.8503575246
+ 20
+4455832.753358933
+ 10
+399178.70169142156
+ 20
+4455835.10393984
+ 10
+399174.00052960945
+ 20
+4455836.806607633
+ 10
+399173.14919571247
+ 20
+4455834.456026727
+  0
+LWPOLYLINE
+  5
+C6
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399178.70169142156
+ 20
+4455835.10393984
+ 10
+399179.55302531854
+ 20
+4455837.454520745
+ 10
+399174.8518635064
+ 20
+4455839.157188539
+ 10
+399174.00052960945
+ 20
+4455836.806607633
+  0
+LWPOLYLINE
+  5
+C7
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399179.55302531854
+ 20
+4455837.454520745
+ 10
+399180.40435921546
+ 20
+4455839.805101652
+ 10
+399175.7031974034
+ 20
+4455841.507769445
+ 10
+399174.8518635064
+ 20
+4455839.157188539
+  0
+LWPOLYLINE
+  5
+C8
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399180.40435921546
+ 20
+4455839.805101652
+ 10
+399181.25569311244
+ 20
+4455842.155682557
+ 10
+399176.5545313004
+ 20
+4455843.858350351
+ 10
+399175.7031974034
+ 20
+4455841.507769445
+  0
+LWPOLYLINE
+  5
+C9
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399181.25569311244
+ 20
+4455842.155682557
+ 10
+399182.1070270094
+ 20
+4455844.506263464
+ 10
+399177.4058651973
+ 20
+4455846.208931257
+ 10
+399176.5545313004
+ 20
+4455843.858350351
+  0
+LWPOLYLINE
+  5
+CA
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399182.1070270094
+ 20
+4455844.506263464
+ 10
+399182.9583609064
+ 20
+4455846.856844369
+ 10
+399178.2571990943
+ 20
+4455848.5595121635
+ 10
+399177.4058651973
+ 20
+4455846.208931257
+  0
+LWPOLYLINE
+  5
+CB
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399182.9583609064
+ 20
+4455846.856844369
+ 10
+399183.8096948034
+ 20
+4455849.207425276
+ 10
+399179.10853299126
+ 20
+4455850.910093069
+ 10
+399178.2571990943
+ 20
+4455848.5595121635
+  0
+LWPOLYLINE
+  5
+CC
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399183.8096948034
+ 20
+4455849.207425276
+ 10
+399184.6610287003
+ 20
+4455851.558006181
+ 10
+399179.95986688824
+ 20
+4455853.260673976
+ 10
+399179.10853299126
+ 20
+4455850.910093069
+  0
+LWPOLYLINE
+  5
+CD
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399184.6610287003
+ 20
+4455851.558006181
+ 10
+399185.5123625973
+ 20
+4455853.908587088
+ 10
+399180.81120078516
+ 20
+4455855.611254881
+ 10
+399179.95986688824
+ 20
+4455853.260673976
+  0
+LWPOLYLINE
+  5
+CE
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399185.5123625973
+ 20
+4455853.908587088
+ 10
+399186.36369649426
+ 20
+4455856.259167993
+ 10
+399181.66253468214
+ 20
+4455857.961835788
+ 10
+399180.81120078516
+ 20
+4455855.611254881
+  0
+LWPOLYLINE
+  5
+CF
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399186.36369649426
+ 20
+4455856.259167993
+ 10
+399187.21503039123
+ 20
+4455858.6097489
+ 10
+399182.5138685791
+ 20
+4455860.312416693
+ 10
+399181.66253468214
+ 20
+4455857.961835788
+  0
+LWPOLYLINE
+  5
+D0
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399187.21503039123
+ 20
+4455858.6097489
+ 10
+399188.06636428816
+ 20
+4455860.9603298055
+ 10
+399183.3652024761
+ 20
+4455862.6629976
+ 10
+399182.5138685791
+ 20
+4455860.312416693
+  0
+LWPOLYLINE
+  5
+D1
+330
+17
+100
+AcDbEntity
+  8
+KAPALI_OTOPARK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399188.06636428816
+ 20
+4455860.9603298055
+ 10
+399188.91769818513
+ 20
+4455863.310910712
+ 10
+399184.2165363731
+ 20
+4455865.013578505
+ 10
+399183.3652024761
+ 20
+4455862.6629976
+  0
+LWPOLYLINE
+  5
+D2
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+12
+ 70
+1
+ 10
+399145.90561376617
+ 20
+4455769.9945550505
+ 10
+399145.81999692525
+ 20
+4455769.419468121
+ 10
+399145.7356350833
+ 20
+4455768.871153694
+ 10
+399145.6525618315
+ 20
+4455768.349735802
+ 10
+399145.57081925665
+ 20
+4455767.855363466
+ 10
+399145.5140451454
+ 20
+4455767.525320158
+ 10
+399144.03240629635
+ 20
+4455768.061940434
+ 10
+399142.80485772504
+ 20
+4455764.672609594
+ 10
+399140.35156563343
+ 20
+4455766.151805122
+ 10
+399146.11355765496
+ 20
+4455771.263870609
+ 10
+399146.0055245702
+ 20
+4455770.67644486
+ 10
+399145.9930445897
+ 20
+4455770.60037135
+  0
+LWPOLYLINE
+  5
+D3
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+67
+ 70
+1
+ 10
+399149.8515974017
+ 20
+4455760.636510152
+ 10
+399150.29429102817
+ 20
+4455761.858812223
+ 10
+399151.2345233906
+ 20
+4455761.518278664
+ 10
+399151.2814227154
+ 20
+4455761.50385334
+ 10
+399151.32951013616
+ 20
+4455761.494094414
+ 10
+399151.37832254486
+ 20
+4455761.489095872
+ 10
+399151.42738985125
+ 20
+4455761.488905853
+ 10
+399151.47623951035
+ 20
+4455761.493526184
+ 10
+399151.5244010733
+ 20
+4455761.502912372
+ 10
+399151.5714107178
+ 20
+4455761.516974022
+ 10
+399151.61681571533
+ 20
+4455761.535575711
+ 10
+399151.660178791
+ 20
+4455761.558538297
+ 10
+399151.7010823346
+ 20
+4455761.585640636
+ 10
+399151.7391324227
+ 20
+4455761.616621719
+ 10
+399151.77396261215
+ 20
+4455761.65118318
+ 10
+399151.80523746915
+ 20
+4455761.6889921725
+ 10
+399151.83265579975
+ 20
+4455761.729684577
+ 10
+399151.8559535505
+ 20
+4455761.772868504
+ 10
+399151.8749063512
+ 20
+4455761.818128066
+ 10
+399152.7262402481
+ 20
+4455764.168708973
+ 10
+399152.74066557304
+ 20
+4455764.215608297
+ 10
+399152.7504244984
+ 20
+4455764.263695718
+ 10
+399152.7554230403
+ 20
+4455764.312508127
+ 10
+399152.7556130602
+ 20
+4455764.361575433
+ 10
+399152.75099272805
+ 20
+4455764.410425092
+ 10
+399152.74160654016
+ 20
+4455764.458586655
+ 10
+399152.72754489066
+ 20
+4455764.5055963
+ 10
+399152.70894320094
+ 20
+4455764.551001297
+ 10
+399152.68598061544
+ 20
+4455764.594364373
+ 10
+399152.65887827636
+ 20
+4455764.635267916
+ 10
+399152.62789719406
+ 20
+4455764.673318004
+ 10
+399152.59333573334
+ 20
+4455764.708148194
+ 10
+399152.5555267399
+ 20
+4455764.739423051
+ 10
+399152.5148343351
+ 20
+4455764.766841382
+ 10
+399152.471650409
+ 20
+4455764.790139132
+ 10
+399152.4263908463
+ 20
+4455764.809091933
+ 10
+399151.4861584839
+ 20
+4455765.149625491
+ 10
+399151.5542651957
+ 20
+4455765.337671964
+ 10
+399149.3302375149
+ 20
+4455766.143170787
+ 10
+399149.3443256042
+ 20
+4455766.2181918835
+ 10
+399149.3472374261
+ 20
+4455766.234049876
+ 10
+399149.42884146
+ 20
+4455766.688782603
+ 10
+399149.431337999
+ 20
+4455766.7029888565
+ 10
+399149.5140193757
+ 20
+4455767.183638126
+ 10
+399149.5161781371
+ 20
+4455767.196435992
+ 10
+399149.5999368566
+ 20
+4455767.703001804
+ 10
+399149.6018179018
+ 20
+4455767.714589406
+ 10
+399149.68665396416
+ 20
+4455768.247071761
+ 10
+399149.6883044352
+ 20
+4455768.257611968
+ 10
+399149.7742178404
+ 20
+4455768.816010865
+ 10
+399149.77567517024
+ 20
+4455768.825638746
+ 10
+399149.86266591825
+ 20
+4455769.4099541865
+ 10
+399149.8639601467
+ 20
+4455769.418782667
+ 10
+399149.94652145053
+ 20
+4455769.990857613
+ 10
+399150.04400981293
+ 20
+4455770.520946839
+ 10
+399150.1619772244
+ 20
+4455771.04743028
+ 10
+399150.30052347237
+ 20
+4455771.570634479
+ 10
+399150.4597836743
+ 20
+4455772.090868184
+ 10
+399150.63992432243
+ 20
+4455772.608416137
+ 10
+399150.84113835945
+ 20
+4455773.123533919
+ 10
+399151.063639584
+ 20
+4455773.636444081
+ 10
+399151.21620483766
+ 20
+4455773.9558642525
+ 10
+399155.9359571031
+ 20
+4455772.246463364
+ 10
+399153.3274700428
+ 20
+4455765.044283467
+ 10
+399160.93394985475
+ 20
+4455762.289366977
+ 10
+399158.320552674
+ 20
+4455755.073629961
+ 10
+399148.7948638727
+ 20
+4455761.019238128
+  0
+LWPOLYLINE
+  5
+D4
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399160.93394985475
+ 20
+4455762.289366977
+ 10
+399163.54243691504
+ 20
+4455769.491546873
+ 10
+399155.9359571031
+ 20
+4455772.246463364
+ 10
+399153.3274700428
+ 20
+4455765.044283467
+  0
+TEXT
+  5
+D5
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399158.7414336818
+ 20
+4455768.114124297
+ 30
+0.0
+ 40
+1.1
+  1
+K1
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399158.7414336818
+ 21
+4455768.114124297
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+D6
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399158.12847327604
+ 20
+4455766.421706044
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399158.12847327604
+ 21
+4455766.421706044
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+D7
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399176.4179989934
+ 20
+4455764.8282730365
+ 10
+399170.46600144124
+ 20
+4455747.492857496
+ 10
+399158.320552674
+ 20
+4455755.073629961
+ 10
+399160.93394985475
+ 20
+4455762.289366977
+ 10
+399168.54042966675
+ 20
+4455759.534450486
+ 10
+399171.14891672705
+ 20
+4455766.736630383
+  0
+LWPOLYLINE
+  5
+D8
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399168.54042966675
+ 20
+4455759.534450486
+ 10
+399171.14891672705
+ 20
+4455766.736630383
+ 10
+399163.54243691504
+ 20
+4455769.491546873
+ 10
+399160.93394985475
+ 20
+4455762.289366977
+  0
+TEXT
+  5
+D9
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399166.3479134938
+ 20
+4455765.359207806
+ 30
+0.0
+ 40
+1.1
+  1
+K2
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399166.3479134938
+ 21
+4455765.359207806
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+DA
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399165.734953088
+ 20
+4455763.666789554
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399165.734953088
+ 21
+4455763.666789554
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+DB
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+7
+ 70
+1
+ 10
+399167.17252465175
+ 20
+4455779.5144238565
+ 10
+399179.95477644703
+ 20
+4455774.884945159
+ 10
+399178.43730964797
+ 20
+4455770.7095908625
+ 10
+399176.4179989934
+ 20
+4455764.8282730365
+ 10
+399171.14891672705
+ 20
+4455766.736630383
+ 10
+399173.75740378734
+ 20
+4455773.938810279
+ 10
+399166.1509239754
+ 20
+4455776.69372677
+  0
+LWPOLYLINE
+  5
+DC
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399171.14891672705
+ 20
+4455766.736630383
+ 10
+399173.75740378734
+ 20
+4455773.938810279
+ 10
+399166.1509239754
+ 20
+4455776.69372677
+ 10
+399163.54243691504
+ 20
+4455769.491546873
+  0
+TEXT
+  5
+DD
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399168.9564005541
+ 20
+4455772.561387702
+ 30
+0.0
+ 40
+1.1
+  1
+K3
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399168.9564005541
+ 21
+4455772.561387702
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+DE
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399168.3434401483
+ 20
+4455770.86896945
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399168.3434401483
+ 21
+4455770.86896945
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+DF
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+31
+ 70
+1
+ 10
+399167.17252465175
+ 20
+4455779.5144238565
+ 10
+399166.1509239754
+ 20
+4455776.69372677
+ 10
+399158.5444441634
+ 20
+4455779.44864326
+ 10
+399155.9359571031
+ 20
+4455772.246463364
+ 10
+399151.21620483766
+ 20
+4455773.9558642525
+ 10
+399151.3076567113
+ 20
+4455774.147333623
+ 10
+399151.57342740527
+ 20
+4455774.656352844
+ 10
+399151.8611925686
+ 20
+4455775.163615456
+ 10
+399152.1711911245
+ 20
+4455775.669199819
+ 10
+399152.50365546026
+ 20
+4455776.173151101
+ 10
+399152.8588076404
+ 20
+4455776.67548412
+ 10
+399153.2368564309
+ 20
+4455777.176186669
+ 10
+399153.6379951266
+ 20
+4455777.675223089
+ 10
+399154.08085344767
+ 20
+4455778.194161402
+ 10
+399154.13369747734
+ 20
+4455778.25876655
+ 10
+399154.56625379017
+ 20
+4455778.810704645
+ 10
+399154.6177266476
+ 20
+4455778.87936817
+ 10
+399155.0209006991
+ 20
+4455779.44194794
+ 10
+399155.0705410944
+ 20
+4455779.5145337675
+ 10
+399155.44433288457
+ 20
+4455780.08775521
+ 10
+399155.4916756509
+ 20
+4455780.164046615
+ 10
+399155.8360851797
+ 20
+4455780.747909731
+ 10
+399155.88067658484
+ 20
+4455780.827607488
+ 10
+399156.1957038524
+ 20
+4455781.422112279
+ 10
+399156.23711806466
+ 20
+4455781.504836917
+ 10
+399156.5227630708
+ 20
+4455782.109983381
+ 10
+399156.56061863364
+ 20
+4455782.195281922
+ 10
+399156.81688137853
+ 20
+4455782.811070059
+ 10
+399156.85085640167
+ 20
+4455782.898427161
+ 10
+399156.96429664345
+ 20
+4455783.211642067
+ 10
+399167.17252465175
+ 20
+4455779.5144238565
+  0
+LWPOLYLINE
+  5
+E0
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399163.54243691504
+ 20
+4455769.491546873
+ 10
+399166.1509239754
+ 20
+4455776.69372677
+ 10
+399158.5444441634
+ 20
+4455779.44864326
+ 10
+399155.9359571031
+ 20
+4455772.246463364
+  0
+TEXT
+  5
+E1
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399161.34992074216
+ 20
+4455775.316304193
+ 30
+0.0
+ 40
+1.1
+  1
+K4
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399161.34992074216
+ 21
+4455775.316304193
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+E2
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399160.73696033633
+ 20
+4455773.623885941
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399160.73696033633
+ 21
+4455773.623885941
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+E3
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+30
+ 70
+1
+ 10
+399167.17252465175
+ 20
+4455779.5144238565
+ 10
+399156.96429664345
+ 20
+4455783.211642067
+ 10
+399157.0777368852
+ 20
+4455783.524856973
+ 10
+399157.1075816719
+ 20
+4455783.613709966
+ 10
+399157.3050798941
+ 20
+4455784.25078145
+ 10
+399157.3306259167
+ 20
+4455784.340538263
+ 10
+399157.4987418776
+ 20
+4455784.988251422
+ 10
+399157.51990636735
+ 20
+4455785.07831011
+ 10
+399157.6586400669
+ 20
+4455785.736664942
+ 10
+399157.6754259399
+ 20
+4455785.826433312
+ 10
+399157.78477737814
+ 20
+4455786.4954298185
+ 10
+399157.79726870684
+ 20
+4455786.584343724
+ 10
+399157.87723788375
+ 20
+4455787.263981905
+ 10
+399157.88559155515
+ 20
+4455787.351520966
+ 10
+399157.9361784707
+ 20
+4455788.04180082
+ 10
+399157.9406129856
+ 20
+4455788.127500703
+ 10
+399157.9618176398
+ 20
+4455788.82842223
+ 10
+399157.96260016464
+ 20
+4455788.9118830245
+ 10
+399157.9549022361
+ 20
+4455789.581707662
+ 10
+399157.9735469282
+ 20
+4455790.198009438
+ 10
+399158.0177827222
+ 20
+4455790.801625553
+ 10
+399158.0873650952
+ 20
+4455791.392988864
+ 10
+399158.1821047876
+ 20
+4455791.972592793
+ 10
+399158.3018800038
+ 20
+4455792.540980955
+ 10
+399158.4466463033
+ 20
+4455793.098733096
+ 10
+399158.61644313164
+ 20
+4455793.646447988
+ 10
+399158.7139196553
+ 20
+4455793.915586168
+ 10
+399163.19613257644
+ 20
+4455792.292217331
+ 10
+399160.5876455161
+ 20
+4455785.090037434
+ 10
+399168.1941253281
+ 20
+4455782.335120944
+  0
+LWPOLYLINE
+  5
+E4
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399168.1941253281
+ 20
+4455782.335120944
+ 10
+399170.8026123884
+ 20
+4455789.53730084
+ 10
+399163.19613257644
+ 20
+4455792.292217331
+ 10
+399160.5876455161
+ 20
+4455785.090037434
+  0
+TEXT
+  5
+E5
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399166.00160915515
+ 20
+4455788.159878263
+ 30
+0.0
+ 40
+1.1
+  1
+K5
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399166.00160915515
+ 21
+4455788.159878263
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+E6
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399165.38864874933
+ 20
+4455786.467460011
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399165.38864874933
+ 21
+4455786.467460011
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+E7
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+8
+ 70
+1
+ 10
+399167.17252465175
+ 20
+4455779.5144238565
+ 10
+399168.1941253281
+ 20
+4455782.335120944
+ 10
+399175.80060514004
+ 20
+4455779.580204453
+ 10
+399178.40909220034
+ 20
+4455786.78238435
+ 10
+399183.62594761583
+ 20
+4455784.892942536
+ 10
+399182.85590769805
+ 20
+4455782.867492678
+ 10
+399179.95477644703
+ 20
+4455774.884945159
+ 10
+399167.17252465175
+ 20
+4455779.5144238565
+  0
+LWPOLYLINE
+  5
+E8
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399175.80060514004
+ 20
+4455779.580204453
+ 10
+399178.40909220034
+ 20
+4455786.78238435
+ 10
+399170.8026123884
+ 20
+4455789.53730084
+ 10
+399168.1941253281
+ 20
+4455782.335120944
+  0
+TEXT
+  5
+E9
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399173.60808896716
+ 20
+4455785.404961773
+ 30
+0.0
+ 40
+1.1
+  1
+K6
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399173.60808896716
+ 21
+4455785.404961773
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+EA
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399172.99512856134
+ 20
+4455783.71254352
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399172.99512856134
+ 21
+4455783.71254352
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+EB
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399174.43270012503
+ 20
+4455799.5601778235
+ 10
+399187.4146292184
+ 20
+4455794.858379958
+ 10
+399183.62594761583
+ 20
+4455784.892942536
+ 10
+399178.40909220034
+ 20
+4455786.78238435
+ 10
+399181.0175792607
+ 20
+4455793.984564246
+ 10
+399173.4110994487
+ 20
+4455796.739480737
+  0
+LWPOLYLINE
+  5
+EC
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399178.40909220034
+ 20
+4455786.78238435
+ 10
+399181.0175792607
+ 20
+4455793.984564246
+ 10
+399173.4110994487
+ 20
+4455796.739480737
+ 10
+399170.8026123884
+ 20
+4455789.53730084
+  0
+TEXT
+  5
+ED
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399176.21657602745
+ 20
+4455792.607141669
+ 30
+0.0
+ 40
+1.1
+  1
+K7
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399176.21657602745
+ 21
+4455792.607141669
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+EE
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399175.6036156216
+ 20
+4455790.914723417
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399175.6036156216
+ 21
+4455790.914723417
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+EF
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+30
+ 70
+1
+ 10
+399173.4110994487
+ 20
+4455796.739480737
+ 10
+399165.80461963674
+ 20
+4455799.494397227
+ 10
+399163.19613257644
+ 20
+4455792.292217331
+ 10
+399158.7139196553
+ 20
+4455793.915586168
+ 10
+399158.81139617896
+ 20
+4455794.184724348
+ 10
+399159.0317151307
+ 20
+4455794.714141128
+ 10
+399159.2776868415
+ 20
+4455795.23523867
+ 10
+399159.54966444464
+ 20
+4455795.748502139
+ 10
+399159.84805332136
+ 20
+4455796.254348363
+ 10
+399160.1732951304
+ 20
+4455796.753116885
+ 10
+399160.52585120307
+ 20
+4455797.245065494
+ 10
+399160.90618653776
+ 20
+4455797.730370076
+ 10
+399161.341028921
+ 20
+4455798.239915369
+ 10
+399161.3938729507
+ 20
+4455798.304520517
+ 10
+399161.8264292635
+ 20
+4455798.856458612
+ 10
+399161.87790212093
+ 20
+4455798.925122137
+ 10
+399162.2810761724
+ 20
+4455799.487701907
+ 10
+399162.33071656775
+ 20
+4455799.560287734
+ 10
+399162.7045083579
+ 20
+4455800.133509177
+ 10
+399162.7518511242
+ 20
+4455800.209800581
+ 10
+399163.09626065305
+ 20
+4455800.793663698
+ 10
+399163.1408520582
+ 20
+4455800.873361455
+ 10
+399163.4558793257
+ 20
+4455801.467866246
+ 10
+399163.49729353795
+ 20
+4455801.550590884
+ 10
+399163.7829385442
+ 20
+4455802.155737348
+ 10
+399163.820794107
+ 20
+4455802.241035888
+ 10
+399164.0770568519
+ 20
+4455802.856824026
+ 10
+399164.111031875
+ 20
+4455802.944181128
+ 10
+399164.2244721168
+ 20
+4455803.257396034
+ 10
+399174.43270012503
+ 20
+4455799.5601778235
+  0
+LWPOLYLINE
+  5
+F0
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399170.8026123884
+ 20
+4455789.53730084
+ 10
+399173.4110994487
+ 20
+4455796.739480737
+ 10
+399165.80461963674
+ 20
+4455799.494397227
+ 10
+399163.19613257644
+ 20
+4455792.292217331
+  0
+TEXT
+  5
+F1
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399168.61009621545
+ 20
+4455795.36205816
+ 30
+0.0
+ 40
+1.1
+  1
+K8
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399168.61009621545
+ 21
+4455795.36205816
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+F2
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399167.9971358096
+ 20
+4455793.669639907
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399167.9971358096
+ 21
+4455793.669639907
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+F3
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+30
+ 70
+1
+ 10
+399174.43270012503
+ 20
+4455799.5601778235
+ 10
+399164.2244721168
+ 20
+4455803.257396034
+ 10
+399164.3379123586
+ 20
+4455803.5706109395
+ 10
+399164.3677571452
+ 20
+4455803.659463932
+ 10
+399164.56525536743
+ 20
+4455804.296535417
+ 10
+399164.59080139
+ 20
+4455804.386292229
+ 10
+399164.7589173509
+ 20
+4455805.034005389
+ 10
+399164.7800818407
+ 20
+4455805.124064076
+ 10
+399164.9188155402
+ 20
+4455805.782418909
+ 10
+399164.93560141325
+ 20
+4455805.872187279
+ 10
+399165.0449528515
+ 20
+4455806.541183786
+ 10
+399165.0574441801
+ 20
+4455806.630097691
+ 10
+399165.1374133571
+ 20
+4455807.309735871
+ 10
+399165.1457670285
+ 20
+4455807.397274933
+ 10
+399165.1963539441
+ 20
+4455808.087554786
+ 10
+399165.20078845887
+ 20
+4455808.17325467
+ 10
+399165.22199311317
+ 20
+4455808.874176197
+ 10
+399165.222775638
+ 20
+4455808.957636991
+ 10
+399165.2150777094
+ 20
+4455809.627461629
+ 10
+399165.23372240155
+ 20
+4455810.243763405
+ 10
+399165.27795819554
+ 20
+4455810.847379519
+ 10
+399165.34754056856
+ 20
+4455811.438742831
+ 10
+399165.44228026096
+ 20
+4455812.01834676
+ 10
+399165.5620554772
+ 20
+4455812.586734922
+ 10
+399165.70682177664
+ 20
+4455813.1444870625
+ 10
+399165.87661860493
+ 20
+4455813.692201955
+ 10
+399165.9740951286
+ 20
+4455813.961340135
+ 10
+399170.45630804973
+ 20
+4455812.337971297
+ 10
+399167.84782098944
+ 20
+4455805.135791401
+ 10
+399175.4543008014
+ 20
+4455802.38087491
+  0
+LWPOLYLINE
+  5
+F4
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399175.4543008014
+ 20
+4455802.38087491
+ 10
+399178.06278786174
+ 20
+4455809.583054807
+ 10
+399170.45630804973
+ 20
+4455812.337971297
+ 10
+399167.84782098944
+ 20
+4455805.135791401
+  0
+TEXT
+  5
+F5
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399173.2617846285
+ 20
+4455808.20563223
+ 30
+0.0
+ 40
+1.1
+  1
+K9
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399173.2617846285
+ 21
+4455808.20563223
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+F6
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399172.6488242227
+ 20
+4455806.513213978
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399172.6488242227
+ 21
+4455806.513213978
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+F7
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399175.4543008014
+ 20
+4455802.38087491
+ 10
+399183.0607806134
+ 20
+4455799.62595842
+ 10
+399185.6692676737
+ 20
+4455806.828138316
+ 10
+399191.203310821
+ 20
+4455804.823817382
+ 10
+399187.4146292184
+ 20
+4455794.858379958
+ 10
+399174.43270012503
+ 20
+4455799.5601778235
+  0
+LWPOLYLINE
+  5
+F8
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399183.0607806134
+ 20
+4455799.62595842
+ 10
+399185.6692676737
+ 20
+4455806.828138316
+ 10
+399178.06278786174
+ 20
+4455809.583054807
+ 10
+399175.4543008014
+ 20
+4455802.38087491
+  0
+TEXT
+  5
+F9
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399180.86826444045
+ 20
+4455805.450715739
+ 30
+0.0
+ 40
+1.1
+  1
+K10
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399180.86826444045
+ 21
+4455805.450715739
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+FA
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399180.2553040346
+ 20
+4455803.758297487
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399180.2553040346
+ 21
+4455803.758297487
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+FB
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399181.6928755984
+ 20
+4455819.605931791
+ 10
+399194.9919924236
+ 20
+4455814.789254805
+ 10
+399191.203310821
+ 20
+4455804.823817382
+ 10
+399185.6692676737
+ 20
+4455806.828138316
+ 10
+399188.277754734
+ 20
+4455814.030318213
+ 10
+399180.67127492203
+ 20
+4455816.785234703
+  0
+LWPOLYLINE
+  5
+FC
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399185.6692676737
+ 20
+4455806.828138316
+ 10
+399188.277754734
+ 20
+4455814.030318213
+ 10
+399180.67127492203
+ 20
+4455816.785234703
+ 10
+399178.06278786174
+ 20
+4455809.583054807
+  0
+TEXT
+  5
+FD
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399183.47675150074
+ 20
+4455812.652895636
+ 30
+0.0
+ 40
+1.1
+  1
+K11
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399183.47675150074
+ 21
+4455812.652895636
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+FE
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399182.8637910949
+ 20
+4455810.960477384
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399182.8637910949
+ 21
+4455810.960477384
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+FF
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+30
+ 70
+1
+ 10
+399180.67127492203
+ 20
+4455816.785234703
+ 10
+399173.06479511
+ 20
+4455819.540151194
+ 10
+399170.45630804973
+ 20
+4455812.337971297
+ 10
+399165.9740951286
+ 20
+4455813.961340135
+ 10
+399166.0715716523
+ 20
+4455814.230478315
+ 10
+399166.2918906041
+ 20
+4455814.759895094
+ 10
+399166.53786231484
+ 20
+4455815.280992637
+ 10
+399166.809839918
+ 20
+4455815.794256106
+ 10
+399167.10822879465
+ 20
+4455816.300102329
+ 10
+399167.43347060366
+ 20
+4455816.798870852
+ 10
+399167.7860266764
+ 20
+4455817.290819461
+ 10
+399168.16636201105
+ 20
+4455817.776124042
+ 10
+399168.60120439436
+ 20
+4455818.285669336
+ 10
+399168.65404842404
+ 20
+4455818.350274483
+ 10
+399169.08660473686
+ 20
+4455818.902212579
+ 10
+399169.1380775943
+ 20
+4455818.970876104
+ 10
+399169.5412516458
+ 20
+4455819.533455873
+ 10
+399169.59089204104
+ 20
+4455819.606041701
+ 10
+399169.9646838312
+ 20
+4455820.179263144
+ 10
+399170.0120265975
+ 20
+4455820.255554548
+ 10
+399170.3564361264
+ 20
+4455820.839417665
+ 10
+399170.40102753154
+ 20
+4455820.919115421
+ 10
+399170.71605479904
+ 20
+4455821.513620212
+ 10
+399170.7574690113
+ 20
+4455821.59634485
+ 10
+399171.04311401746
+ 20
+4455822.201491315
+ 10
+399171.08096958033
+ 20
+4455822.286789855
+ 10
+399171.33723232517
+ 20
+4455822.9025779925
+ 10
+399171.37120734836
+ 20
+4455822.989935095
+ 10
+399171.48464759014
+ 20
+4455823.303150001
+ 10
+399181.6928755984
+ 20
+4455819.605931791
+  0
+LWPOLYLINE
+  5
+100
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399178.06278786174
+ 20
+4455809.583054807
+ 10
+399180.67127492203
+ 20
+4455816.785234703
+ 10
+399173.06479511
+ 20
+4455819.540151194
+ 10
+399170.45630804973
+ 20
+4455812.337971297
+  0
+TEXT
+  5
+101
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399175.8702716888
+ 20
+4455815.407812126
+ 30
+0.0
+ 40
+1.1
+  1
+K12
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399175.8702716888
+ 21
+4455815.407812126
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+102
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399175.25731128297
+ 20
+4455813.715393874
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399175.25731128297
+ 21
+4455813.715393874
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+103
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+30
+ 70
+1
+ 10
+399181.6928755984
+ 20
+4455819.605931791
+ 10
+399171.48464759014
+ 20
+4455823.303150001
+ 10
+399171.59808783187
+ 20
+4455823.616364907
+ 10
+399171.62793261855
+ 20
+4455823.705217899
+ 10
+399171.8254308408
+ 20
+4455824.342289384
+ 10
+399171.85097686335
+ 20
+4455824.432046196
+ 10
+399172.01909282425
+ 20
+4455825.079759356
+ 10
+399172.040257314
+ 20
+4455825.169818043
+ 10
+399172.17899101356
+ 20
+4455825.828172876
+ 10
+399172.19577688654
+ 20
+4455825.917941245
+ 10
+399172.3051283248
+ 20
+4455826.586937752
+ 10
+399172.3176196535
+ 20
+4455826.675851658
+ 10
+399172.3975888304
+ 20
+4455827.355489838
+ 10
+399172.4059425018
+ 20
+4455827.4430289
+ 10
+399172.4565294174
+ 20
+4455828.133308753
+ 10
+399172.4609639322
+ 20
+4455828.219008636
+ 10
+399172.48216858646
+ 20
+4455828.919930164
+ 10
+399172.48295111133
+ 20
+4455829.003390958
+ 10
+399172.47525318275
+ 20
+4455829.673215596
+ 10
+399172.49389787484
+ 20
+4455830.289517372
+ 10
+399172.5381336689
+ 20
+4455830.893133486
+ 10
+399172.60771604185
+ 20
+4455831.484496798
+ 10
+399172.70245573425
+ 20
+4455832.0641007265
+ 10
+399172.82223095046
+ 20
+4455832.632488889
+ 10
+399172.96699725
+ 20
+4455833.1902410295
+ 10
+399173.1367940783
+ 20
+4455833.737955922
+ 10
+399173.23427060194
+ 20
+4455834.007094102
+ 10
+399177.7164835231
+ 20
+4455832.383725264
+ 10
+399175.1079964628
+ 20
+4455825.181545368
+ 10
+399182.71447627473
+ 20
+4455822.426628877
+  0
+LWPOLYLINE
+  5
+104
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399182.71447627473
+ 20
+4455822.426628877
+ 10
+399185.322963335
+ 20
+4455829.628808774
+ 10
+399177.7164835231
+ 20
+4455832.383725264
+ 10
+399175.1079964628
+ 20
+4455825.181545368
+  0
+TEXT
+  5
+105
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399180.5219601018
+ 20
+4455828.251386197
+ 30
+0.0
+ 40
+1.1
+  1
+K13
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399180.5219601018
+ 21
+4455828.251386197
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+106
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399179.908999696
+ 20
+4455826.558967945
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399179.908999696
+ 21
+4455826.558967945
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+107
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399182.71447627473
+ 20
+4455822.426628877
+ 10
+399190.32095608674
+ 20
+4455819.671712387
+ 10
+399192.92944314703
+ 20
+4455826.873892283
+ 10
+399198.7806740262
+ 20
+4455824.754692228
+ 10
+399194.9919924236
+ 20
+4455814.789254805
+ 10
+399181.6928755984
+ 20
+4455819.605931791
+  0
+LWPOLYLINE
+  5
+108
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399190.32095608674
+ 20
+4455819.671712387
+ 10
+399192.92944314703
+ 20
+4455826.873892283
+ 10
+399185.322963335
+ 20
+4455829.628808774
+ 10
+399182.71447627473
+ 20
+4455822.426628877
+  0
+TEXT
+  5
+109
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399188.1284399138
+ 20
+4455825.496469706
+ 30
+0.0
+ 40
+1.1
+  1
+K14
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399188.1284399138
+ 21
+4455825.496469706
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+10A
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399187.515479508
+ 20
+4455823.804051454
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399187.515479508
+ 21
+4455823.804051454
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+10B
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+7
+ 70
+1
+ 10
+399188.95305107173
+ 20
+4455839.651685757
+ 10
+399188.95305107173
+ 20
+4455839.651685757
+ 10
+399202.56935562874
+ 20
+4455834.720129651
+ 10
+399198.7806740262
+ 20
+4455824.754692228
+ 10
+399192.92944314703
+ 20
+4455826.873892283
+ 10
+399195.5379302073
+ 20
+4455834.076072179
+ 10
+399187.9314503953
+ 20
+4455836.83098867
+  0
+LWPOLYLINE
+  5
+10C
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399192.92944314703
+ 20
+4455826.873892283
+ 10
+399195.5379302073
+ 20
+4455834.076072179
+ 10
+399187.9314503953
+ 20
+4455836.83098867
+ 10
+399185.322963335
+ 20
+4455829.628808774
+  0
+TEXT
+  5
+10D
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399190.7369269741
+ 20
+4455832.698649603
+ 30
+0.0
+ 40
+1.1
+  1
+K15
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399190.7369269741
+ 21
+4455832.698649603
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+10E
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399190.12396656827
+ 20
+4455831.00623135
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399190.12396656827
+ 21
+4455831.00623135
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+10F
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+30
+ 70
+1
+ 10
+399187.9314503953
+ 20
+4455836.83098867
+ 10
+399180.3249705834
+ 20
+4455839.585905161
+ 10
+399177.7164835231
+ 20
+4455832.383725264
+ 10
+399173.23427060194
+ 20
+4455834.007094102
+ 10
+399173.3317471256
+ 20
+4455834.276232282
+ 10
+399173.55206607736
+ 20
+4455834.805649061
+ 10
+399173.79803778813
+ 20
+4455835.326746604
+ 10
+399174.0700153913
+ 20
+4455835.840010072
+ 10
+399174.368404268
+ 20
+4455836.345856296
+ 10
+399174.693646077
+ 20
+4455836.844624819
+ 10
+399175.0462021497
+ 20
+4455837.3365734285
+ 10
+399175.4265374844
+ 20
+4455837.8218780095
+ 10
+399175.86137986765
+ 20
+4455838.331423302
+ 10
+399175.9142238973
+ 20
+4455838.39602845
+ 10
+399176.34678021015
+ 20
+4455838.947966546
+ 10
+399176.3982530676
+ 20
+4455839.016630071
+ 10
+399176.80142711906
+ 20
+4455839.57920984
+ 10
+399176.8510675144
+ 20
+4455839.651795668
+ 10
+399177.22485930455
+ 20
+4455840.22501711
+ 10
+399177.27220207086
+ 20
+4455840.3013085155
+ 10
+399177.6166115997
+ 20
+4455840.885171632
+ 10
+399177.6612030048
+ 20
+4455840.964869388
+ 10
+399177.9762302724
+ 20
+4455841.559374179
+ 10
+399178.01764448464
+ 20
+4455841.642098817
+ 10
+399178.3032894908
+ 20
+4455842.247245281
+ 10
+399178.3411450536
+ 20
+4455842.332543822
+ 10
+399178.5974077985
+ 20
+4455842.94833196
+ 10
+399178.63138282165
+ 20
+4455843.0356890615
+ 10
+399178.74482306343
+ 20
+4455843.348903968
+ 10
+399188.95305107173
+ 20
+4455839.651685757
+  0
+LWPOLYLINE
+  5
+110
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399185.322963335
+ 20
+4455829.628808774
+ 10
+399187.9314503953
+ 20
+4455836.83098867
+ 10
+399180.3249705834
+ 20
+4455839.585905161
+ 10
+399177.7164835231
+ 20
+4455832.383725264
+  0
+TEXT
+  5
+111
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399183.13044716214
+ 20
+4455835.453566093
+ 30
+0.0
+ 40
+1.1
+  1
+K16
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399183.13044716214
+ 21
+4455835.453566093
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+112
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399182.5174867563
+ 20
+4455833.761147841
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399182.5174867563
+ 21
+4455833.761147841
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+113
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+30
+ 70
+1
+ 10
+399188.95305107173
+ 20
+4455839.651685757
+ 10
+399188.95305107173
+ 20
+4455839.651685757
+ 10
+399178.74482306343
+ 20
+4455843.348903968
+ 10
+399178.8582633052
+ 20
+4455843.662118874
+ 10
+399178.8881080919
+ 20
+4455843.750971866
+ 10
+399179.08560631407
+ 20
+4455844.388043351
+ 10
+399179.1111523367
+ 20
+4455844.477800163
+ 10
+399179.27926829754
+ 20
+4455845.125513323
+ 10
+399179.30043278734
+ 20
+4455845.21557201
+ 10
+399179.4391664869
+ 20
+4455845.873926843
+ 10
+399179.4559523599
+ 20
+4455845.963695212
+ 10
+399179.5653037981
+ 20
+4455846.632691719
+ 10
+399179.5777951268
+ 20
+4455846.721605625
+ 10
+399179.65776430373
+ 20
+4455847.401243805
+ 10
+399179.66611797514
+ 20
+4455847.488782867
+ 10
+399179.7167048907
+ 20
+4455848.17906272
+ 10
+399179.72113940556
+ 20
+4455848.264762603
+ 10
+399179.7423440598
+ 20
+4455848.96568413
+ 10
+399179.7431265846
+ 20
+4455849.049144925
+ 10
+399179.73537483043
+ 20
+4455849.723653127
+ 10
+399179.75179557956
+ 20
+4455850.365920935
+ 10
+399179.79207737395
+ 20
+4455851.013694496
+ 10
+399179.8563647496
+ 20
+4455851.667221543
+ 10
+399179.9448226995
+ 20
+4455852.326719997
+ 10
+399180.0576315713
+ 20
+4455852.992376099
+ 10
+399180.19498201355
+ 20
+4455853.6643437
+ 10
+399180.3042635002
+ 20
+4455854.121728434
+ 10
+399184.9766589964
+ 20
+4455852.429479231
+ 10
+399182.3681719361
+ 20
+4455845.2272993345
+ 10
+399189.9746517481
+ 20
+4455842.472382844
+  0
+LWPOLYLINE
+  5
+114
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399189.9746517481
+ 20
+4455842.472382844
+ 10
+399192.5831388084
+ 20
+4455849.67456274
+ 10
+399184.9766589964
+ 20
+4455852.429479231
+ 10
+399182.3681719361
+ 20
+4455845.2272993345
+  0
+TEXT
+  5
+115
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399187.78213557514
+ 20
+4455848.297140164
+ 30
+0.0
+ 40
+1.1
+  1
+K17
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399187.78213557514
+ 21
+4455848.297140164
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+116
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399187.1691751693
+ 20
+4455846.604721911
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399187.1691751693
+ 21
+4455846.604721911
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+117
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399189.9746517481
+ 20
+4455842.472382844
+ 10
+399197.58113156003
+ 20
+4455839.717466353
+ 10
+399200.1896186203
+ 20
+4455846.91964625
+ 10
+399206.3580372313
+ 20
+4455844.6855670735
+ 10
+399202.56935562874
+ 20
+4455834.720129651
+ 10
+399188.95305107173
+ 20
+4455839.651685757
+  0
+LWPOLYLINE
+  5
+118
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399197.58113156003
+ 20
+4455839.717466353
+ 10
+399200.1896186203
+ 20
+4455846.91964625
+ 10
+399192.5831388084
+ 20
+4455849.67456274
+ 10
+399189.9746517481
+ 20
+4455842.472382844
+  0
+TEXT
+  5
+119
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399195.38861538714
+ 20
+4455845.542223673
+ 30
+0.0
+ 40
+1.1
+  1
+K18
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399195.38861538714
+ 21
+4455845.542223673
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+11A
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399194.7756549813
+ 20
+4455843.849805421
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399194.7756549813
+ 21
+4455843.849805421
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+11B
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+7
+ 70
+1
+ 10
+399197.63933216967
+ 20
+4455863.634997788
+ 10
+399207.6946992766
+ 20
+4455858.058545677
+ 10
+399209.3227351387
+ 20
+4455852.48366535
+ 10
+399206.3580372313
+ 20
+4455844.6855670735
+ 10
+399200.1896186203
+ 20
+4455846.91964625
+ 10
+399202.7981056807
+ 20
+4455854.121826146
+ 10
+399195.19162586867
+ 20
+4455856.876742637
+  0
+LWPOLYLINE
+  5
+11C
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399200.1896186203
+ 20
+4455846.91964625
+ 10
+399202.7981056807
+ 20
+4455854.121826146
+ 10
+399195.19162586867
+ 20
+4455856.876742637
+ 10
+399192.5831388084
+ 20
+4455849.67456274
+  0
+TEXT
+  5
+11D
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399197.99710244744
+ 20
+4455852.744403569
+ 30
+0.0
+ 40
+1.1
+  1
+K19
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399197.99710244744
+ 21
+4455852.744403569
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+11E
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399197.3841420416
+ 20
+4455851.051985317
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399197.3841420416
+ 21
+4455851.051985317
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+11F
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+18
+ 70
+1
+ 10
+399180.3042635002
+ 20
+4455854.121728434
+ 10
+399180.35707018786
+ 20
+4455854.342744579
+ 10
+399180.54409341526
+ 20
+4455855.027669646
+ 10
+399180.75624637376
+ 20
+4455855.719180838
+ 10
+399180.9937179118
+ 20
+4455856.417313539
+ 10
+399181.25668849854
+ 20
+4455857.12207932
+ 10
+399181.5453282941
+ 20
+4455857.833468872
+ 10
+399181.85979579587
+ 20
+4455858.55145497
+ 10
+399182.20023699885
+ 20
+4455859.275995364
+ 10
+399182.5667849974
+ 20
+4455860.007035532
+ 10
+399186.0869312026
+ 20
+4455866.616474781
+ 10
+399182.55643586913
+ 20
+4455868.496794621
+ 10
+399181.2385381856
+ 20
+4455866.022305164
+ 10
+399181.96279144514
+ 20
+4455872.328810523
+ 10
+399197.63933216967
+ 20
+4455863.634997788
+ 10
+399195.19162586867
+ 20
+4455856.876742637
+ 10
+399187.5851460567
+ 20
+4455859.631659127
+ 10
+399184.9766589964
+ 20
+4455852.429479231
+  0
+LWPOLYLINE
+  5
+120
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399192.5831388084
+ 20
+4455849.67456274
+ 10
+399195.19162586867
+ 20
+4455856.876742637
+ 10
+399187.5851460567
+ 20
+4455859.631659127
+ 10
+399184.9766589964
+ 20
+4455852.429479231
+  0
+TEXT
+  5
+121
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399190.39062263543
+ 20
+4455855.49932006
+ 30
+0.0
+ 40
+1.1
+  1
+K20
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399190.39062263543
+ 21
+4455855.49932006
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+122
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399189.7776622296
+ 20
+4455853.806901808
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399189.7776622296
+ 21
+4455853.806901808
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+123
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399161.3083144967
+ 20
+4455844.707840722
+ 10
+399148.1322789845
+ 20
+4455849.479940091
+ 10
+399151.6138632947
+ 20
+4455859.556602078
+ 10
+399157.3319224214
+ 20
+4455857.485634197
+ 10
+399154.7234353611
+ 20
+4455850.2834543
+ 10
+399162.32991517306
+ 20
+4455847.52853781
+  0
+LWPOLYLINE
+  5
+124
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399162.32991517306
+ 20
+4455847.52853781
+ 10
+399164.9384022334
+ 20
+4455854.730717706
+ 10
+399157.3319224214
+ 20
+4455857.485634197
+ 10
+399154.7234353611
+ 20
+4455850.2834543
+  0
+TEXT
+  5
+125
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399160.1373990002
+ 20
+4455853.353295129
+ 30
+0.0
+ 40
+1.1
+  1
+K21
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399160.1373990002
+ 21
+4455853.353295129
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+126
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399159.52443859435
+ 20
+4455851.660876877
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399159.52443859435
+ 21
+4455851.660876877
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+127
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+26
+ 70
+1
+ 10
+399175.7715088387
+ 20
+4455850.80718083
+ 10
+399175.757238823
+ 20
+4455850.57770399
+ 10
+399175.754036371
+ 20
+4455850.504690724
+ 10
+399175.7357343833
+ 20
+4455849.788841684
+ 10
+399175.7352131044
+ 20
+4455849.714741346
+ 10
+399175.742911033
+ 20
+4455849.044916709
+ 10
+399175.72426634084
+ 20
+4455848.428614933
+ 10
+399175.68003054685
+ 20
+4455847.824998819
+ 10
+399175.61044817383
+ 20
+4455847.233635507
+ 10
+399175.5157084814
+ 20
+4455846.6540315775
+ 10
+399175.3959332652
+ 20
+4455846.085643416
+ 10
+399175.25116696575
+ 20
+4455845.5278912755
+ 10
+399175.08137013746
+ 20
+4455844.980176383
+ 10
+399174.8864170901
+ 20
+4455844.441900023
+ 10
+399174.6660981383
+ 20
+4455843.912483244
+ 10
+399174.42012642755
+ 20
+4455843.391385701
+ 10
+399174.1481488244
+ 20
+4455842.878122232
+ 10
+399173.84975994774
+ 20
+4455842.372276009
+ 10
+399173.5245181387
+ 20
+4455841.873507486
+ 10
+399173.171962066
+ 20
+4455841.3815588765
+ 10
+399172.79162673134
+ 20
+4455840.8962542955
+ 10
+399172.5651286138
+ 20
+4455840.63084537
+ 10
+399161.3083144967
+ 20
+4455844.707840722
+ 10
+399162.32991517306
+ 20
+4455847.52853781
+ 10
+399169.93639498507
+ 20
+4455844.773621319
+ 10
+399172.54488204536
+ 20
+4455851.975801215
+  0
+LWPOLYLINE
+  5
+128
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399169.93639498507
+ 20
+4455844.773621319
+ 10
+399172.54488204536
+ 20
+4455851.975801215
+ 10
+399164.9384022334
+ 20
+4455854.730717706
+ 10
+399162.32991517306
+ 20
+4455847.52853781
+  0
+TEXT
+  5
+129
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399167.7438788121
+ 20
+4455850.598378639
+ 30
+0.0
+ 40
+1.1
+  1
+K22
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399167.7438788121
+ 21
+4455850.598378639
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+12A
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399167.1309184063
+ 20
+4455848.905960386
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399167.1309184063
+ 21
+4455848.905960386
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+12B
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+41
+ 70
+1
+ 10
+399176.174969782
+ 20
+4455861.998678198
+ 10
+399178.21817113477
+ 20
+4455867.640072373
+ 10
+399170.61169132276
+ 20
+4455870.394988864
+ 10
+399171.12249166094
+ 20
+4455871.805337407
+ 10
+399178.72897147294
+ 20
+4455869.050420917
+ 10
+399180.25863028545
+ 20
+4455873.273895173
+ 10
+399181.96279144514
+ 20
+4455872.328810523
+ 10
+399181.2385381856
+ 20
+4455866.022305164
+ 10
+399179.02472064056
+ 20
+4455861.865633332
+ 10
+399179.0021206119
+ 20
+4455861.82191115
+ 10
+399178.61310429743
+ 20
+4455861.046060367
+ 10
+399178.5908153649
+ 20
+4455861.000155043
+ 10
+399178.2282786452
+ 20
+4455860.228590098
+ 10
+399178.2064273677
+ 20
+4455860.1804418275
+ 10
+399177.87037024274
+ 20
+4455859.413162722
+ 10
+399177.84909613547
+ 20
+4455859.362722667
+ 10
+399177.53951860534
+ 20
+4455858.599729399
+ 10
+399177.5189739348
+ 20
+4455858.546962338
+ 10
+399177.23587599944
+ 20
+4455857.788254909
+ 10
+399177.2162251758
+ 20
+4455857.733142065
+ 10
+399176.9596068352
+ 20
+4455856.978720475
+ 10
+399176.94102532597
+ 20
+4455856.921262465
+ 10
+399176.7108865801
+ 20
+4455856.171126715
+ 10
+399176.6935592773
+ 20
+4455856.111346518
+ 10
+399176.4899001262
+ 20
+4455855.365496606
+ 10
+399176.47401911224
+ 20
+4455855.303442419
+ 10
+399176.2968395559
+ 20
+4455854.561878346
+ 10
+399176.28260123724
+ 20
+4455854.4976261975
+ 10
+399176.13190127566
+ 20
+4455853.760347963
+ 10
+399176.1195028836
+ 20
+4455853.694003905
+ 10
+399175.9952825168
+ 20
+4455852.961011509
+ 10
+399175.9849180184
+ 20
+4455852.892713189
+ 10
+399175.8871772464
+ 20
+4455852.164006633
+ 10
+399175.87903275486
+ 20
+4455852.093924091
+ 10
+399175.8077715776
+ 20
+4455851.369503374
+ 10
+399175.8020204054
+ 20
+4455851.297838869
+ 10
+399175.7715088387
+ 20
+4455850.80718083
+ 10
+399172.54488204536
+ 20
+4455851.975801215
+ 10
+399175.15336910565
+ 20
+4455859.177981111
+ 10
+399167.5468892937
+ 20
+4455861.932897601
+ 10
+399168.56848997006
+ 20
+4455864.753594689
+  0
+LWPOLYLINE
+  5
+12C
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399172.54488204536
+ 20
+4455851.975801215
+ 10
+399175.15336910565
+ 20
+4455859.177981111
+ 10
+399167.5468892937
+ 20
+4455861.932897601
+ 10
+399164.9384022334
+ 20
+4455854.730717706
+  0
+TEXT
+  5
+12D
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399170.3523658724
+ 20
+4455857.800558534
+ 30
+0.0
+ 40
+1.1
+  1
+K23
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399170.3523658724
+ 21
+4455857.800558534
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+12E
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399169.7394054666
+ 20
+4455856.108140282
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399169.7394054666
+ 21
+4455856.108140282
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+12F
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+11
+ 70
+1
+ 10
+399157.0550635394
+ 20
+4455875.304931223
+ 10
+399155.09544760495
+ 20
+4455869.633264064
+ 10
+399168.56848997006
+ 20
+4455864.753594689
+ 10
+399167.5468892937
+ 20
+4455861.932897601
+ 10
+399159.9404094817
+ 20
+4455864.687814092
+ 10
+399157.3319224214
+ 20
+4455857.485634197
+ 10
+399151.6138632947
+ 20
+4455859.556602078
+ 10
+399158.6136779908
+ 20
+4455879.815989866
+ 10
+399157.5449675231
+ 20
+4455876.722848013
+ 10
+399171.12249166094
+ 20
+4455871.805337407
+ 10
+399170.61169132276
+ 20
+4455870.394988864
+  0
+LWPOLYLINE
+  5
+130
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399164.9384022334
+ 20
+4455854.730717706
+ 10
+399167.5468892937
+ 20
+4455861.932897601
+ 10
+399159.9404094817
+ 20
+4455864.687814092
+ 10
+399157.3319224214
+ 20
+4455857.485634197
+  0
+TEXT
+  5
+131
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399162.74588606047
+ 20
+4455860.555475025
+ 30
+0.0
+ 40
+1.1
+  1
+K24
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399162.74588606047
+ 21
+4455860.555475025
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+132
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399162.13292565465
+ 20
+4455858.863056772
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399162.13292565465
+ 21
+4455858.863056772
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+133
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+7
+ 70
+1
+ 10
+399154.5589393616
+ 20
+4455826.072435299
+ 10
+399141.65901434765
+ 20
+4455830.744532908
+ 10
+399140.1893023968
+ 20
+4455826.490782539
+ 10
+399144.6506946743
+ 20
+4455839.403278105
+ 10
+399150.0717469481
+ 20
+4455837.4398802295
+ 10
+399147.46325988777
+ 20
+4455830.237700333
+ 10
+399155.0697396998
+ 20
+4455827.482783843
+  0
+LWPOLYLINE
+  5
+134
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399155.0697396998
+ 20
+4455827.482783843
+ 10
+399157.67822676006
+ 20
+4455834.684963739
+ 10
+399150.0717469481
+ 20
+4455837.4398802295
+ 10
+399147.46325988777
+ 20
+4455830.237700333
+  0
+TEXT
+  5
+135
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399152.8772235268
+ 20
+4455833.307541162
+ 30
+0.0
+ 40
+1.1
+  1
+K25
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399152.8772235268
+ 21
+4455833.307541162
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+136
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399152.264263121
+ 20
+4455831.61512291
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399152.264263121
+ 21
+4455831.61512291
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+137
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+36
+ 70
+1
+ 10
+399168.5175886699
+ 20
+4455830.759161316
+ 10
+399168.50145932497
+ 20
+4455830.539069585
+ 10
+399168.4970248102
+ 20
+4455830.453369702
+ 10
+399168.47582015593
+ 20
+4455829.752448174
+ 10
+399168.47503763105
+ 20
+4455829.66898738
+ 10
+399168.48273555964
+ 20
+4455828.999162742
+ 10
+399168.4640908675
+ 20
+4455828.382860966
+ 10
+399168.4198550735
+ 20
+4455827.779244852
+ 10
+399168.35027270054
+ 20
+4455827.18788154
+ 10
+399168.25553300814
+ 20
+4455826.6082776105
+ 10
+399168.1357577919
+ 20
+4455826.039889449
+ 10
+399167.9909914924
+ 20
+4455825.482137308
+ 10
+399167.8211946641
+ 20
+4455824.934422416
+ 10
+399167.6262416168
+ 20
+4455824.396146056
+ 10
+399167.405922665
+ 20
+4455823.866729277
+ 10
+399167.15995095426
+ 20
+4455823.345631734
+ 10
+399166.88797335105
+ 20
+4455822.832368266
+ 10
+399166.5895844744
+ 20
+4455822.326522042
+ 10
+399166.2643426654
+ 20
+4455821.827753519
+ 10
+399165.9117865927
+ 20
+4455821.3358049095
+ 10
+399165.531451258
+ 20
+4455820.8505003285
+ 10
+399165.09660887474
+ 20
+4455820.340955035
+ 10
+399165.04376484506
+ 20
+4455820.276349888
+ 10
+399164.61120853224
+ 20
+4455819.724411792
+ 10
+399164.5597356748
+ 20
+4455819.655748267
+ 10
+399164.1565616233
+ 20
+4455819.093168498
+ 10
+399164.106921228
+ 20
+4455819.02058267
+ 10
+399163.73312943784
+ 20
+4455818.447361227
+ 10
+399163.6857866715
+ 20
+4455818.371069822
+ 10
+399163.49610955844
+ 20
+4455818.0495181205
+ 10
+399160.633018159
+ 20
+4455819.086473177
+ 10
+399162.16541917354
+ 20
+4455823.317518809
+ 10
+399154.5589393616
+ 20
+4455826.072435299
+ 10
+399155.0697396998
+ 20
+4455827.482783843
+ 10
+399162.6762195117
+ 20
+4455824.727867352
+ 10
+399165.284706572
+ 20
+4455831.9300472485
+  0
+LWPOLYLINE
+  5
+138
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399162.6762195117
+ 20
+4455824.727867352
+ 10
+399165.284706572
+ 20
+4455831.9300472485
+ 10
+399157.67822676006
+ 20
+4455834.684963739
+ 10
+399155.0697396998
+ 20
+4455827.482783843
+  0
+TEXT
+  5
+139
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399160.4837033388
+ 20
+4455830.552624672
+ 30
+0.0
+ 40
+1.1
+  1
+K26
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399160.4837033388
+ 21
+4455830.552624672
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+13A
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399159.870742933
+ 20
+4455828.86020642
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399159.870742933
+ 21
+4455828.86020642
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+13B
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+34
+ 70
+1
+ 10
+399172.5651286138
+ 20
+4455840.63084537
+ 10
+399172.356784348
+ 20
+4455840.386709002
+ 10
+399172.30394031835
+ 20
+4455840.322103855
+ 10
+399171.8713840055
+ 20
+4455839.770165759
+ 10
+399171.8199111481
+ 20
+4455839.701502234
+ 10
+399171.4167370966
+ 20
+4455839.138922465
+ 10
+399171.36709670135
+ 20
+4455839.066336637
+ 10
+399170.9933049111
+ 20
+4455838.493115194
+ 10
+399170.9459621449
+ 20
+4455838.4168237895
+ 10
+399170.601552616
+ 20
+4455837.832960673
+ 10
+399170.55696121085
+ 20
+4455837.753262917
+ 10
+399170.24193394335
+ 20
+4455837.158758126
+ 10
+399170.2005197311
+ 20
+4455837.076033488
+ 10
+399169.9148747249
+ 20
+4455836.470887023
+ 10
+399169.87701916206
+ 20
+4455836.385588483
+ 10
+399169.6207564172
+ 20
+4455835.769800345
+ 10
+399169.586781394
+ 20
+4455835.6824432425
+ 10
+399169.3599009105
+ 20
+4455835.056013431
+ 10
+399169.33005612384
+ 20
+4455834.967160439
+ 10
+399169.1325579016
+ 20
+4455834.3300889535
+ 10
+399169.10701187904
+ 20
+4455834.2403321415
+ 10
+399168.93889591814
+ 20
+4455833.592618982
+ 10
+399168.9177314284
+ 20
+4455833.502560295
+ 10
+399168.77899772883
+ 20
+4455832.844205462
+ 10
+399168.76221185585
+ 20
+4455832.754437093
+ 10
+399168.6528604176
+ 20
+4455832.085440586
+ 10
+399168.6403690889
+ 20
+4455831.99652668
+ 10
+399168.560399912
+ 20
+4455831.3168885
+ 10
+399168.5520462406
+ 20
+4455831.229349438
+ 10
+399168.5175886699
+ 20
+4455830.759161316
+ 10
+399165.284706572
+ 20
+4455831.9300472485
+ 10
+399167.8931936323
+ 20
+4455839.132227144
+ 10
+399160.28671382036
+ 20
+4455841.887143635
+ 10
+399161.3083144967
+ 20
+4455844.707840722
+  0
+LWPOLYLINE
+  5
+13C
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399165.284706572
+ 20
+4455831.9300472485
+ 10
+399167.8931936323
+ 20
+4455839.132227144
+ 10
+399160.28671382036
+ 20
+4455841.887143635
+ 10
+399157.67822676006
+ 20
+4455834.684963739
+  0
+TEXT
+  5
+13D
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399163.0921903991
+ 20
+4455837.754804567
+ 30
+0.0
+ 40
+1.1
+  1
+K27
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399163.0921903991
+ 21
+4455837.754804567
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+13E
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399162.4792299933
+ 20
+4455836.062386315
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399162.4792299933
+ 21
+4455836.062386315
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+13F
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399160.28671382036
+ 20
+4455841.887143635
+ 10
+399152.6802340084
+ 20
+4455844.642060125
+ 10
+399150.0717469481
+ 20
+4455837.4398802295
+ 10
+399144.6506946743
+ 20
+4455839.403278105
+ 10
+399148.1322789845
+ 20
+4455849.479940091
+ 10
+399161.3083144967
+ 20
+4455844.707840722
+  0
+LWPOLYLINE
+  5
+140
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399157.67822676006
+ 20
+4455834.684963739
+ 10
+399160.28671382036
+ 20
+4455841.887143635
+ 10
+399152.6802340084
+ 20
+4455844.642060125
+ 10
+399150.0717469481
+ 20
+4455837.4398802295
+  0
+TEXT
+  5
+141
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399155.4857105871
+ 20
+4455840.509721058
+ 30
+0.0
+ 40
+1.1
+  1
+K28
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399155.4857105871
+ 21
+4455840.509721058
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+142
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399154.8727501813
+ 20
+4455838.817302806
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399154.8727501813
+ 21
+4455838.817302806
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+143
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+7
+ 70
+1
+ 10
+399144.74476219737
+ 20
+4455798.974938614
+ 10
+399144.74476219737
+ 20
+4455798.974938614
+ 10
+399131.959833799
+ 20
+4455803.605386725
+ 10
+399135.5862506976
+ 20
+4455813.629593213
+ 10
+399140.76837012207
+ 20
+4455811.752732088
+ 10
+399138.1598830617
+ 20
+4455804.550552192
+ 10
+399145.7663628737
+ 20
+4455801.795635701
+  0
+LWPOLYLINE
+  5
+144
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399145.7663628737
+ 20
+4455801.795635701
+ 10
+399148.374849934
+ 20
+4455808.997815598
+ 10
+399140.76837012207
+ 20
+4455811.752732088
+ 10
+399138.1598830617
+ 20
+4455804.550552192
+  0
+TEXT
+  5
+145
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399143.5738467008
+ 20
+4455807.620393021
+ 30
+0.0
+ 40
+1.1
+  1
+K29
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399143.5738467008
+ 21
+4455807.620393021
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+146
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399142.96088629495
+ 20
+4455805.927974769
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399142.96088629495
+ 21
+4455805.927974769
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+147
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+30
+ 70
+1
+ 10
+399160.4635426671
+ 20
+4455804.619530269
+ 10
+399160.36606614344
+ 20
+4455804.350392089
+ 10
+399160.1457471917
+ 20
+4455803.82097531
+ 10
+399159.8997754809
+ 20
+4455803.2998777665
+ 10
+399159.62779787777
+ 20
+4455802.786614299
+ 10
+399159.32940900105
+ 20
+4455802.280768075
+ 10
+399159.00416719203
+ 20
+4455801.781999553
+ 10
+399158.65161111933
+ 20
+4455801.290050942
+ 10
+399158.27127578465
+ 20
+4455800.804746361
+ 10
+399157.8364334014
+ 20
+4455800.295201069
+ 10
+399157.7835893717
+ 20
+4455800.230595921
+ 10
+399157.3510330589
+ 20
+4455799.678657826
+ 10
+399157.29956020147
+ 20
+4455799.609994301
+ 10
+399156.89638615
+ 20
+4455799.047414531
+ 10
+399156.84674575465
+ 20
+4455798.974828703
+ 10
+399156.4729539645
+ 20
+4455798.401607261
+ 10
+399156.4256111982
+ 20
+4455798.325315855
+ 10
+399156.08120166935
+ 20
+4455797.74145274
+ 10
+399156.0366102642
+ 20
+4455797.661754983
+ 10
+399155.72158299666
+ 20
+4455797.067250192
+ 10
+399155.68016878446
+ 20
+4455796.984525554
+ 10
+399155.39452377823
+ 20
+4455796.37937909
+ 10
+399155.3566682154
+ 20
+4455796.294080549
+ 10
+399155.1004054705
+ 20
+4455795.678292411
+ 10
+399155.0664304474
+ 20
+4455795.590935309
+ 10
+399154.9529902056
+ 20
+4455795.277720404
+ 10
+399144.74476219737
+ 20
+4455798.974938614
+ 10
+399145.7663628737
+ 20
+4455801.795635701
+ 10
+399153.37284268567
+ 20
+4455799.040719211
+ 10
+399155.98132974596
+ 20
+4455806.242899107
+  0
+LWPOLYLINE
+  5
+148
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399153.37284268567
+ 20
+4455799.040719211
+ 10
+399155.98132974596
+ 20
+4455806.242899107
+ 10
+399148.374849934
+ 20
+4455808.997815598
+ 10
+399145.7663628737
+ 20
+4455801.795635701
+  0
+TEXT
+  5
+149
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399151.1803265128
+ 20
+4455804.86547653
+ 30
+0.0
+ 40
+1.1
+  1
+K30
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399151.1803265128
+ 21
+4455804.86547653
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+14A
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399150.56736610696
+ 20
+4455803.173058278
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399150.56736610696
+ 21
+4455803.173058278
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+14B
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+40
+ 70
+1
+ 10
+399159.1006171445
+ 20
+4455814.855427546
+ 10
+399160.633018159
+ 20
+4455819.086473177
+ 10
+399163.49610955844
+ 20
+4455818.0495181205
+ 10
+399163.3413771427
+ 20
+4455817.787206706
+ 10
+399163.2967857375
+ 20
+4455817.70750895
+ 10
+399162.98175847
+ 20
+4455817.113004159
+ 10
+399162.94034425775
+ 20
+4455817.030279521
+ 10
+399162.6546992516
+ 20
+4455816.425133057
+ 10
+399162.6168436887
+ 20
+4455816.339834516
+ 10
+399162.3605809439
+ 20
+4455815.724046378
+ 10
+399162.32660592074
+ 20
+4455815.636689276
+ 10
+399162.0997254372
+ 20
+4455815.010259464
+ 10
+399162.0698806505
+ 20
+4455814.921406472
+ 10
+399161.8723824283
+ 20
+4455814.284334987
+ 10
+399161.8468364057
+ 20
+4455814.1945781745
+ 10
+399161.6787204448
+ 20
+4455813.546865015
+ 10
+399161.65755595505
+ 20
+4455813.456806328
+ 10
+399161.5188222555
+ 20
+4455812.798451495
+ 10
+399161.5020363825
+ 20
+4455812.708683126
+ 10
+399161.39268494427
+ 20
+4455812.039686619
+ 10
+399161.38019361557
+ 20
+4455811.950772713
+ 10
+399161.30022443866
+ 20
+4455811.271134533
+ 10
+399161.29187076725
+ 20
+4455811.183595471
+ 10
+399161.2412838517
+ 20
+4455810.493315618
+ 10
+399161.2368493368
+ 20
+4455810.407615735
+ 10
+399161.2156446826
+ 20
+4455809.706694208
+ 10
+399161.21486215777
+ 20
+4455809.623233413
+ 10
+399161.2225600863
+ 20
+4455808.953408775
+ 10
+399161.2039153942
+ 20
+4455808.337106999
+ 10
+399161.1596796002
+ 20
+4455807.733490885
+ 10
+399161.0900972272
+ 20
+4455807.142127573
+ 10
+399160.9953575348
+ 20
+4455806.562523644
+ 10
+399160.8755823186
+ 20
+4455805.994135483
+ 10
+399160.7308160191
+ 20
+4455805.436383341
+ 10
+399160.56101919076
+ 20
+4455804.888668449
+ 10
+399160.4635426671
+ 20
+4455804.619530269
+ 10
+399155.98132974596
+ 20
+4455806.242899107
+ 10
+399158.5898168063
+ 20
+4455813.445079003
+ 10
+399150.9833369943
+ 20
+4455816.1999954935
+ 10
+399151.4941373325
+ 20
+4455817.610344037
+  0
+LWPOLYLINE
+  5
+14C
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399155.98132974596
+ 20
+4455806.242899107
+ 10
+399158.5898168063
+ 20
+4455813.445079003
+ 10
+399150.9833369943
+ 20
+4455816.1999954935
+ 10
+399148.374849934
+ 20
+4455808.997815598
+  0
+TEXT
+  5
+14D
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399153.7888135731
+ 20
+4455812.067656427
+ 30
+0.0
+ 40
+1.1
+  1
+K31
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399153.7888135731
+ 21
+4455812.067656427
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+14E
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399153.17585316725
+ 20
+4455810.375238174
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399153.17585316725
+ 21
+4455810.375238174
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+14F
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399135.5862506976
+ 20
+4455813.629593213
+ 10
+399138.7023837925
+ 20
+4455822.243264079
+ 10
+399151.4941373325
+ 20
+4455817.610344037
+ 10
+399150.9833369943
+ 20
+4455816.1999954935
+ 10
+399143.37685718236
+ 20
+4455818.9549119845
+ 10
+399140.76837012207
+ 20
+4455811.752732088
+  0
+LWPOLYLINE
+  5
+150
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399148.374849934
+ 20
+4455808.997815598
+ 10
+399150.9833369943
+ 20
+4455816.1999954935
+ 10
+399143.37685718236
+ 20
+4455818.9549119845
+ 10
+399140.76837012207
+ 20
+4455811.752732088
+  0
+TEXT
+  5
+151
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399146.18233376107
+ 20
+4455814.822572917
+ 30
+0.0
+ 40
+1.1
+  1
+K32
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399146.18233376107
+ 21
+4455814.822572917
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+152
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399145.56937335525
+ 20
+4455813.130154665
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399145.56937335525
+ 21
+4455813.130154665
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+153
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399134.20017648774
+ 20
+4455769.860742739
+ 10
+399122.33931226505
+ 20
+4455777.0121689355
+ 10
+399128.3334169003
+ 20
+4455793.581180236
+ 10
+399133.5081946487
+ 20
+4455791.706978121
+ 10
+399130.8997075884
+ 20
+4455784.504798225
+ 10
+399138.5061874004
+ 20
+4455781.749881734
+  0
+LWPOLYLINE
+  5
+154
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399138.5061874004
+ 20
+4455781.749881734
+ 10
+399141.11467446067
+ 20
+4455788.952061631
+ 10
+399133.5081946487
+ 20
+4455791.706978121
+ 10
+399130.8997075884
+ 20
+4455784.504798225
+  0
+TEXT
+  5
+155
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399136.3136712274
+ 20
+4455787.574639054
+ 30
+0.0
+ 40
+1.1
+  1
+K33
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399136.3136712274
+ 21
+4455787.574639054
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+156
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399135.70071082166
+ 20
+4455785.882220802
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399135.70071082166
+ 21
+4455785.882220802
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+157
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+45
+ 70
+1
+ 10
+399134.20017648774
+ 20
+4455769.860742739
+ 10
+399138.5061874004
+ 20
+4455781.749881734
+ 10
+399146.1126672124
+ 20
+4455778.994965244
+ 10
+399148.7211542727
+ 20
+4455786.19714514
+ 10
+399153.2033671938
+ 20
+4455784.573776303
+ 10
+399153.1058906701
+ 20
+4455784.304638123
+ 10
+399152.88557171833
+ 20
+4455783.775221344
+ 10
+399152.63960000756
+ 20
+4455783.2541238
+ 10
+399152.3676224044
+ 20
+4455782.740860332
+ 10
+399152.06923352776
+ 20
+4455782.235014108
+ 10
+399151.74399171874
+ 20
+4455781.736245586
+ 10
+399151.391435646
+ 20
+4455781.244296976
+ 10
+399151.01110031136
+ 20
+4455780.758992394
+ 10
+399150.57625792804
+ 20
+4455780.249447102
+ 10
+399150.53876268945
+ 20
+4455780.204179838
+ 10
+399150.1001910205
+ 20
+4455779.658574944
+ 10
+399150.06288182666
+ 20
+4455779.610690039
+ 10
+399149.64767706295
+ 20
+4455779.060776671
+ 10
+399149.61073879787
+ 20
+4455779.010227989
+ 10
+399149.21890093933
+ 20
+4455778.45600615
+ 10
+399149.18253476714
+ 20
+4455778.40276918
+ 10
+399148.8140638138
+ 20
+4455777.844238868
+ 10
+399148.778485394
+ 20
+4455777.788314368
+ 10
+399148.4333813459
+ 20
+4455777.225475583
+ 10
+399148.3988182677
+ 20
+4455777.166893061
+ 10
+399148.07708112476
+ 20
+4455776.5997458035
+ 10
+399148.04376952676
+ 20
+4455776.538566639
+ 10
+399147.74539928907
+ 20
+4455775.967110909
+ 10
+399147.71357968054
+ 20
+4455775.903430889
+ 10
+399147.43857634807
+ 20
+4455775.327666686
+ 10
+399147.40848870546
+ 20
+4455775.26161774
+ 10
+399147.15685227816
+ 20
+4455774.681545064
+ 10
+399147.12873055425
+ 20
+4455774.613295962
+ 10
+399146.9004610322
+ 20
+4455774.028914814
+ 10
+399146.87452728156
+ 20
+4455773.958670674
+ 10
+399146.6696246647
+ 20
+4455773.369981053
+ 10
+399146.64608304785
+ 20
+4455773.297981511
+ 10
+399146.46454733616
+ 20
+4455772.704983417
+ 10
+399146.44357830606
+ 20
+4455772.631499416
+ 10
+399146.28540949966
+ 20
+4455772.034192851
+ 10
+399146.2671644966
+ 20
+4455771.959522112
+ 10
+399146.13236259535
+ 20
+4455771.3579070745
+ 10
+399146.11695956625
+ 20
+4455771.282368371
+ 10
+399146.11355765496
+ 20
+4455771.263870609
+ 10
+399140.35156563343
+ 20
+4455766.151805122
+  0
+LWPOLYLINE
+  5
+158
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399146.1126672124
+ 20
+4455778.994965244
+ 10
+399148.7211542727
+ 20
+4455786.19714514
+ 10
+399141.11467446067
+ 20
+4455788.952061631
+ 10
+399138.5061874004
+ 20
+4455781.749881734
+  0
+TEXT
+  5
+159
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399143.92015103943
+ 20
+4455784.819722564
+ 30
+0.0
+ 40
+1.1
+  1
+K34
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399143.92015103943
+ 21
+4455784.819722564
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+15A
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399143.3071906336
+ 20
+4455783.127304311
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399143.3071906336
+ 21
+4455783.127304311
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+15B
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+31
+ 70
+1
+ 10
+399144.74476219737
+ 20
+4455798.974938614
+ 10
+399154.9529902056
+ 20
+4455795.277720404
+ 10
+399154.8395499638
+ 20
+4455794.964505497
+ 10
+399154.8097051772
+ 20
+4455794.875652505
+ 10
+399154.612206955
+ 20
+4455794.23858102
+ 10
+399154.5866609324
+ 20
+4455794.1488242075
+ 10
+399154.4185449715
+ 20
+4455793.501111049
+ 10
+399154.3973804817
+ 20
+4455793.411052361
+ 10
+399154.25864678214
+ 20
+4455792.752697529
+ 10
+399154.24186090915
+ 20
+4455792.662929159
+ 10
+399154.1325094709
+ 20
+4455791.993932652
+ 10
+399154.1200181423
+ 20
+4455791.905018747
+ 10
+399154.0400489653
+ 20
+4455791.225380566
+ 10
+399154.0316952939
+ 20
+4455791.137841505
+ 10
+399153.9811083783
+ 20
+4455790.447561651
+ 10
+399153.97667386354
+ 20
+4455790.361861768
+ 10
+399153.95546920924
+ 20
+4455789.660940241
+ 10
+399153.9546866844
+ 20
+4455789.577479446
+ 10
+399153.962384613
+ 20
+4455788.907654809
+ 10
+399153.94373992085
+ 20
+4455788.291353033
+ 10
+399153.89950412686
+ 20
+4455787.687736918
+ 10
+399153.82992175384
+ 20
+4455787.0963736065
+ 10
+399153.73518206144
+ 20
+4455786.516769677
+ 10
+399153.61540684523
+ 20
+4455785.948381516
+ 10
+399153.47064054577
+ 20
+4455785.390629374
+ 10
+399153.3008437175
+ 20
+4455784.842914483
+ 10
+399153.2033671938
+ 20
+4455784.573776303
+ 10
+399148.7211542727
+ 20
+4455786.19714514
+ 10
+399151.32964133297
+ 20
+4455793.399325036
+ 10
+399143.723161521
+ 20
+4455796.1542415265
+ 10
+399144.74476219737
+ 20
+4455798.974938614
+  0
+LWPOLYLINE
+  5
+15C
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399148.7211542727
+ 20
+4455786.19714514
+ 10
+399151.32964133297
+ 20
+4455793.399325036
+ 10
+399143.723161521
+ 20
+4455796.1542415265
+ 10
+399141.11467446067
+ 20
+4455788.952061631
+  0
+TEXT
+  5
+15D
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399146.5286380997
+ 20
+4455792.02190246
+ 30
+0.0
+ 40
+1.1
+  1
+K35
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399146.5286380997
+ 21
+4455792.02190246
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+15E
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399145.9156776939
+ 20
+4455790.329484208
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399145.9156776939
+ 21
+4455790.329484208
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+15F
+330
+17
+100
+AcDbEntity
+  8
+BAHCE
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+399143.723161521
+ 20
+4455796.1542415265
+ 10
+399136.116681709
+ 20
+4455798.9091580175
+ 10
+399133.5081946487
+ 20
+4455791.706978121
+ 10
+399128.3334169003
+ 20
+4455793.581180236
+ 10
+399131.959833799
+ 20
+4455803.605386725
+ 10
+399144.74476219737
+ 20
+4455798.974938614
+  0
+LWPOLYLINE
+  5
+160
+330
+17
+100
+AcDbEntity
+  8
+KONUT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399141.11467446067
+ 20
+4455788.952061631
+ 10
+399143.723161521
+ 20
+4455796.1542415265
+ 10
+399136.116681709
+ 20
+4455798.9091580175
+ 10
+399133.5081946487
+ 20
+4455791.706978121
+  0
+TEXT
+  5
+161
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399138.9221582878
+ 20
+4455794.776818951
+ 30
+0.0
+ 40
+1.1
+  1
+K36
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399138.9221582878
+ 21
+4455794.776818951
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+162
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399138.30919788196
+ 20
+4455793.084400698
+ 30
+0.0
+ 40
+0.6
+  1
+62.0 m²
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399138.30919788196
+ 21
+4455793.084400698
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+163
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399168.54042966675
+ 20
+4455759.534450486
+ 10
+399173.75740378734
+ 20
+4455773.938810279
+ 10
+399158.5444441634
+ 20
+4455779.44864326
+ 10
+399153.3274700428
+ 20
+4455765.044283467
+  0
+HATCH
+  5
+164
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399168.54042966675
+ 20
+4455759.534450486
+ 10
+399173.75740378734
+ 20
+4455773.938810279
+ 10
+399158.5444441634
+ 20
+4455779.44864326
+ 10
+399153.3274700428
+ 20
+4455765.044283467
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+165
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399166.5595642459
+ 20
+4455777.822005604
+ 30
+0.0
+ 40
+1.4
+  1
+A BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399166.5595642459
+ 21
+4455777.822005604
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+166
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399175.80060514004
+ 20
+4455779.580204453
+ 10
+399181.0175792607
+ 20
+4455793.984564246
+ 10
+399165.80461963674
+ 20
+4455799.494397227
+ 10
+399160.5876455161
+ 20
+4455785.090037434
+  0
+HATCH
+  5
+167
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399175.80060514004
+ 20
+4455779.580204453
+ 10
+399181.0175792607
+ 20
+4455793.984564246
+ 10
+399165.80461963674
+ 20
+4455799.494397227
+ 10
+399160.5876455161
+ 20
+4455785.090037434
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+168
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399173.8197397192
+ 20
+4455797.867759571
+ 30
+0.0
+ 40
+1.4
+  1
+B BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399173.8197397192
+ 21
+4455797.867759571
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+169
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399183.0607806134
+ 20
+4455799.62595842
+ 10
+399188.277754734
+ 20
+4455814.030318213
+ 10
+399173.06479511
+ 20
+4455819.540151194
+ 10
+399167.84782098944
+ 20
+4455805.135791401
+  0
+HATCH
+  5
+16A
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399183.0607806134
+ 20
+4455799.62595842
+ 10
+399188.277754734
+ 20
+4455814.030318213
+ 10
+399173.06479511
+ 20
+4455819.540151194
+ 10
+399167.84782098944
+ 20
+4455805.135791401
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+16B
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399181.07991519256
+ 20
+4455817.9135135375
+ 30
+0.0
+ 40
+1.4
+  1
+C BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399181.07991519256
+ 21
+4455817.9135135375
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+16C
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399190.32095608674
+ 20
+4455819.671712387
+ 10
+399195.5379302073
+ 20
+4455834.076072179
+ 10
+399180.3249705834
+ 20
+4455839.585905161
+ 10
+399175.1079964628
+ 20
+4455825.181545368
+  0
+HATCH
+  5
+16D
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399190.32095608674
+ 20
+4455819.671712387
+ 10
+399195.5379302073
+ 20
+4455834.076072179
+ 10
+399180.3249705834
+ 20
+4455839.585905161
+ 10
+399175.1079964628
+ 20
+4455825.181545368
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+16E
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399188.3400906659
+ 20
+4455837.9592675045
+ 30
+0.0
+ 40
+1.4
+  1
+D BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399188.3400906659
+ 21
+4455837.9592675045
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+16F
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399197.58113156003
+ 20
+4455839.717466353
+ 10
+399202.7981056807
+ 20
+4455854.121826146
+ 10
+399187.5851460567
+ 20
+4455859.631659127
+ 10
+399182.3681719361
+ 20
+4455845.2272993345
+  0
+HATCH
+  5
+170
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399197.58113156003
+ 20
+4455839.717466353
+ 10
+399202.7981056807
+ 20
+4455854.121826146
+ 10
+399187.5851460567
+ 20
+4455859.631659127
+ 10
+399182.3681719361
+ 20
+4455845.2272993345
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+171
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399195.6002661392
+ 20
+4455858.0050214715
+ 30
+0.0
+ 40
+1.4
+  1
+E BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399195.6002661392
+ 21
+4455858.0050214715
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+172
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399169.93639498507
+ 20
+4455844.773621319
+ 10
+399175.15336910565
+ 20
+4455859.177981111
+ 10
+399159.9404094817
+ 20
+4455864.687814092
+ 10
+399154.7234353611
+ 20
+4455850.2834543
+  0
+HATCH
+  5
+173
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399169.93639498507
+ 20
+4455844.773621319
+ 10
+399175.15336910565
+ 20
+4455859.177981111
+ 10
+399159.9404094817
+ 20
+4455864.687814092
+ 10
+399154.7234353611
+ 20
+4455850.2834543
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+174
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399167.95552956423
+ 20
+4455863.061176437
+ 30
+0.0
+ 40
+1.4
+  1
+F BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399167.95552956423
+ 21
+4455863.061176437
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+175
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399162.6762195117
+ 20
+4455824.727867352
+ 10
+399167.8931936323
+ 20
+4455839.132227144
+ 10
+399152.6802340084
+ 20
+4455844.642060125
+ 10
+399147.46325988777
+ 20
+4455830.237700333
+  0
+HATCH
+  5
+176
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399162.6762195117
+ 20
+4455824.727867352
+ 10
+399167.8931936323
+ 20
+4455839.132227144
+ 10
+399152.6802340084
+ 20
+4455844.642060125
+ 10
+399147.46325988777
+ 20
+4455830.237700333
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+177
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399160.6953540909
+ 20
+4455843.01542247
+ 30
+0.0
+ 40
+1.4
+  1
+G BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399160.6953540909
+ 21
+4455843.01542247
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+178
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399153.37284268567
+ 20
+4455799.040719211
+ 10
+399158.5898168063
+ 20
+4455813.445079003
+ 10
+399143.37685718236
+ 20
+4455818.9549119845
+ 10
+399138.1598830617
+ 20
+4455804.550552192
+  0
+HATCH
+  5
+179
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399153.37284268567
+ 20
+4455799.040719211
+ 10
+399158.5898168063
+ 20
+4455813.445079003
+ 10
+399143.37685718236
+ 20
+4455818.9549119845
+ 10
+399138.1598830617
+ 20
+4455804.550552192
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+17A
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399151.39197726484
+ 20
+4455817.328274328
+ 30
+0.0
+ 40
+1.4
+  1
+H BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399151.39197726484
+ 21
+4455817.328274328
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+17B
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399146.1126672124
+ 20
+4455778.994965244
+ 10
+399151.32964133297
+ 20
+4455793.399325036
+ 10
+399136.116681709
+ 20
+4455798.9091580175
+ 10
+399130.8997075884
+ 20
+4455784.504798225
+  0
+HATCH
+  5
+17C
+330
+17
+100
+AcDbEntity
+  8
+BLOK
+ 62
+5
+440
+33554534
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+399146.1126672124
+ 20
+4455778.994965244
+ 10
+399151.32964133297
+ 20
+4455793.399325036
+ 10
+399136.116681709
+ 20
+4455798.9091580175
+ 10
+399130.8997075884
+ 20
+4455784.504798225
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
+  0
+TEXT
+  5
+17D
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399144.13180179155
+ 20
+4455797.282520362
+ 30
+0.0
+ 40
+1.4
+  1
+I BLOK
+ 50
+-19.90938467971646
+ 72
+1
+ 11
+399144.13180179155
+ 21
+4455797.282520362
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+17E
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399158.64707962505
+ 20
+4455754.86982304
+ 30
+0.0
+ 40
+1.2
+  1
+27.86
+ 50
+-31.970995715608126
+ 72
+1
+ 11
+399158.64707962505
+ 21
+4455754.86982304
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+17F
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399134.5837350369
+ 20
+4455769.62947876
+ 30
+0.0
+ 40
+1.2
+  1
+28.60
+ 50
+-31.087585984058563
+ 72
+1
+ 11
+399134.5837350369
+ 21
+4455769.62947876
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+180
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399130.73626397736
+ 20
+4455800.2231731275
+ 30
+0.0
+ 40
+1.2
+  1
+49.37
+ 50
+70.1115996660548
+ 72
+1
+ 11
+399130.73626397736
+ 21
+4455800.2231731275
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+181
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399148.8734468402
+ 20
+4455851.625083593
+ 30
+0.0
+ 40
+1.2
+  1
+59.65
+ 50
+70.93947309332003
+ 72
+1
+ 11
+399148.8734468402
+ 21
+4455851.625083593
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+182
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399161.6072964316
+ 20
+4455880.886628866
+ 30
+0.0
+ 40
+1.2
+  1
+6.36
+ 50
+19.679104159636854
+ 72
+1
+ 11
+399161.6072964316
+ 21
+4455880.886628866
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+183
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399186.1478070745
+ 20
+4455870.007906772
+ 30
+0.0
+ 40
+1.2
+  1
+49.28
+ 50
+-29.011641414046945
+ 72
+1
+ 11
+399186.1478070745
+ 21
+4455870.007906772
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+184
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399208.50871720765
+ 20
+4455855.271105513
+ 30
+0.0
+ 40
+1.2
+  1
+5.81
+ 50
+-73.72057807415628
+ 72
+1
+ 11
+399208.50871720765
+ 21
+4455855.271105513
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+185
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399196.0893214184
+ 20
+4455817.675579013
+ 30
+0.0
+ 40
+1.2
+  1
+74.48
+ 50
+69.18408908616017
+ 72
+1
+ 11
+399196.0893214184
+ 21
+4455817.675579013
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+186
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399180.64660867304
+ 20
+4455776.78854177
+ 30
+0.0
+ 40
+1.2
+  1
+12.94
+ 50
+70.02712145217511
+ 72
+1
+ 11
+399180.64660867304
+ 21
+4455776.78854177
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+187
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399174.4516555446
+ 20
+4455759.101224179
+ 30
+0.0
+ 40
+1.2
+  1
+24.55
+ 50
+71.05043811339206
+ 72
+1
+ 11
+399174.4516555446
+ 21
+4455759.101224179
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+188
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+399159.95479270705
+ 20
+4455778.937842922
+ 10
+399161.99799405976
+ 20
+4455784.579237096
+  0
+TEXT
+  5
+189
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399160.9763933834
+ 20
+4455781.758540009
+ 30
+0.0
+ 40
+0.8
+  1
+6.00
+ 50
+70.09061531786806
+ 72
+1
+ 11
+399160.9763933834
+ 21
+4455781.758540009
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+18A
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+399158.2137238613
+ 20
+4455813.581292426
+ 10
+399162.3001265668
+ 20
+4455824.8640807755
+  0
+TEXT
+  5
+18B
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399160.2569252141
+ 20
+4455819.222686601
+ 30
+0.0
+ 40
+0.8
+  1
+12.00
+ 50
+70.09061532063527
+ 72
+1
+ 11
+399160.2569252141
+ 21
+4455819.222686601
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+18C
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+399167.4391807189
+ 20
+4455804.007512567
+ 10
+399182.65214034286
+ 20
+4455798.497679586
+  0
+TEXT
+  5
+18D
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399175.0456605309
+ 20
+4455801.252596077
+ 30
+0.0
+ 40
+0.8
+  1
+16.18
+ 50
+-19.9093846792926
+ 72
+1
+ 11
+399175.0456605309
+ 21
+4455801.252596077
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+18E
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+399168.5331087898
+ 20
+4455835.709761896
+ 10
+399172.2940382395
+ 20
+4455834.34762766
+  0
+TEXT
+  5
+18F
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399170.41357351467
+ 20
+4455835.028694779
+ 30
+0.0
+ 40
+0.8
+  1
+4.00
+ 50
+-19.90938468993441
+ 72
+1
+ 11
+399170.41357351467
+ 21
+4455835.028694779
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+190
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+399172.2940382395
+ 20
+4455834.34762766
+ 10
+399177.7164835231
+ 20
+4455832.383725264
+  0
+TEXT
+  5
+191
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399175.00526088127
+ 20
+4455833.365676463
+ 30
+0.0
+ 40
+0.8
+  1
+5.77
+ 50
+-19.909384677293453
+ 72
+1
+ 11
+399175.00526088127
+ 21
+4455833.365676463
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+192
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+399151.09334762447
+ 20
+4455840.260577316
+ 10
+399145.60239320504
+ 20
+4455842.157755249
+  0
+TEXT
+  5
+193
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399148.3478704147
+ 20
+4455841.209166283
+ 30
+0.0
+ 40
+0.8
+  1
+5.81
+ 50
+-19.06052690811478
+ 72
+1
+ 11
+399148.3478704147
+ 21
+4455841.209166283
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+194
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+399186.69086835004
+ 20
+4455809.648835404
+ 10
+399192.23618499003
+ 20
+4455807.540604902
+  0
+TEXT
+  5
+195
+330
+17
+100
+AcDbEntity
+  8
+OLCU
+100
+AcDbText
+ 10
+399189.46352667
+ 20
+4455808.594720153
+ 30
+0.0
+ 40
+0.8
+  1
+5.93
+ 50
+-20.81591091444889
+ 72
+1
+ 11
+399189.46352667
+ 21
+4455808.594720153
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+196
+330
+17
+100
+AcDbEntity
+  8
+KUZEY
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+399219.3227351387
+ 20
+4455876.957267867
+ 10
+399217.3227351387
+ 20
+4455870.957267867
+ 10
+399219.3227351387
+ 20
+4455872.457267867
+ 10
+399221.3227351387
+ 20
+4455870.957267867
+  0
+TEXT
+  5
+197
+330
+17
+100
+AcDbEntity
+  8
+KUZEY
+100
+AcDbText
+ 10
+399219.3227351387
+ 20
+4455878.457267867
+ 30
+0.0
+ 40
+2.0
+  1
+K
+ 72
+1
+ 11
+399219.3227351387
+ 21
+4455878.457267867
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+198
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399122.33931226505
+ 20
+4455741.492857496
+ 30
+0.0
+ 40
+1.4
+  1
+VAZİYET PLANI  ·  BURSA / NİLÜFER / İRFANİYE  ·  169 ADA 1+2 PARSEL (TEVHİT)
+ 11
+399122.33931226505
+ 21
+4455741.492857496
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+199
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399122.33931226505
+ 20
+4455739.292857496
+ 30
+0.0
+ 40
+1.0
+  1
+Tevhit parsel alanı (tapu): 6396.50 m²   Emsal 0.70   TAKS 0.35
+ 11
+399122.33931226505
+ 21
+4455739.292857496
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+19A
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399122.33931226505
+ 20
+4455737.092857496
+ 30
+0.0
+ 40
+1.0
+  1
+Taban alanı: 36 x 61.97 = 2230.90 m² (sınır 2238.77)
+ 11
+399122.33931226505
+ 21
+4455737.092857496
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+19B
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399122.33931226505
+ 20
+4455734.892857497
+ 30
+0.0
+ 40
+1.0
+  1
+İnşaat alanı: 36 x 123.94 = 4461.80 m² (sınır 4477.55)
+ 11
+399122.33931226505
+ 21
+4455734.892857497
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+19C
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399122.33931226505
+ 20
+4455732.692857496
+ 30
+0.0
+ 40
+1.0
+  1
+9 x dörtlü blok, 2 kat. Konut taban ölçüsü 8.09 x 7.66 m. Bloklar arası 6 m, çekme 5 m. Kapalı otopark (-1) orta şeridin altında.
+ 11
+399122.33931226505
+ 21
+4455732.692857496
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+19D
+330
+17
+100
+AcDbEntity
+  8
+YAZI
+100
+AcDbText
+ 10
+399122.33931226505
+ 20
+4455730.492857496
+ 30
+0.0
+ 40
+1.0
+  1
+Koordinat sistemi: ITRF96 / 3° TM, DOM 30 (EPSG:5254). Ölçü birimi: metre.
+ 11
+399122.33931226505
+ 21
+4455730.492857496
+ 31
+0.0
+100
+AcDbText
+  0
+ENDSEC
+  0
+SECTION
+  2
+OBJECTS
+  0
+DICTIONARY
+  5
+A
+330
+0
+100
+AcDbDictionary
+281
+1
+  3
+ACAD_COLOR
+350
+B
+  3
+ACAD_GROUP
+350
+C
+  3
+ACAD_LAYOUT
+350
+D
+  3
+ACAD_MATERIAL
+350
+E
+  3
+ACAD_MLEADERSTYLE
+350
+F
+  3
+ACAD_MLINESTYLE
+350
+10
+  3
+ACAD_PLOTSETTINGS
+350
+11
+  3
+ACAD_PLOTSTYLENAME
+350
+12
+  3
+ACAD_SCALELIST
+350
+14
+  3
+ACAD_TABLESTYLE
+350
+15
+  3
+ACAD_VISUALSTYLE
+350
+16
+  3
+EZDXF_META
+350
+2D
+  0
+DICTIONARY
+  5
+B
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+DICTIONARY
+  5
+C
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+DICTIONARY
+  5
+D
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+Model
+350
+1A
+  3
+Layout1
+350
+1E
+  0
+DICTIONARY
+  5
+E
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+ByBlock
+350
+1F
+  3
+ByLayer
+350
+20
+  3
+Global
+350
+21
+  0
+DICTIONARY
+  5
+F
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+Standard
+350
+2C
+  0
+DICTIONARY
+  5
+10
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+Standard
+350
+22
+  0
+DICTIONARY
+  5
+11
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+ACDBDICTIONARYWDFLT
+  5
+12
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+Normal
+350
+13
+100
+AcDbDictionaryWithDefault
+340
+13
+  0
+ACDBPLACEHOLDER
+  5
+13
+330
+12
+  0
+DICTIONARY
+  5
+14
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+DICTIONARY
+  5
+15
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+DICTIONARY
+  5
+16
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+2dWireframe
+350
+5A
+  3
+Basic
+350
+5B
+  3
+Brighten
+350
+5C
+  3
+ColorChange
+350
+5D
+  3
+Conceptual
+350
+5E
+  3
+Dim
+350
+5F
+  3
+EdgeColorOff
+350
+60
+  3
+Facepattern
+350
+61
+  3
+Flat
+350
+62
+  3
+FlatWithEdges
+350
+63
+  3
+Gouraud
+350
+64
+  3
+GouraudWithEdges
+350
+65
+  3
+Hidden
+350
+66
+  3
+JitterOff
+350
+67
+  3
+Linepattern
+350
+68
+  3
+Modeling
+350
+69
+  3
+OverhangOff
+350
+6A
+  3
+Realistic
+350
+6B
+  3
+Shaded
+350
+6C
+  3
+Shaded with edges
+350
+6D
+  3
+Shades of Gray
+350
+6E
+  3
+Sketchy
+350
+6F
+  3
+Thicken
+350
+70
+  3
+Wireframe
+350
+71
+  3
+X-Ray
+350
+72
+  0
+LAYOUT
+  5
+1A
+330
+D
+100
+AcDbPlotSettings
+  1
+
+  4
+A3
+  6
+
+ 40
+7.5
+ 41
+20.0
+ 42
+7.5
+ 43
+20.0
+ 44
+420.0
+ 45
+297.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+0.0
+140
+0.0
+141
+0.0
+142
+1.0
+143
+1.0
+ 70
+1024
+ 72
+1
+ 73
+0
+ 74
+5
+  7
+
+ 75
+16
+ 76
+0
+ 77
+2
+ 78
+300
+147
+1.0
+148
+0.0
+149
+0.0
+100
+AcDbLayout
+  1
+Model
+ 70
+1
+ 71
+0
+ 10
+0.0
+ 20
+0.0
+ 11
+420.0
+ 21
+297.0
+ 12
+0.0
+ 22
+0.0
+ 32
+0.0
+ 14
+1e+20
+ 24
+1e+20
+ 34
+1e+20
+ 15
+-1e+20
+ 25
+-1e+20
+ 35
+-1e+20
+146
+0.0
+ 13
+0.0
+ 23
+0.0
+ 33
+0.0
+ 16
+1.0
+ 26
+0.0
+ 36
+0.0
+ 17
+0.0
+ 27
+1.0
+ 37
+0.0
+ 76
+1
+330
+17
+  0
+LAYOUT
+  5
+1E
+330
+D
+100
+AcDbPlotSettings
+  1
+
+  4
+A3
+  6
+
+ 40
+7.5
+ 41
+20.0
+ 42
+7.5
+ 43
+20.0
+ 44
+420.0
+ 45
+297.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+0.0
+140
+0.0
+141
+0.0
+142
+1.0
+143
+1.0
+ 70
+0
+ 72
+1
+ 73
+0
+ 74
+5
+  7
+
+ 75
+16
+ 76
+0
+ 77
+2
+ 78
+300
+147
+1.0
+148
+0.0
+149
+0.0
+100
+AcDbLayout
+  1
+Layout1
+ 70
+1
+ 71
+1
+ 10
+0.0
+ 20
+0.0
+ 11
+420.0
+ 21
+297.0
+ 12
+0.0
+ 22
+0.0
+ 32
+0.0
+ 14
+1e+20
+ 24
+1e+20
+ 34
+1e+20
+ 15
+-1e+20
+ 25
+-1e+20
+ 35
+-1e+20
+146
+0.0
+ 13
+0.0
+ 23
+0.0
+ 33
+0.0
+ 16
+1.0
+ 26
+0.0
+ 36
+0.0
+ 17
+0.0
+ 27
+1.0
+ 37
+0.0
+ 76
+1
+330
+1B
+  0
+MATERIAL
+  5
+1F
+102
+{ACAD_REACTORS
+330
+E
+102
+}
+330
+E
+100
+AcDbMaterial
+  1
+ByBlock
+  2
+
+ 70
+0
+ 40
+1.0
+ 71
+1
+ 41
+1.0
+ 91
+-1023410177
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 44
+0.5
+ 73
+0
+ 45
+1.0
+ 46
+1.0
+ 77
+1
+  4
+
+ 78
+1
+ 79
+1
+170
+1
+ 48
+1.0
+171
+1
+  6
+
+172
+1
+173
+1
+174
+1
+140
+1.0
+141
+1.0
+175
+1
+  7
+
+176
+1
+177
+1
+178
+1
+143
+1.0
+179
+1
+  8
+
+270
+1
+271
+1
+272
+1
+145
+1.0
+146
+1.0
+273
+1
+  9
+
+274
+1
+275
+1
+276
+1
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 94
+63
+  0
+MATERIAL
+  5
+20
+102
+{ACAD_REACTORS
+330
+E
+102
+}
+330
+E
+100
+AcDbMaterial
+  1
+ByLayer
+  2
+
+ 70
+0
+ 40
+1.0
+ 71
+1
+ 41
+1.0
+ 91
+-1023410177
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 44
+0.5
+ 73
+0
+ 45
+1.0
+ 46
+1.0
+ 77
+1
+  4
+
+ 78
+1
+ 79
+1
+170
+1
+ 48
+1.0
+171
+1
+  6
+
+172
+1
+173
+1
+174
+1
+140
+1.0
+141
+1.0
+175
+1
+  7
+
+176
+1
+177
+1
+178
+1
+143
+1.0
+179
+1
+  8
+
+270
+1
+271
+1
+272
+1
+145
+1.0
+146
+1.0
+273
+1
+  9
+
+274
+1
+275
+1
+276
+1
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 94
+63
+  0
+MATERIAL
+  5
+21
+102
+{ACAD_REACTORS
+330
+E
+102
+}
+330
+E
+100
+AcDbMaterial
+  1
+Global
+  2
+
+ 70
+0
+ 40
+1.0
+ 71
+1
+ 41
+1.0
+ 91
+-1023410177
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 44
+0.5
+ 73
+0
+ 45
+1.0
+ 46
+1.0
+ 77
+1
+  4
+
+ 78
+1
+ 79
+1
+170
+1
+ 48
+1.0
+171
+1
+  6
+
+172
+1
+173
+1
+174
+1
+140
+1.0
+141
+1.0
+175
+1
+  7
+
+176
+1
+177
+1
+178
+1
+143
+1.0
+179
+1
+  8
+
+270
+1
+271
+1
+272
+1
+145
+1.0
+146
+1.0
+273
+1
+  9
+
+274
+1
+275
+1
+276
+1
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 94
+63
+  0
+MLINESTYLE
+  5
+22
+102
+{ACAD_REACTORS
+330
+10
+102
+}
+330
+10
+100
+AcDbMlineStyle
+  2
+Standard
+ 70
+0
+  3
+
+ 62
+256
+ 51
+90.0
+ 52
+90.0
+ 71
+2
+ 49
+0.5
+ 62
+256
+  6
+BYLAYER
+ 49
+-0.5
+ 62
+256
+  6
+BYLAYER
+  0
+MLEADERSTYLE
+  5
+2C
+102
+{ACAD_REACTORS
+330
+F
+102
+}
+330
+F
+100
+AcDbMLeaderStyle
+179
+2
+170
+2
+171
+1
+172
+0
+ 90
+2
+ 40
+0.0
+ 41
+0.0
+173
+1
+ 91
+-1056964608
+ 92
+-2
+290
+1
+ 42
+2.0
+291
+1
+ 43
+8.0
+  3
+Standard
+ 44
+4.0
+300
+
+342
+29
+174
+1
+175
+1
+176
+0
+178
+1
+ 93
+-1056964608
+ 45
+4.0
+292
+0
+297
+0
+ 46
+4.0
+ 94
+-1056964608
+ 47
+1.0
+ 49
+1.0
+140
+1.0
+294
+1
+141
+0.0
+177
+0
+142
+1.0
+295
+0
+296
+0
+143
+3.75
+271
+0
+272
+9
+273
+9
+  0
+DICTIONARY
+  5
+2D
+330
+A
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+CREATED_BY_EZDXF
+350
+2E
+  3
+WRITTEN_BY_EZDXF
+350
+1A0
+  0
+DICTIONARYVAR
+  5
+2E
+330
+2D
+100
+DictionaryVariables
+280
+0
+  1
+1.4.5 @ 2026-11-30T08:25:00.568735+00:00
+  0
+VISUALSTYLE
+  5
+5A
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+2dWireframe
+ 70
+4
+ 90
+0
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+5B
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Basic
+ 70
+7
+ 90
+1
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+5C
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Brighten
+ 70
+12
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+5D
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+ColorChange
+ 70
+16
+ 90
+2
+ 40
+0.6
+ 62
+8
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+5E
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Conceptual
+ 70
+9
+ 90
+3
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+5F
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Dim
+ 70
+11
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+60
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+EdgeColorOff
+ 70
+22
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+61
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Facepattern
+ 70
+15
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+62
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Flat
+ 70
+0
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+63
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+FlatWithEdges
+ 70
+1
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+64
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Gouraud
+ 70
+2
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+65
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+GouraudWithEdges
+ 70
+3
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+66
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Hidden
+ 70
+6
+ 90
+1
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+67
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+JitterOff
+ 70
+20
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+68
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Linepattern
+ 70
+14
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+69
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Modeling
+ 70
+10
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+6A
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+OverhangOff
+ 70
+21
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+6B
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Realistic
+ 70
+8
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+6C
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Shaded
+ 70
+27
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+6D
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Shaded with edges
+ 70
+26
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+6E
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Shades of Gray
+ 70
+23
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+6F
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Sketchy
+ 70
+24
+ 90
+1
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+70
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Thicken
+ 70
+13
+ 90
+2
+ 40
+0.6
+ 62
+7
+290
+0
+291
+1
+  0
+VISUALSTYLE
+  5
+71
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+Wireframe
+ 70
+5
+ 90
+0
+ 40
+0.6
+ 62
+7
+290
+0
+291
+0
+  0
+VISUALSTYLE
+  5
+72
+102
+{ACAD_REACTORS
+330
+16
+102
+}
+330
+16
+100
+AcDbVisualStyle
+  2
+X-Ray
+ 70
+25
+ 90
+2
+ 40
+0.5
+ 62
+7
+290
+0
+291
+0
+  0
+DICTIONARYVAR
+  5
+1A0
+330
+2D
+100
+DictionaryVariables
+280
+0
+  1
+1.4.5 @ 2026-11-30T08:25:00.596454+00:00
+  0
+ENDSEC
+  0
+EOF
