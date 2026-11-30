@@ -10,13 +10,16 @@
 | Proje taban / inşaat | **2.230,90 m² / 4.461,80 m²** (TAKS 0,349, emsal 0,698) |
 | Konut | 36 adet, 2 kat, taban 8,09 × 7,66 m = 61,97 m², brüt 123,94 m² |
 | Blok | 9 adet dörtlü blok (2 × 2 sırt sırta), bloklar arası 6 m |
-| Otopark | 39 (36 konut + 3 misafir) |
+| Otopark | 43 (40 kapalı otopark + 3 misafir) |
+| Özel bahçe | her villada var; en küçüğü 60,8 m², ortalama 84,5 m² |
 
 ## Yerleşim
 
 - Parsel yaklaşık 55 m genişliğinde, 115 m uzunluğunda ve kuzey-kuzeydoğu yönünde uzanıyor. Dört konutu yan yana dizen sıralı tipte 9 grup bu parsele sığmıyor. Bu yüzden her blokta dört konut sırt sırta (2 × 2) yerleştirildi ve böylece her konut köşe konut oldu.
-- Bloklar iki sıra halinde: doğuda 5 blok (A–E), batıda 4 blok (F–I). Ortada 11,50 m'lik yol bölgesi var: 0,50 yeşil + 5,50 yol + 5,00 dik otopark + 0,50 yeşil. Kuzey uçta araç dönüş cebi bulunuyor.
-- Giriş güneyde. Batı sırasının güneyinde kalan boşlukta havuz, oyun alanı, 7 dik park yeri ve güvenlik kulübesi yer alıyor.
+- Bloklar iki sıra halinde: doğuda 5 blok (A–E), batıda 4 blok (F–I). Aradaki 11,54 m'lik orta şeridin yüzeyinde 4 m yaya ve acil durum yolu, iki yanında 3,77 m ön bahçeler var.
+- Araçlar orta şeridin altındaki tek katlı kapalı otoparka iniyor: 6 m koridor ve tek sıra dik park, 40 araç. Rampa güney girişte, ortak alanın kenarında. Kapalı otopark emsale dahil değil.
+- Otopark açıkta kalsaydı yola bakan 14 villanın önü otopark olurdu ve bahçeleri 24 m²'ye düşerdi. Açık otoparkla her villaya bahçe vermek için villa tabanının ~52 m²'ye inmesi gerekirdi; bu da emsalin %17'sini kaybettirirdi.
+- Giriş güneyde. Batı sırasının güneyinde havuz, oyun alanı, 3 misafir cebi ve güvenlik kulübesi var.
 - Özel bahçeler, her konuta en yakın zemin paylaştırılarak çizildi (Voronoi).
 
 ## Varsayımlar ve teyit edilmesi gerekenler
@@ -25,7 +28,7 @@
 - Aynı parseldeki binalar arası mesafe, yan bahçe mesafelerinin toplamı (3 + 3 = **6 m**) olarak alındı.
 - TKGM koordinatları yaklaşık ±0,5 m hassasiyette. Bloklar çekme hattına ayrıca **0,50 m pay** bırakılarak yerleştirildi.
 - Tevhit sırasında terk (DOP) çıkarsa net alan, taban ve emsal hakları düşer.
-- Site içi yol 6,00 m istenirse konut tabanı yaklaşık 61 m²'ye iner (`YOL` parametresi).
+- Rampanın ve havuzun bahçe mesafesindeki konumu ile 4 m yaya yolunun itfaiye erişimine yeterliliği belediye ve itfaiyeyle teyit edilmeli.
 - Bu çalışma avan önerisidir. Ruhsat projesi için güncel imar durumu belgesi ve aplikasyon krokisi esas alınmalıdır.
 
 ## Çalıştırma
@@ -40,7 +43,7 @@ python sayfa_olustur.py   # cikti/vaziyet.html sunum sayfasını üretir
 
 ## Çıktılar
 
-- `cikti/vaziyet_plani.dxf`: AutoCAD/NetCAD için, **ITRF96 / 3° TM, DOM 30 (EPSG:5254)** koordinatlarında ve katmanlı (PARSEL, ESKI_PARSEL, CEKME, BLOK, KONUT, YOL, OTOPARK, BAHCE, ORTAK, HAVUZ, OYUN, OLCU, YAZI). Aplikasyon krokisinin üzerine doğrudan oturur.
+- `cikti/vaziyet_plani.dxf`: AutoCAD/NetCAD için, **ITRF96 / 3° TM, DOM 30 (EPSG:5254)** koordinatlarında ve katmanlı (PARSEL, ESKI_PARSEL, CEKME, BLOK, KONUT, YOL, OTOPARK, KAPALI_OTOPARK, RAMPA, BAHCE, ORTAK, HAVUZ, OYUN, OLCU, YAZI). Aplikasyon krokisinin üzerine doğrudan oturur.
 - `cikti/vaziyet_plani.svg` ve `.png`: kuzey yukarı plan.
 - `cikti/vaziyet.html`: plan, imar hesabı ve konut seçimi olan sunum sayfası.
 - `cikti/ozet.json`: alan hesapları, blok köşe koordinatları (TM30) ve kontroller.

@@ -82,6 +82,9 @@ svg.plan text { font-family: var(--f-metin); fill: var(--murekkep); }
 .park { fill: var(--park); stroke: var(--park-cer); stroke-width: .18; }
 .havuz { fill: var(--havuz); stroke: var(--murekkep); stroke-width: .12; stroke-opacity: .5; }
 .kulube { fill: var(--murekkep); }
+.rampa { fill: var(--yol); stroke: var(--murekkep); stroke-width: .12; stroke-opacity: .5; }
+.garaj { fill: none; stroke: var(--murekkep); stroke-width: .22; stroke-dasharray: 1 .6; opacity: .7; pointer-events: none; }
+.garajpark { fill: none; stroke: var(--murekkep); stroke-width: .08; stroke-dasharray: .4 .4; opacity: .45; pointer-events: none; }
 .eski { fill: none; stroke: var(--soluk); stroke-width: .15; stroke-dasharray: .5 .5; }
 .konut { fill: var(--bina); stroke: var(--bina-cer); stroke-width: .12; cursor: pointer; transition: fill .15s; }
 .konut:hover, .konut.on { fill: var(--secili); }
@@ -95,6 +98,7 @@ svg.plan .olcut { fill: var(--vurgu); font-family: var(--f-sayi); paint-order: s
 svg.plan .kenar { fill: var(--soluk); font-family: var(--f-sayi); }
 svg.plan .etiket { fill: var(--murekkep); font-family: var(--f-sayi); pointer-events: none; }
 svg.plan .etiket2 { fill: var(--kagit); font-family: var(--f-sayi); letter-spacing: .1px; pointer-events: none; }
+svg.plan .etiket3 { fill: var(--soluk); font-family: var(--f-sayi); letter-spacing: .1px; pointer-events: none; }
 svg.plan .giris { fill: var(--vurgu); font-family: var(--f-baslik); font-weight: 700; letter-spacing: .2px; }
 svg.plan .kuzey path { fill: var(--murekkep); }
 svg.plan .kuzey text { font-family: var(--f-baslik); font-weight: 700; }
@@ -139,14 +143,14 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
   <header>
     <div class="ust">Bursa · Nilüfer · İrfaniye Mah. · Karaçalılık Mevkii · Pafta H21c02a3a-3D</div>
     <h1>169 Ada 1 + 2 Parsel Vaziyet Planı</h1>
-    <p class="alt">İki parselin tevhidiyle oluşan 6.396,50 m² arsa üzerinde 36 adet iki katlı villa: dokuz adet dörtlü blok, ortada site içi yol ve otopark, girişte havuz ve oyun alanı.</p>
+    <p class="alt">İki parselin tevhidiyle oluşan 6.396,50 m² arsa üzerinde 36 adet iki katlı villa: dokuz adet dörtlü blok. Araçlar orta şeridin altındaki kapalı otoparka iner; yüzeyde yaya yolu ve her villanın kendi bahçesi kalır.</p>
   </header>
 
   <div class="rakamlar" role="list">
     <div class="rakam" role="listitem"><span class="e">Tevhit alanı</span><span class="v">6.396,50 <small>m²</small></span><span class="n">5.717,80 + 678,70</span></div>
     <div class="rakam" role="listitem"><span class="e">Taban alanı · TAKS</span><span class="v">2.230,90 <small>m²</small></span><span class="n">izin 2.238,78 · 0,349</span></div>
     <div class="rakam" role="listitem"><span class="e">İnşaat alanı · Emsal</span><span class="v">4.461,80 <small>m²</small></span><span class="n">izin 4.477,55 · 0,698</span></div>
-    <div class="rakam" role="listitem"><span class="e">Otopark</span><span class="v">39 <small>araç</small></span><span class="n">36 konut + 3 misafir</span></div>
+    <div class="rakam" role="listitem"><span class="e">Otopark</span><span class="v">43 <small>araç</small></span><span class="n">40 kapalı + 3 misafir</span></div>
   </div>
 
   <div class="govde">
@@ -156,88 +160,92 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103.0 150.5" class="plan" role="img" aria-label="169 ada 1+2 parsel vaziyet planı">
 <path d="M56.13,142.46 L32.49,127.71 L8.00,112.95 L24.79,66.52 L44.27,10.14 L50.26,8.00 L93.36,31.90 L94.98,37.47 L68.52,107.09 L64.10,119.25 L56.13,142.46Z" class="parsel"/>
 <path d="M53.44,134.89 L35.10,123.45 L14.10,110.78 L29.51,68.19 L48.22,14.04 L49.82,13.47 L89.13,35.27 L89.71,37.26 L63.83,105.35 L59.38,117.58 L53.44,134.89Z" class="cekme"/>
-<path d="M38.99,124.91 L46.59,127.67 L43.98,134.88 L36.96,130.50 L38.99,124.91Z M24.90,116.73 L24.90,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.72 L24.89,116.72 L24.89,116.72 L24.89,116.72 L24.89,116.72 L26.51,112.25 L30.75,113.78 L29.13,118.27 L24.90,116.73 L24.90,116.73Z" class="bahce" data-k="1"/>
+<path d="M43.98,134.88 L32.49,127.71 L33.70,128.46 L34.31,126.76 L34.30,126.81 L34.29,126.85 L34.28,126.90 L34.28,126.95 L34.29,127.00 L34.30,127.05 L34.31,127.10 L34.33,127.14 L34.35,127.18 L34.38,127.23 L34.41,127.26 L34.45,127.30 L34.48,127.33 L34.52,127.36 L34.57,127.38 L34.61,127.40 L37.43,128.42 L37.48,128.44 L37.53,128.45 L37.58,128.45 L37.63,128.45 L37.68,128.45 L37.72,128.44 L37.77,128.42 L37.82,128.40 L37.86,128.38 L37.90,128.35 L37.94,128.32 L37.97,128.29 L38.00,128.25 L38.03,128.21 L38.05,128.17 L38.07,128.12 L39.10,125.30 L39.11,125.25 L39.12,125.21 L39.12,125.16 L39.12,125.11 L39.12,125.06 L39.11,125.01 L39.10,124.96 L39.09,124.95 L46.59,127.67 L43.98,134.88Z" class="bahce" data-k="1"/>
 <path d="M62.08,125.13 L56.13,142.46 L43.98,134.88 L46.59,127.67 L54.20,130.42 L56.81,123.22 L62.08,125.13Z" class="bahce" data-k="2"/>
 <path d="M52.83,110.44 L65.62,115.07 L64.10,119.25 L62.08,125.13 L56.81,123.22 L59.42,116.02 L51.81,113.26 L52.83,110.44Z" class="bahce" data-k="3"/>
-<path d="M52.83,110.44 L51.81,113.26 L44.21,110.51 L45.23,107.69 L52.83,110.44 L52.83,110.44Z" class="bahce" data-k="4"/>
-<path d="M52.83,110.44 L45.23,107.69 L46.25,104.87 L53.85,107.62 L52.83,110.44Z" class="bahce" data-k="5"/>
+<path d="M52.83,110.44 L51.81,113.26 L44.21,110.51 L41.60,117.71 L38.05,116.43 L41.68,106.41 L52.83,110.44 L52.83,110.44Z" class="bahce" data-k="4"/>
+<path d="M52.83,110.44 L41.68,106.41 L45.31,96.38 L48.86,97.67 L46.25,104.87 L53.85,107.62 L52.83,110.44Z" class="bahce" data-k="5"/>
 <path d="M52.83,110.44 L53.85,107.62 L61.46,110.38 L64.07,103.17 L69.29,105.06 L68.52,107.09 L65.62,115.07 L52.83,110.44 L52.83,110.44Z" class="bahce" data-k="6"/>
 <path d="M60.09,90.40 L73.08,95.10 L69.29,105.06 L64.07,103.17 L66.68,95.97 L59.07,93.22 L60.09,90.40Z" class="bahce" data-k="7"/>
-<path d="M59.07,93.22 L51.47,90.46 L52.49,87.64 L60.09,90.40 L59.07,93.22Z" class="bahce" data-k="8"/>
-<path d="M60.09,90.40 L52.49,87.64 L53.51,84.82 L61.11,87.58 L60.09,90.40Z" class="bahce" data-k="9"/>
+<path d="M59.07,93.22 L51.47,90.46 L48.86,97.67 L45.31,96.38 L48.94,86.36 L60.09,90.40 L59.07,93.22Z" class="bahce" data-k="8"/>
+<path d="M60.09,90.40 L48.94,86.36 L52.58,76.34 L56.12,77.62 L53.51,84.82 L61.11,87.58 L60.09,90.40Z" class="bahce" data-k="9"/>
 <path d="M61.11,87.58 L68.72,90.33 L71.33,83.13 L76.86,85.13 L73.08,95.10 L60.09,90.40 L61.11,87.58Z" class="bahce" data-k="10"/>
 <path d="M67.35,70.35 L80.65,75.17 L76.86,85.13 L71.33,83.13 L73.94,75.93 L66.33,73.17 L67.35,70.35Z" class="bahce" data-k="11"/>
-<path d="M66.33,73.17 L58.73,70.42 L59.75,67.60 L67.35,70.35 L66.33,73.17Z" class="bahce" data-k="12"/>
-<path d="M67.35,70.35 L59.75,67.60 L60.77,64.78 L68.38,67.53 L67.35,70.35Z" class="bahce" data-k="13"/>
+<path d="M66.33,73.17 L58.73,70.42 L56.12,77.62 L52.58,76.34 L56.21,66.31 L67.35,70.35 L66.33,73.17Z" class="bahce" data-k="12"/>
+<path d="M67.35,70.35 L56.21,66.31 L59.84,56.29 L63.38,57.57 L60.77,64.78 L68.38,67.53 L67.35,70.35Z" class="bahce" data-k="13"/>
 <path d="M68.38,67.53 L75.98,70.29 L78.59,63.08 L84.44,65.20 L80.65,75.17 L67.35,70.35 L68.38,67.53Z" class="bahce" data-k="14"/>
 <path d="M74.61,50.31 L74.61,50.31 L88.23,55.24 L84.44,65.20 L78.59,63.08 L81.20,55.88 L73.59,53.13 L74.61,50.31Z" class="bahce" data-k="15"/>
-<path d="M73.59,53.13 L65.99,50.37 L67.01,47.55 L74.61,50.31 L73.59,53.13Z" class="bahce" data-k="16"/>
-<path d="M74.61,50.31 L74.61,50.31 L67.01,47.55 L68.03,44.73 L75.64,47.48 L74.61,50.31Z" class="bahce" data-k="17"/>
+<path d="M73.59,53.13 L65.99,50.37 L63.38,57.57 L59.84,56.29 L63.47,46.27 L74.61,50.31 L73.59,53.13Z" class="bahce" data-k="16"/>
+<path d="M74.61,50.31 L74.61,50.31 L63.47,46.27 L67.10,36.24 L70.64,37.53 L68.03,44.73 L75.64,47.48 L74.61,50.31Z" class="bahce" data-k="17"/>
 <path d="M75.64,47.48 L83.24,50.24 L85.85,43.04 L92.02,45.27 L88.23,55.24 L74.61,50.31 L75.64,47.48Z" class="bahce" data-k="18"/>
 <path d="M83.30,26.32 L93.36,31.90 L94.98,37.47 L92.02,45.27 L85.85,43.04 L88.46,35.84 L80.85,33.08 L83.30,26.32Z" class="bahce" data-k="19"/>
-<path d="M83.30,26.32 L80.85,33.08 L73.25,30.33 L75.04,25.38 L71.15,23.97 L73.27,20.76 L83.30,26.32Z" class="bahce" data-k="20"/>
+<path d="M83.30,26.32 L80.85,33.08 L73.25,30.33 L70.64,37.53 L67.10,36.24 L71.33,24.57 L70.86,24.40 L73.27,20.76 L83.30,26.32Z" class="bahce" data-k="20"/>
 <path d="M50.18,36.39 L36.87,31.57 L40.35,21.49 L46.20,23.61 L43.59,30.82 L51.20,33.57 L50.18,36.39Z" class="bahce" data-k="21"/>
-<path d="M57.78,39.15 L50.18,36.39 L51.20,33.57 L58.81,36.32 L57.78,39.15Z" class="bahce" data-k="22"/>
-<path d="M64.19,21.45 L64.02,21.92 L56.42,19.17 L58.75,12.71 L73.27,20.76 L71.15,23.97 L64.19,21.45Z" class="bahce" data-k="23"/>
+<path d="M64.96,30.41 L61.33,40.43 L50.18,36.39 L51.20,33.57 L58.81,36.32 L61.41,29.12 L64.96,30.41Z" class="bahce" data-k="22"/>
+<path d="M67.56,23.20 L64.96,30.41 L61.41,29.12 L64.02,21.92 L56.42,19.17 L58.75,12.71 L73.27,20.76 L70.86,24.40 L67.56,23.20Z" class="bahce" data-k="23"/>
 <path d="M40.35,21.49 L44.27,10.14 L50.26,8.00 L58.75,12.71 L56.42,19.17 L48.81,16.41 L46.20,23.61 L40.35,21.49Z" class="bahce" data-k="24"/>
 <path d="M42.92,56.44 L29.91,51.72 L33.39,41.65 L38.94,43.66 L36.33,50.86 L43.94,53.62 L42.92,56.44Z" class="bahce" data-k="25"/>
-<path d="M50.52,59.19 L42.92,56.44 L43.94,53.62 L51.55,56.37 L50.52,59.19Z" class="bahce" data-k="26"/>
-<path d="M50.18,36.39 L57.78,39.15 L56.76,41.97 L49.16,39.21 L50.18,36.39Z" class="bahce" data-k="27"/>
+<path d="M57.70,50.45 L54.07,60.47 L42.92,56.44 L43.94,53.62 L51.55,56.37 L54.15,49.17 L57.70,50.45Z" class="bahce" data-k="26"/>
+<path d="M50.18,36.39 L61.33,40.43 L57.70,50.45 L54.15,49.17 L56.76,41.97 L49.16,39.21 L50.18,36.39Z" class="bahce" data-k="27"/>
 <path d="M49.16,39.21 L41.55,36.46 L38.94,43.66 L33.39,41.65 L36.87,31.57 L50.18,36.39 L49.16,39.21Z" class="bahce" data-k="28"/>
 <path d="M35.66,76.48 L35.66,76.48 L22.87,71.85 L24.79,66.52 L26.43,61.80 L31.68,63.70 L29.07,70.91 L36.68,73.66 L35.66,76.48Z" class="bahce" data-k="29"/>
-<path d="M43.26,79.24 L35.66,76.48 L36.68,73.66 L44.29,76.42 L43.26,79.24Z" class="bahce" data-k="30"/>
-<path d="M50.52,59.19 L49.50,62.01 L41.90,59.26 L42.92,56.44 L50.52,59.19Z" class="bahce" data-k="31"/>
+<path d="M50.44,70.50 L46.81,80.52 L35.66,76.48 L36.68,73.66 L44.29,76.42 L46.89,69.21 L50.44,70.50Z" class="bahce" data-k="30"/>
+<path d="M54.07,60.47 L50.44,70.50 L46.89,69.21 L49.50,62.01 L41.90,59.26 L42.92,56.44 L54.07,60.47Z" class="bahce" data-k="31"/>
 <path d="M41.90,59.26 L34.29,56.50 L31.68,63.70 L26.43,61.80 L29.91,51.72 L42.92,56.44 L41.90,59.26Z" class="bahce" data-k="32"/>
 <path d="M28.40,96.53 L15.61,91.90 L19.24,81.87 L24.42,83.75 L21.81,90.95 L29.42,93.71 L28.40,96.53Z" class="bahce" data-k="33"/>
-<path d="M30.85,100.27 L30.85,100.27 L30.85,100.26 L30.85,100.26 L30.85,100.26 L30.85,100.26 L30.85,100.26 L30.85,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L35.09,101.79 L33.10,107.30 L27.22,110.28 L30.85,100.27Z" class="bahce" data-k="34"/>
-<path d="M43.26,79.24 L42.24,82.06 L34.64,79.30 L35.66,76.48 L35.66,76.48 L43.26,79.24Z" class="bahce" data-k="35"/>
+<path d="M43.18,90.54 L38.42,103.69 L36.06,102.84 L34.75,106.46 L33.10,107.30 L36.00,99.28 L28.40,96.53 L29.42,93.71 L37.02,96.46 L39.63,89.26 L43.18,90.54Z" class="bahce" data-k="34"/>
+<path d="M46.81,80.52 L43.18,90.54 L39.63,89.26 L42.24,82.06 L34.64,79.30 L35.66,76.48 L35.66,76.48 L46.81,80.52Z" class="bahce" data-k="35"/>
 <path d="M34.64,79.30 L27.03,76.55 L24.42,83.75 L19.24,81.87 L22.87,71.85 L35.66,76.48 L34.64,79.30Z" class="bahce" data-k="36"/>
-<path d="M30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.86,100.26 L30.85,100.26 L30.85,100.26 L30.85,100.26 L30.85,100.26 L30.85,100.26 L30.85,100.26 L30.85,100.27 L30.85,100.27 L27.22,110.28 L33.10,107.30 L30.75,113.78 L26.51,112.25 L24.89,116.72 L24.89,116.72 L24.89,116.72 L24.89,116.72 L24.89,116.72 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.89,116.73 L24.90,116.73 L24.90,116.73 L24.90,116.73 L29.13,118.27 L26.92,124.35 L8.00,112.95 L15.61,91.90 L28.40,96.53 L29.42,93.71 L37.02,96.46 L36.00,99.28 L35.09,101.79 L30.86,100.26 L30.86,100.26Z" class="ortak"/>
-<path d="M64.66,21.62 L35.56,101.96 L35.09,101.79 L64.19,21.45 L64.66,21.62Z M27.36,124.62 L26.92,124.35 L29.13,118.27 L29.60,118.44 L27.36,124.62Z" class="serit"/>
-<path d="M75.04,25.38 L36.96,130.50 L36.53,130.23 L74.57,25.21 L75.04,25.38Z" class="serit"/>
-<path d="M22.82,116.99 L24.87,111.35 L19.23,109.30 L17.18,114.95 L22.82,116.99Z" class="oyun"/>
-<path d="M61.94,29.14 L64.66,21.62 L69.83,23.49 L74.54,25.20 L71.81,32.72 L67.11,31.02 L32.16,127.51 L27.36,124.62 L61.94,29.14Z" class="yol"/>
-<path d="M38.77,123.95 L39.62,121.60 L34.92,119.90 L34.07,122.25 L38.77,123.95Z" class="park"/>
-<path d="M39.62,121.60 L40.47,119.25 L35.77,117.55 L34.92,119.90 L39.62,121.60Z" class="park"/>
-<path d="M40.47,119.25 L41.32,116.90 L36.62,115.20 L35.77,117.55 L40.47,119.25Z" class="park"/>
-<path d="M41.32,116.90 L42.17,114.55 L37.47,112.85 L36.62,115.20 L41.32,116.90Z" class="park"/>
-<path d="M42.17,114.55 L43.02,112.20 L38.32,110.50 L37.47,112.85 L42.17,114.55Z" class="park"/>
-<path d="M43.02,112.20 L43.88,109.85 L39.17,108.15 L38.32,110.50 L43.02,112.20Z" class="park"/>
-<path d="M45.15,106.33 L46.00,103.98 L41.30,102.28 L40.45,104.63 L45.15,106.33Z" class="park"/>
-<path d="M46.00,103.98 L46.85,101.63 L42.15,99.93 L41.30,102.28 L46.00,103.98Z" class="park"/>
-<path d="M46.85,101.63 L47.70,99.28 L43.00,97.58 L42.15,99.93 L46.85,101.63Z" class="park"/>
-<path d="M47.70,99.28 L48.56,96.93 L43.85,95.23 L43.00,97.58 L47.70,99.28Z" class="park"/>
-<path d="M48.56,96.93 L49.41,94.58 L44.71,92.88 L43.85,95.23 L48.56,96.93Z" class="park"/>
-<path d="M49.41,94.58 L50.26,92.23 L45.56,90.52 L44.71,92.88 L49.41,94.58Z" class="park"/>
-<path d="M50.26,92.23 L51.11,89.88 L46.41,88.17 L45.56,90.52 L50.26,92.23Z" class="park"/>
-<path d="M52.41,86.28 L53.26,83.93 L48.56,82.23 L47.71,84.58 L52.41,86.28Z" class="park"/>
-<path d="M53.26,83.93 L54.11,81.58 L49.41,79.88 L48.56,82.23 L53.26,83.93Z" class="park"/>
-<path d="M54.11,81.58 L54.96,79.23 L50.26,77.53 L49.41,79.88 L54.11,81.58Z" class="park"/>
-<path d="M54.96,79.23 L55.82,76.88 L51.11,75.18 L50.26,77.53 L54.96,79.23Z" class="park"/>
-<path d="M55.82,76.88 L56.67,74.53 L51.97,72.83 L51.11,75.18 L55.82,76.88Z" class="park"/>
-<path d="M56.67,74.53 L57.52,72.18 L52.82,70.48 L51.97,72.83 L56.67,74.53Z" class="park"/>
-<path d="M57.52,72.18 L58.37,69.83 L53.67,68.13 L52.82,70.48 L57.52,72.18Z" class="park"/>
-<path d="M59.67,66.24 L60.52,63.89 L55.82,62.19 L54.97,64.54 L59.67,66.24Z" class="park"/>
-<path d="M60.52,63.89 L61.37,61.54 L56.67,59.84 L55.82,62.19 L60.52,63.89Z" class="park"/>
-<path d="M61.37,61.54 L62.22,59.19 L57.52,57.48 L56.67,59.84 L61.37,61.54Z" class="park"/>
-<path d="M62.22,59.19 L63.08,56.84 L58.37,55.13 L57.52,57.48 L62.22,59.19Z" class="park"/>
-<path d="M63.08,56.84 L63.93,54.49 L59.23,52.78 L58.37,55.13 L63.08,56.84Z" class="park"/>
-<path d="M63.93,54.49 L64.78,52.14 L60.08,50.43 L59.23,52.78 L63.93,54.49Z" class="park"/>
-<path d="M64.78,52.14 L65.63,49.79 L60.93,48.08 L60.08,50.43 L64.78,52.14Z" class="park"/>
-<path d="M66.93,46.19 L67.78,43.84 L63.08,42.14 L62.23,44.49 L66.93,46.19Z" class="park"/>
-<path d="M67.78,43.84 L68.63,41.49 L63.93,39.79 L63.08,42.14 L67.78,43.84Z" class="park"/>
-<path d="M68.63,41.49 L69.48,39.14 L64.78,37.44 L63.93,39.79 L68.63,41.49Z" class="park"/>
-<path d="M69.48,39.14 L70.34,36.79 L65.63,35.09 L64.78,37.44 L69.48,39.14Z" class="park"/>
-<path d="M70.34,36.79 L71.19,34.44 L66.49,32.74 L65.63,35.09 L70.34,36.79Z" class="park"/>
-<path d="M29.60,118.43 L30.45,116.08 L25.75,114.37 L24.90,116.72 L29.60,118.43Z" class="park"/>
-<path d="M30.45,116.08 L31.30,113.73 L26.60,112.02 L25.75,114.37 L30.45,116.08Z" class="park"/>
-<path d="M31.30,113.73 L32.16,111.37 L27.45,109.67 L26.60,112.02 L31.30,113.73Z" class="park"/>
-<path d="M32.16,111.37 L33.01,109.02 L28.31,107.32 L27.45,109.67 L32.16,111.37Z" class="park"/>
-<path d="M33.01,109.02 L33.86,106.67 L29.16,104.97 L28.31,107.32 L33.01,109.02Z" class="park"/>
-<path d="M33.86,106.67 L34.71,104.32 L30.01,102.62 L29.16,104.97 L33.86,106.67Z" class="park"/>
-<path d="M34.71,104.32 L35.56,101.97 L30.86,100.27 L30.01,102.62 L34.71,104.32Z" class="park"/>
-<path d="M19.27,105.64 L22.68,96.24 L17.98,94.54 L14.57,103.94 L19.27,105.64Z" class="havuz"/>
-<path d="M36.16,126.74 L37.18,123.92 L34.36,122.90 L33.34,125.72 L36.16,126.74Z" class="kulube"/>
+<path d="M38.80,124.66 L35.97,123.64 L35.93,123.62 L35.88,123.61 L35.83,123.61 L35.78,123.61 L35.73,123.61 L35.68,123.62 L35.64,123.64 L35.59,123.66 L35.55,123.68 L35.51,123.71 L35.47,123.74 L35.44,123.77 L35.40,123.81 L35.38,123.85 L35.35,123.89 L35.33,123.94 L38.05,116.43 L41.60,117.71 L39.02,124.82 L39.00,124.80 L38.96,124.76 L38.92,124.73 L38.88,124.70 L38.84,124.68 L38.80,124.66Z M32.49,127.71 L21.24,120.93 L8.00,112.95 L15.61,91.90 L36.00,99.28 L33.10,107.30 L34.75,106.46 L34.02,108.48 L31.98,114.12 L31.94,114.21 L29.93,119.76 L32.29,120.61 L30.21,126.34 L32.49,127.71Z M26.89,122.98 L30.28,113.61 L32.45,107.63 L34.38,102.29 L28.74,100.25 L24.63,111.59 L21.25,120.93 L26.89,122.98Z" class="ortak"/>
+<path d="M21.24,116.00 L23.28,110.36 L17.64,108.32 L15.60,113.96 L21.24,116.00Z" class="oyun"/>
+<path d="M67.56,23.20 L71.33,24.57 L33.70,128.46 L32.49,127.71 L30.21,126.34 L67.56,23.20Z" class="yol"/>
+<path d="M32.29,120.61 L34.33,114.97 L31.98,114.12 L29.93,119.76 L32.29,120.61Z" class="park"/>
+<path d="M34.33,114.97 L36.37,109.33 L34.02,108.48 L31.98,114.12 L34.33,114.97Z" class="park"/>
+<path d="M36.37,109.33 L38.42,103.69 L36.06,102.84 L34.02,108.48 L36.37,109.33Z" class="park"/>
+<path d="M21.25,120.93 L28.74,100.25 L34.38,102.29 L26.89,122.98 L21.25,120.93Z" class="rampa"/>
+<path d="M43.65,112.03 L39.67,123.02 L28.83,119.09 L32.81,108.10 L26.70,105.89 L28.74,100.25 L34.85,102.46 L63.40,23.65 L74.24,27.58 L45.70,106.39 L43.65,112.03Z" class="garaj"/>
+<path d="M39.67,123.02 L40.53,120.67 L35.82,118.97 L34.97,121.32 L39.67,123.02Z" class="garajpark"/>
+<path d="M40.53,120.67 L41.38,118.32 L36.68,116.62 L35.82,118.97 L40.53,120.67Z" class="garajpark"/>
+<path d="M41.38,118.32 L42.23,115.97 L37.53,114.27 L36.68,116.62 L41.38,118.32Z" class="garajpark"/>
+<path d="M42.23,115.97 L43.08,113.62 L38.38,111.92 L37.53,114.27 L42.23,115.97Z" class="garajpark"/>
+<path d="M43.08,113.62 L43.93,111.27 L39.23,109.56 L38.38,111.92 L43.08,113.62Z" class="garajpark"/>
+<path d="M43.93,111.27 L44.78,108.92 L40.08,107.21 L39.23,109.56 L43.93,111.27Z" class="garajpark"/>
+<path d="M44.78,108.92 L45.63,106.57 L40.93,104.86 L40.08,107.21 L44.78,108.92Z" class="garajpark"/>
+<path d="M45.63,106.57 L46.48,104.22 L41.78,102.51 L40.93,104.86 L45.63,106.57Z" class="garajpark"/>
+<path d="M46.48,104.22 L47.34,101.86 L42.63,100.16 L41.78,102.51 L46.48,104.22Z" class="garajpark"/>
+<path d="M47.34,101.86 L48.19,99.51 L43.49,97.81 L42.63,100.16 L47.34,101.86Z" class="garajpark"/>
+<path d="M48.19,99.51 L49.04,97.16 L44.34,95.46 L43.49,97.81 L48.19,99.51Z" class="garajpark"/>
+<path d="M49.04,97.16 L49.89,94.81 L45.19,93.11 L44.34,95.46 L49.04,97.16Z" class="garajpark"/>
+<path d="M49.89,94.81 L50.74,92.46 L46.04,90.76 L45.19,93.11 L49.89,94.81Z" class="garajpark"/>
+<path d="M50.74,92.46 L51.59,90.11 L46.89,88.41 L46.04,90.76 L50.74,92.46Z" class="garajpark"/>
+<path d="M51.59,90.11 L52.44,87.76 L47.74,86.06 L46.89,88.41 L51.59,90.11Z" class="garajpark"/>
+<path d="M52.44,87.76 L53.30,85.41 L48.59,83.71 L47.74,86.06 L52.44,87.76Z" class="garajpark"/>
+<path d="M53.30,85.41 L54.15,83.06 L49.45,81.36 L48.59,83.71 L53.30,85.41Z" class="garajpark"/>
+<path d="M54.15,83.06 L55.00,80.71 L50.30,79.01 L49.45,81.36 L54.15,83.06Z" class="garajpark"/>
+<path d="M55.00,80.71 L55.85,78.36 L51.15,76.66 L50.30,79.01 L55.00,80.71Z" class="garajpark"/>
+<path d="M55.85,78.36 L56.70,76.01 L52.00,74.31 L51.15,76.66 L55.85,78.36Z" class="garajpark"/>
+<path d="M56.70,76.01 L57.55,73.66 L52.85,71.96 L52.00,74.31 L56.70,76.01Z" class="garajpark"/>
+<path d="M57.55,73.66 L58.40,71.31 L53.70,69.60 L52.85,71.96 L57.55,73.66Z" class="garajpark"/>
+<path d="M58.40,71.31 L59.25,68.96 L54.55,67.25 L53.70,69.60 L58.40,71.31Z" class="garajpark"/>
+<path d="M59.25,68.96 L60.11,66.61 L55.40,64.90 L54.55,67.25 L59.25,68.96Z" class="garajpark"/>
+<path d="M60.11,66.61 L60.96,64.26 L56.26,62.55 L55.40,64.90 L60.11,66.61Z" class="garajpark"/>
+<path d="M60.96,64.26 L61.81,61.91 L57.11,60.20 L56.26,62.55 L60.96,64.26Z" class="garajpark"/>
+<path d="M61.81,61.91 L62.66,59.55 L57.96,57.85 L57.11,60.20 L61.81,61.91Z" class="garajpark"/>
+<path d="M62.66,59.55 L63.51,57.20 L58.81,55.50 L57.96,57.85 L62.66,59.55Z" class="garajpark"/>
+<path d="M63.51,57.20 L64.36,54.85 L59.66,53.15 L58.81,55.50 L63.51,57.20Z" class="garajpark"/>
+<path d="M64.36,54.85 L65.21,52.50 L60.51,50.80 L59.66,53.15 L64.36,54.85Z" class="garajpark"/>
+<path d="M65.21,52.50 L66.07,50.15 L61.36,48.45 L60.51,50.80 L65.21,52.50Z" class="garajpark"/>
+<path d="M66.07,50.15 L66.92,47.80 L62.22,46.10 L61.36,48.45 L66.07,50.15Z" class="garajpark"/>
+<path d="M66.92,47.80 L67.77,45.45 L63.07,43.75 L62.22,46.10 L66.92,47.80Z" class="garajpark"/>
+<path d="M67.77,45.45 L68.62,43.10 L63.92,41.40 L63.07,43.75 L67.77,45.45Z" class="garajpark"/>
+<path d="M68.62,43.10 L69.47,40.75 L64.77,39.05 L63.92,41.40 L68.62,43.10Z" class="garajpark"/>
+<path d="M69.47,40.75 L70.32,38.40 L65.62,36.70 L64.77,39.05 L69.47,40.75Z" class="garajpark"/>
+<path d="M70.32,38.40 L71.17,36.05 L66.47,34.35 L65.62,36.70 L70.32,38.40Z" class="garajpark"/>
+<path d="M71.17,36.05 L72.02,33.70 L67.32,32.00 L66.47,34.35 L71.17,36.05Z" class="garajpark"/>
+<path d="M72.02,33.70 L72.88,31.35 L68.17,29.64 L67.32,32.00 L72.02,33.70Z" class="garajpark"/>
+<path d="M72.88,31.35 L73.73,29.00 L69.03,27.29 L68.17,29.64 L72.88,31.35Z" class="garajpark"/>
+<path d="M19.46,105.36 L22.86,95.96 L18.16,94.25 L14.76,103.65 L19.46,105.36Z" class="havuz"/>
+<path d="M37.60,127.95 L38.63,125.13 L35.80,124.11 L34.78,126.93 L37.60,127.95Z" class="kulube"/>
 <path d="M40.46,104.49 L32.49,127.71 L56.13,142.46 L64.10,119.25 L40.46,104.49Z" class="eski"/>
 <g class="blok" data-blok="A">
 <path d="M46.59,127.67 L49.20,120.47 L41.60,117.71 L38.99,124.91 L46.59,127.67Z" class="konut" data-k="1"/>
@@ -384,14 +392,14 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
 <circle cx="72.35" cy="80.31" r="0.35" class="olcuuc"/>
 <circle cx="77.90" cy="82.42" r="0.35" class="olcuuc"/>
 <text x="75.12" y="80.66" font-size="1.5" class="olcut" text-anchor="middle" transform="rotate(20.82 75.12 81.36)">5.93</text>
-<line x1="39.16" y1="92.03" x2="44.33" y2="93.90" class="olcu"/>
-<circle cx="39.16" cy="92.03" r="0.35" class="olcuuc"/>
-<circle cx="44.33" cy="93.90" r="0.35" class="olcuuc"/>
-<text x="41.75" y="92.26" font-size="1.5" class="olcut" text-anchor="middle" transform="rotate(19.91 41.75 92.96)">5.50</text>
-<line x1="42.97" y1="97.66" x2="47.67" y2="99.36" class="olcu"/>
-<circle cx="42.97" cy="97.66" r="0.35" class="olcuuc"/>
-<circle cx="47.67" cy="99.36" r="0.35" class="olcuuc"/>
-<text x="45.32" y="97.81" font-size="1.5" class="olcut" text-anchor="middle" transform="rotate(19.91 45.32 98.51)">5.00</text>
+<line x1="42.23" y1="93.14" x2="46.00" y2="94.50" class="olcu"/>
+<circle cx="42.23" cy="93.14" r="0.35" class="olcuuc"/>
+<circle cx="46.00" cy="94.50" r="0.35" class="olcuuc"/>
+<text x="44.12" y="93.12" font-size="1.5" class="olcut" text-anchor="middle" transform="rotate(19.91 44.12 93.82)">4.00</text>
+<line x1="44.63" y1="98.26" x2="48.18" y2="99.55" class="olcu"/>
+<circle cx="44.63" cy="98.26" r="0.35" class="olcuuc"/>
+<circle cx="48.18" cy="99.55" r="0.35" class="olcuuc"/>
+<text x="46.40" y="98.20" font-size="1.5" class="olcut" text-anchor="middle" transform="rotate(19.91 46.40 98.90)">3.77</text>
 <text x="43.14" y="136.95" font-size="1.7" class="kenar" text-anchor="middle" dominant-baseline="central" transform="rotate(31.97 43.14 136.95)">27.86</text>
 <text x="19.11" y="122.21" font-size="1.7" class="kenar" text-anchor="middle" dominant-baseline="central" transform="rotate(31.09 19.11 122.21)">28.60</text>
 <text x="14.33" y="88.99" font-size="1.7" class="kenar" text-anchor="middle" dominant-baseline="central" transform="rotate(-70.11 14.33 88.99)">49.37</text>
@@ -402,12 +410,13 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
 <text x="83.81" y="73.06" font-size="1.7" class="kenar" text-anchor="middle" dominant-baseline="central" transform="rotate(-69.18 83.81 73.06)">74.48</text>
 <text x="68.37" y="113.92" font-size="1.7" class="kenar" text-anchor="middle" dominant-baseline="central" transform="rotate(-70.03 68.37 113.92)">12.94</text>
 <text x="62.19" y="131.57" font-size="1.7" class="kenar" text-anchor="middle" dominant-baseline="central" transform="rotate(-71.05 62.19 131.57)">24.55</text>
-<text x="18.63" y="100.09" font-size="1.6" class="etiket" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 18.63 100.09)">HAVUZ</text>
-<text x="35.26" y="124.82" font-size="1.5" class="etiket" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 35.26 124.82)">G</text>
-<text x="55.59" y="54.75" font-size="1.6" class="etiket2" text-anchor="middle" dominant-baseline="central" transform="rotate(-70.09 55.59 54.75)">SİTE İÇİ YOL</text>
-<text x="28.92" y="128.37" font-size="2.0" class="giris" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 28.92 128.37)">GİRİŞ</text>
-<text x="68.24" y="27.17" font-size="1.5" class="etiket2" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 68.24 27.17)">DÖNÜŞ</text>
-<text x="21.02" y="113.15" font-size="1.5" class="etiket" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 21.02 113.15)">OYUN ALANI</text>
+<text x="18.81" y="99.81" font-size="1.6" class="etiket" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 18.81 99.81)">HAVUZ</text>
+<text x="36.70" y="126.03" font-size="1.5" class="etiket" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 36.70 126.03)">G</text>
+<text x="59.32" y="51.85" font-size="1.3" class="etiket2" text-anchor="middle" dominant-baseline="central" transform="rotate(-70.09 59.32 51.85)">YAYA VE ACİL DURUM YOLU</text>
+<text x="31.07" y="129.84" font-size="2.0" class="giris" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 31.07 129.84)">GİRİŞ</text>
+<text x="27.82" y="111.61" font-size="1.4" class="etiket" text-anchor="middle" dominant-baseline="central" transform="rotate(-70.09 27.82 111.61)">RAMPA ↓</text>
+<text x="52.32" y="71.18" font-size="1.3" class="etiket3" text-anchor="middle" dominant-baseline="central" transform="rotate(-70.09 52.32 71.18)">KAPALI OTOPARK (−1)</text>
+<text x="19.44" y="112.16" font-size="1.5" class="etiket" text-anchor="middle" dominant-baseline="central" transform="rotate(19.91 19.44 112.16)">OYUN ALANI</text>
 <g class="kuzey"><path d="M96.98342287365813,4 L94.78342287365813,11.5 L96.98342287365813,10 L99.18342287365813,11.5 Z"/><text x="96.98342287365813" y="2.5" font-size="2.4" text-anchor="middle">K</text></g>
 <g class="olcek"><rect x="4" y="145.8644103711471" width="10" height="1.2"/><rect x="14" y="145.8644103711471" width="10" height="1.2" class="bos"/><text x="4" y="144.8644103711471" font-size="1.5">0</text><text x="14" y="144.8644103711471" font-size="1.5" text-anchor="middle">10</text><text x="24" y="144.8644103711471" font-size="1.5" text-anchor="middle">20 m</text></g>
 </svg>
@@ -416,8 +425,9 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
         <span><i style="background:var(--bina)"></i>Konut (2 kat)</span>
         <span><i style="background:var(--bahce)"></i>Özel bahçe</span>
         <span><i style="background:var(--ortak)"></i>Ortak bahçe</span>
-        <span><i style="background:var(--yol)"></i>Site içi yol</span>
-        <span><i style="background:var(--park)"></i>Otopark</span>
+        <span><i style="background:var(--yol)"></i>Yaya yolu / rampa</span>
+        <span><i style="background:var(--park)"></i>Misafir otoparkı</span>
+        <span><i style="background:transparent;border:1px dashed var(--murekkep)"></i>Kapalı otopark (−1)</span>
         <span><i style="background:var(--havuz)"></i>Havuz</span>
         <span><i style="background:var(--oyun)"></i>Oyun alanı</span>
         <span><i style="background:transparent;border:1px dashed var(--vurgu)"></i>5 m çekme hattı</span>
@@ -458,7 +468,8 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
 <li class="ok"><span class="isaret">✓</span>Bloklar arası en az mesafe 6,00 m ≥ 6,00 m</li>
 <li class="ok"><span class="isaret">✓</span>TAKS 2230,90 ≤ 2238,77 m²</li>
 <li class="ok"><span class="isaret">✓</span>Emsal 4461,80 ≤ 4477,55 m²</li>
-<li class="ok"><span class="isaret">✓</span>Otopark 39 ≥ 36 konut</li>
+<li class="ok"><span class="isaret">✓</span>Otopark 43 ≥ 36 konut</li>
+<li class="ok"><span class="isaret">✓</span>Her villanın özel bahçesi var, en küçüğü 60,8 m²</li>
 <li class="ok"><span class="isaret">✓</span>Parsel sınırına en yakın blok 5,50 m ≥ 5,00 m</li>
         </ul>
       </section>
@@ -469,12 +480,12 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
     <section class="kart">
       <h2>Yerleşim kararları</h2>
       <ul class="liste">
-        <li><b>Dörtlü blok, 2 × 2 sırt sırta.</b> Dört konut bir blokta toplanır ve hepsi köşe konut olur. Sıralı (dördü yan yana) dizilimde 9 grup bu parsele sığmıyor; parsel 55 m genişliğinde ve uzun ekseni 115 m.</li>
-        <li><b>İki sıra blok, ortada tek yol.</b> Doğu sırasında 5 blok (A–E), batı sırasında 4 blok (F–I). Bloklar parselin uzun eksenine paralel, kuzey-kuzeydoğu yönüne döndürülmüş.</li>
-        <li><b>Yol kesiti 11,50 m.</b> 0,50 yeşil + 5,50 iki yönlü yol + 5,00 dik otopark + 0,50 yeşil. Kuzey uçta araç dönüş cebi var.</li>
-        <li><b>Blok araları 6 m</b> (3 + 3 m yan bahçe). Doğu sırasında her blok arasına denk gelen otopark aralığı yaya geçidi olarak bırakıldı.</li>
-        <li><b>Giriş ve ortak alan güneyde.</b> Batı sırasındaki boşlukta havuz (6 × 12 m), oyun alanı ve 7 dik park yeri; girişte güvenlik kulübesi.</li>
-        <li><b>Özel bahçeler</b> her konuta en yakın zemin paylaştırılarak çizildi: toplam 2.368 m², konut başına ortalama 66 m².</li>
+        <li><b>Her villanın bahçesi var.</b> En küçük özel bahçe 60,8 m², ortalama 84,5 m². Yola bakan villaların önünde 3,77 m derinlikte ön bahçe, yanında blok arası bahçe bulunuyor.</li>
+        <li><b>Otopark yolun altında.</b> Orta şeridin altında tek katlı kapalı otopark var: 6 m koridor ve tek sıra dik park, 40 araç. Rampa güney girişte, ortak alanın kenarında. Girişte 3 misafir cebi var. Kapalı otopark emsale dahil değil.</li>
+        <li><b>Dörtlü blok, 2 × 2 sırt sırta.</b> Dört villa bir blokta toplanıyor ve hepsi köşe konut oluyor. Dördü yan yana dizilen sıralı tipte 9 grup bu parsele sığmıyor; parsel 55 m genişliğinde ve uzun ekseni 115 m.</li>
+        <li><b>İki sıra blok, ortada 4 m yaya ve acil durum yolu.</b> Doğuda 5 blok (A–E), batıda 4 blok (F–I) var. Bloklar parselin uzun eksenine paralel, kuzey-kuzeydoğu yönünde.</li>
+        <li><b>Blok araları 6 m</b> (3 + 3 m yan bahçe). Villaların girişleri bu aralıklardan veriliyor.</li>
+        <li><b>Ortak alan güneyde.</b> Batı sırasının güneyinde havuz (5 × 10 m) ve oyun alanı; girişte güvenlik kulübesi.</li>
       </ul>
     </section>
     <section class="kart">
@@ -484,7 +495,8 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
         <li><b>Giriş yönü.</b> Ana yolun güneyde olduğu varsayıldı. Giriş başka cepheden olacaksa yol ve ortak alan aynı mantıkla döndürülür.</li>
         <li><b>Koordinat hassasiyeti.</b> TKGM koordinatları yaklaşık ±0,5 m hassasiyette. Bu yüzden bloklar çekme hattına 0,50 m pay bırakılarak yerleştirildi. Koordinattan hesaplanan alan 6.371,89 m², tapu alanı 6.396,50 m².</li>
         <li><b>Tevhit sırasında terk (DOP).</b> Yola veya kamuya terk çıkarsa net parsel alanı ve buna bağlı taban/emsal hakkı düşer, konut ölçüsü küçülür.</li>
-        <li><b>Otopark ve havuz.</b> Bursa otopark yönetmeliği ve plan notlarına göre misafir otoparkı oranı ile havuzun bahçe mesafesindeki konumu belediyeyle teyit edilmeli. Yol 6 m istenirse konut tabanı yaklaşık 61 m²'ye iner.</li>
+        <li><b>Kapalı otopark maliyeti.</b> Otoparkı açıkta tutmak mümkün, ama o zaman 14 villanın önü otopark olur ve bahçeleri 24 m²'ye düşer. Açık otoparkla her villaya bahçe vermek için villa tabanının yaklaşık 52 m²'ye inmesi gerekiyor; bu da emsalin %17'sini kaybettirir.</li>
+        <li><b>Rampa, havuz ve itfaiye.</b> Rampanın ve havuzun bahçe mesafesindeki konumu, misafir otoparkı oranı ve 4 m yaya yolunun itfaiye erişimi için yeterliliği belediye ve itfaiyeyle teyit edilmeli.</li>
         <li><b>Emsal dışı alanlar.</b> Bodrum kat, çatı arası, sığınak gibi emsale girmeyen alanlar imar durumuna göre konut alanına eklenebilir.</li>
       </ul>
       <p class="not">Bu çalışma avan (ön) vaziyet önerisidir. Ruhsat projesi için güncel imar durumu belgesi ve aplikasyon krokisi esas alınmalıdır.</p>
@@ -494,7 +506,7 @@ ul.liste { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14
 
 <script>
 (function () {
-  var veri = {"1": {"blok": "A", "bahce": 76.6}, "2": {"blok": "A", "bahce": 170.9}, "3": {"blok": "A", "bahce": 83.2}, "4": {"blok": "A", "bahce": 24.3}, "5": {"blok": "B", "bahce": 24.3}, "6": {"blok": "B", "bahce": 83.0}, "7": {"blok": "B", "bahce": 84.3}, "8": {"blok": "B", "bahce": 24.3}, "9": {"blok": "C", "bahce": 24.3}, "10": {"blok": "C", "bahce": 86.1}, "11": {"blok": "C", "bahce": 87.9}, "12": {"blok": "C", "bahce": 24.3}, "13": {"blok": "D", "bahce": 24.3}, "14": {"blok": "D", "bahce": 89.7}, "15": {"blok": "D", "bahce": 91.5}, "16": {"blok": "D", "bahce": 24.3}, "17": {"blok": "E", "bahce": 24.3}, "18": {"blok": "E", "bahce": 93.3}, "19": {"blok": "E", "bahce": 132.4}, "20": {"blok": "E", "bahce": 76.3}, "21": {"blok": "F", "bahce": 89.7}, "22": {"blok": "F", "bahce": 24.3}, "23": {"blok": "F", "bahce": 85.2}, "24": {"blok": "F", "bahce": 152.4}, "25": {"blok": "G", "bahce": 86.4}, "26": {"blok": "G", "bahce": 24.3}, "27": {"blok": "G", "bahce": 24.3}, "28": {"blok": "G", "bahce": 88.1}, "29": {"blok": "H", "bahce": 83.2}, "30": {"blok": "H", "bahce": 24.3}, "31": {"blok": "H", "bahce": 24.3}, "32": {"blok": "H", "bahce": 84.7}, "33": {"blok": "I", "bahce": 83.0}, "34": {"blok": "I", "bahce": 37.2}, "35": {"blok": "I", "bahce": 24.3}, "36": {"blok": "I", "bahce": 83.0}};
+  var veri = {"1": {"blok": "A", "bahce": 60.8}, "2": {"blok": "A", "bahce": 170.9}, "3": {"blok": "A", "bahce": 83.2}, "4": {"blok": "A", "bahce": 64.4}, "5": {"blok": "B", "bahce": 64.4}, "6": {"blok": "B", "bahce": 83.0}, "7": {"blok": "B", "bahce": 84.3}, "8": {"blok": "B", "bahce": 64.4}, "9": {"blok": "C", "bahce": 64.4}, "10": {"blok": "C", "bahce": 86.1}, "11": {"blok": "C", "bahce": 87.9}, "12": {"blok": "C", "bahce": 64.4}, "13": {"blok": "D", "bahce": 64.4}, "14": {"blok": "D", "bahce": 89.7}, "15": {"blok": "D", "bahce": 91.5}, "16": {"blok": "D", "bahce": 64.4}, "17": {"blok": "E", "bahce": 64.4}, "18": {"blok": "E", "bahce": 93.3}, "19": {"blok": "E", "bahce": 132.4}, "20": {"blok": "E", "bahce": 125.2}, "21": {"blok": "F", "bahce": 89.7}, "22": {"blok": "F", "bahce": 64.4}, "23": {"blok": "F", "bahce": 117.7}, "24": {"blok": "F", "bahce": 152.4}, "25": {"blok": "G", "bahce": 86.4}, "26": {"blok": "G", "bahce": 64.4}, "27": {"blok": "G", "bahce": 64.4}, "28": {"blok": "G", "bahce": 88.1}, "29": {"blok": "H", "bahce": 83.2}, "30": {"blok": "H", "bahce": 64.4}, "31": {"blok": "H", "bahce": 64.4}, "32": {"blok": "H", "bahce": 84.7}, "33": {"blok": "I", "bahce": 83.0}, "34": {"blok": "I", "bahce": 82.7}, "35": {"blok": "I", "bahce": 64.4}, "36": {"blok": "I", "bahce": 83.0}};
   var blokBahce = {};
   var noEl = document.getElementById("s-no");
   var blokEl = document.getElementById("s-blok");

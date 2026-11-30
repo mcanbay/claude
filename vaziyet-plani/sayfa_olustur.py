@@ -28,6 +28,9 @@ def main():
     for b in d["bloklar"]:
         for u in b["konutlar"]:
             konut_js[u["no"]] = {"blok": b["ad"], "bahce": u["bahce_m2"]}
+    bahceler = [u["bahce_m2"] for b in d["bloklar"] for u in b["konutlar"]]
+    bahce_min, bahce_ort = min(bahceler), sum(bahceler) / len(bahceler)
+    on_bahce = d["toplam"]["on_bahce_m"]
     kontrol_html = "\n".join(
         f'<li class="{"ok" if c["uygun"] else "no"}"><span class="isaret">{"✓" if c["uygun"] else "✕"}</span>'
         f'{re.sub(r"(\d)\.(\d)", r"\1,\2", c["madde"])}</li>' for c in d["kontroller"]
@@ -121,6 +124,9 @@ svg.plan text {{ font-family: var(--f-metin); fill: var(--murekkep); }}
 .park {{ fill: var(--park); stroke: var(--park-cer); stroke-width: .18; }}
 .havuz {{ fill: var(--havuz); stroke: var(--murekkep); stroke-width: .12; stroke-opacity: .5; }}
 .kulube {{ fill: var(--murekkep); }}
+.rampa {{ fill: var(--yol); stroke: var(--murekkep); stroke-width: .12; stroke-opacity: .5; }}
+.garaj {{ fill: none; stroke: var(--murekkep); stroke-width: .22; stroke-dasharray: 1 .6; opacity: .7; pointer-events: none; }}
+.garajpark {{ fill: none; stroke: var(--murekkep); stroke-width: .08; stroke-dasharray: .4 .4; opacity: .45; pointer-events: none; }}
 .eski {{ fill: none; stroke: var(--soluk); stroke-width: .15; stroke-dasharray: .5 .5; }}
 .konut {{ fill: var(--bina); stroke: var(--bina-cer); stroke-width: .12; cursor: pointer; transition: fill .15s; }}
 .konut:hover, .konut.on {{ fill: var(--secili); }}
@@ -134,6 +140,7 @@ svg.plan .olcut {{ fill: var(--vurgu); font-family: var(--f-sayi); paint-order: 
 svg.plan .kenar {{ fill: var(--soluk); font-family: var(--f-sayi); }}
 svg.plan .etiket {{ fill: var(--murekkep); font-family: var(--f-sayi); pointer-events: none; }}
 svg.plan .etiket2 {{ fill: var(--kagit); font-family: var(--f-sayi); letter-spacing: .1px; pointer-events: none; }}
+svg.plan .etiket3 {{ fill: var(--soluk); font-family: var(--f-sayi); letter-spacing: .1px; pointer-events: none; }}
 svg.plan .giris {{ fill: var(--vurgu); font-family: var(--f-baslik); font-weight: 700; letter-spacing: .2px; }}
 svg.plan .kuzey path {{ fill: var(--murekkep); }}
 svg.plan .kuzey text {{ font-family: var(--f-baslik); font-weight: 700; }}
@@ -178,14 +185,14 @@ ul.liste {{ margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 1
   <header>
     <div class="ust">Bursa · Nilüfer · İrfaniye Mah. · Karaçalılık Mevkii · Pafta H21c02a3a-3D</div>
     <h1>169 Ada 1 + 2 Parsel Vaziyet Planı</h1>
-    <p class="alt">İki parselin tevhidiyle oluşan {tr(p["tevhit_alani_m2"])} m² arsa üzerinde 36 adet iki katlı villa: dokuz adet dörtlü blok, ortada site içi yol ve otopark, girişte havuz ve oyun alanı.</p>
+    <p class="alt">İki parselin tevhidiyle oluşan {tr(p["tevhit_alani_m2"])} m² arsa üzerinde 36 adet iki katlı villa: dokuz adet dörtlü blok. Araçlar orta şeridin altındaki kapalı otoparka iner; yüzeyde yaya yolu ve her villanın kendi bahçesi kalır.</p>
   </header>
 
   <div class="rakamlar" role="list">
     <div class="rakam" role="listitem"><span class="e">Tevhit alanı</span><span class="v">{tr(p["tevhit_alani_m2"])} <small>m²</small></span><span class="n">{tr(p["tapu_alanlari_m2"][0])} + {tr(p["tapu_alanlari_m2"][1])}</span></div>
     <div class="rakam" role="listitem"><span class="e">Taban alanı · TAKS</span><span class="v">{tr(t["taban_m2"])} <small>m²</small></span><span class="n">izin {tr(taks_izin)} · {tr(t["taks_kullanim"], 3)}</span></div>
     <div class="rakam" role="listitem"><span class="e">İnşaat alanı · Emsal</span><span class="v">{tr(t["insaat_m2"])} <small>m²</small></span><span class="n">izin {tr(emsal_izin)} · {tr(t["emsal_kullanim"], 3)}</span></div>
-    <div class="rakam" role="listitem"><span class="e">Otopark</span><span class="v">{t["otopark"] + t["misafir_otopark"]} <small>araç</small></span><span class="n">36 konut + {t["otopark"] + t["misafir_otopark"] - 36} misafir</span></div>
+    <div class="rakam" role="listitem"><span class="e">Otopark</span><span class="v">{t["otopark"] + t["misafir_otopark"]} <small>araç</small></span><span class="n">{t["otopark"]} kapalı + {t["misafir_otopark"]} misafir</span></div>
   </div>
 
   <div class="govde">
@@ -198,8 +205,9 @@ ul.liste {{ margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 1
         <span><i style="background:var(--bina)"></i>Konut (2 kat)</span>
         <span><i style="background:var(--bahce)"></i>Özel bahçe</span>
         <span><i style="background:var(--ortak)"></i>Ortak bahçe</span>
-        <span><i style="background:var(--yol)"></i>Site içi yol</span>
-        <span><i style="background:var(--park)"></i>Otopark</span>
+        <span><i style="background:var(--yol)"></i>Yaya yolu / rampa</span>
+        <span><i style="background:var(--park)"></i>Misafir otoparkı</span>
+        <span><i style="background:transparent;border:1px dashed var(--murekkep)"></i>Kapalı otopark (−1)</span>
         <span><i style="background:var(--havuz)"></i>Havuz</span>
         <span><i style="background:var(--oyun)"></i>Oyun alanı</span>
         <span><i style="background:transparent;border:1px dashed var(--vurgu)"></i>5 m çekme hattı</span>
@@ -246,12 +254,12 @@ ul.liste {{ margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 1
     <section class="kart">
       <h2>Yerleşim kararları</h2>
       <ul class="liste">
-        <li><b>Dörtlü blok, 2 × 2 sırt sırta.</b> Dört konut bir blokta toplanır ve hepsi köşe konut olur. Sıralı (dördü yan yana) dizilimde 9 grup bu parsele sığmıyor; parsel 55 m genişliğinde ve uzun ekseni 115 m.</li>
-        <li><b>İki sıra blok, ortada tek yol.</b> Doğu sırasında 5 blok (A–E), batı sırasında 4 blok (F–I). Bloklar parselin uzun eksenine paralel, kuzey-kuzeydoğu yönüne döndürülmüş.</li>
-        <li><b>Yol kesiti 11,50 m.</b> 0,50 yeşil + 5,50 iki yönlü yol + 5,00 dik otopark + 0,50 yeşil. Kuzey uçta araç dönüş cebi var.</li>
-        <li><b>Blok araları 6 m</b> (3 + 3 m yan bahçe). Doğu sırasında her blok arasına denk gelen otopark aralığı yaya geçidi olarak bırakıldı.</li>
-        <li><b>Giriş ve ortak alan güneyde.</b> Batı sırasındaki boşlukta havuz ({tr(6, 0)} × {tr(12, 0)} m), oyun alanı ve 7 dik park yeri; girişte güvenlik kulübesi.</li>
-        <li><b>Özel bahçeler</b> her konuta en yakın zemin paylaştırılarak çizildi: toplam {tr(t["ozel_bahce_toplam_m2"], 0)} m², konut başına ortalama {tr(t["ozel_bahce_toplam_m2"] / 36, 0)} m².</li>
+        <li><b>Her villanın bahçesi var.</b> En küçük özel bahçe {tr(bahce_min, 1)} m², ortalama {tr(bahce_ort, 1)} m². Yola bakan villaların önünde {tr(on_bahce)} m derinlikte ön bahçe, yanında blok arası bahçe bulunuyor.</li>
+        <li><b>Otopark yolun altında.</b> Orta şeridin altında tek katlı kapalı otopark var: 6 m koridor ve tek sıra dik park, {t["otopark"]} araç. Rampa güney girişte, ortak alanın kenarında. Girişte {t["misafir_otopark"]} misafir cebi var. Kapalı otopark emsale dahil değil.</li>
+        <li><b>Dörtlü blok, 2 × 2 sırt sırta.</b> Dört villa bir blokta toplanıyor ve hepsi köşe konut oluyor. Dördü yan yana dizilen sıralı tipte 9 grup bu parsele sığmıyor; parsel 55 m genişliğinde ve uzun ekseni 115 m.</li>
+        <li><b>İki sıra blok, ortada 4 m yaya ve acil durum yolu.</b> Doğuda 5 blok (A–E), batıda 4 blok (F–I) var. Bloklar parselin uzun eksenine paralel, kuzey-kuzeydoğu yönünde.</li>
+        <li><b>Blok araları 6 m</b> (3 + 3 m yan bahçe). Villaların girişleri bu aralıklardan veriliyor.</li>
+        <li><b>Ortak alan güneyde.</b> Batı sırasının güneyinde havuz (5 × 10 m) ve oyun alanı; girişte güvenlik kulübesi.</li>
       </ul>
     </section>
     <section class="kart">
@@ -261,7 +269,8 @@ ul.liste {{ margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 1
         <li><b>Giriş yönü.</b> Ana yolun güneyde olduğu varsayıldı. Giriş başka cepheden olacaksa yol ve ortak alan aynı mantıkla döndürülür.</li>
         <li><b>Koordinat hassasiyeti.</b> TKGM koordinatları yaklaşık ±0,5 m hassasiyette. Bu yüzden bloklar çekme hattına 0,50 m pay bırakılarak yerleştirildi. Koordinattan hesaplanan alan {tr(p["koordinattan_hesaplanan_alan_m2"])} m², tapu alanı {tr(p["tevhit_alani_m2"])} m².</li>
         <li><b>Tevhit sırasında terk (DOP).</b> Yola veya kamuya terk çıkarsa net parsel alanı ve buna bağlı taban/emsal hakkı düşer, konut ölçüsü küçülür.</li>
-        <li><b>Otopark ve havuz.</b> Bursa otopark yönetmeliği ve plan notlarına göre misafir otoparkı oranı ile havuzun bahçe mesafesindeki konumu belediyeyle teyit edilmeli. Yol 6 m istenirse konut tabanı yaklaşık 61 m²'ye iner.</li>
+        <li><b>Kapalı otopark maliyeti.</b> Otoparkı açıkta tutmak mümkün, ama o zaman 14 villanın önü otopark olur ve bahçeleri 24 m²'ye düşer. Açık otoparkla her villaya bahçe vermek için villa tabanının yaklaşık 52 m²'ye inmesi gerekiyor; bu da emsalin %17'sini kaybettirir.</li>
+        <li><b>Rampa, havuz ve itfaiye.</b> Rampanın ve havuzun bahçe mesafesindeki konumu, misafir otoparkı oranı ve 4 m yaya yolunun itfaiye erişimi için yeterliliği belediye ve itfaiyeyle teyit edilmeli.</li>
         <li><b>Emsal dışı alanlar.</b> Bodrum kat, çatı arası, sığınak gibi emsale girmeyen alanlar imar durumuna göre konut alanına eklenebilir.</li>
       </ul>
       <p class="not">Bu çalışma avan (ön) vaziyet önerisidir. Ruhsat projesi için güncel imar durumu belgesi ve aplikasyon krokisi esas alınmalıdır.</p>

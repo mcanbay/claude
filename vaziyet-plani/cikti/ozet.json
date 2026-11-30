@@ -47,12 +47,14 @@
     "insaat_m2": 4461.8,
     "taks_kullanim": 0.3488,
     "emsal_kullanim": 0.6975,
-    "otopark": 32,
-    "misafir_otopark": 7,
-    "yol_m2": 645.5,
-    "ortak_alan_m2": 497.2,
+    "otopark": 40,
+    "misafir_otopark": 3,
+    "yol_m2": 440.4,
+    "ortak_alan_m2": 466.6,
     "havuz_m2": 50.0,
-    "ozel_bahce_toplam_m2": 2368.0
+    "on_bahce_m": 3.77,
+    "en_kucuk_bahce_m2": 60.8,
+    "ozel_bahce_toplam_m2": 3041.3
   },
   "bloklar": [
     {
@@ -61,7 +63,7 @@
       "konutlar": [
         {
           "no": 1,
-          "bahce_m2": 76.6
+          "bahce_m2": 60.8
         },
         {
           "no": 2,
@@ -73,7 +75,7 @@
         },
         {
           "no": 4,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         }
       ],
       "koseler_tm30": [
@@ -101,7 +103,7 @@
       "konutlar": [
         {
           "no": 5,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 6,
@@ -113,7 +115,7 @@
         },
         {
           "no": 8,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         }
       ],
       "koseler_tm30": [
@@ -141,7 +143,7 @@
       "konutlar": [
         {
           "no": 9,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 10,
@@ -153,7 +155,7 @@
         },
         {
           "no": 12,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         }
       ],
       "koseler_tm30": [
@@ -181,7 +183,7 @@
       "konutlar": [
         {
           "no": 13,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 14,
@@ -193,7 +195,7 @@
         },
         {
           "no": 16,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         }
       ],
       "koseler_tm30": [
@@ -221,7 +223,7 @@
       "konutlar": [
         {
           "no": 17,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 18,
@@ -233,7 +235,7 @@
         },
         {
           "no": 20,
-          "bahce_m2": 76.3
+          "bahce_m2": 125.2
         }
       ],
       "koseler_tm30": [
@@ -265,11 +267,11 @@
         },
         {
           "no": 22,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 23,
-          "bahce_m2": 85.2
+          "bahce_m2": 117.7
         },
         {
           "no": 24,
@@ -305,11 +307,11 @@
         },
         {
           "no": 26,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 27,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 28,
@@ -345,11 +347,11 @@
         },
         {
           "no": 30,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 31,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 32,
@@ -385,11 +387,11 @@
         },
         {
           "no": 34,
-          "bahce_m2": 37.2
+          "bahce_m2": 82.7
         },
         {
           "no": 35,
-          "bahce_m2": 24.3
+          "bahce_m2": 64.4
         },
         {
           "no": 36,
@@ -466,7 +468,11 @@
       "uygun": true
     },
     {
-      "madde": "Otopark 39 ≥ 36 konut",
+      "madde": "Otopark 43 ≥ 36 konut",
+      "uygun": true
+    },
+    {
+      "madde": "Her villanın özel bahçesi var, en küçüğü 60.8 m²",
       "uygun": true
     },
     {

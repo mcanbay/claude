@@ -47,6 +47,10 @@ YOL = 5.5                     # site içi iki yönlü araç yolu
 OTOPARK_D = 5.0               # dik park derinliği
 OTOPARK_G = 2.5               # dik park genişliği
 YESIL = 0.5                   # yol bölgesinin iki kenarında bitki/bordür şeridi
+YAYA_YOLU = 4.0               # orta şeritte yaya + acil durum (itfaiye) yolu
+RAMPA_G = 6.0                 # kapalı otopark rampası genişliği (çift yön)
+RAMPA_L = 22.0                # rampa boyu (~%15 eğim, 3 m kot farkı + geçişler)
+MISAFIR = 3                   # girişte yüzey misafir otoparkı
 HAVUZ = (5.0, 10.0)           # ortak alanda havuz (en x boy)
 
 TM = Transformer.from_crs(4326, 5254, always_xy=True)   # ITRF96 / 3° TM, DOM 30
@@ -213,67 +217,62 @@ def hesapla() -> dict:
     tum_bloklar = [bl_["geom"] for bl_ in bloklar]
     kuzey_ust = max(g.bounds[3] for g in tum_bloklar)
 
-    # Yol bölgesi: [yeşil][yol][otopark][yeşil]; otopark beşli sütun tarafında
-    if besli == "dogu":
-        rx0 = xw1 + YESIL
-        rx1 = rx0 + YOL
-        px0, px1 = rx1, rx1 + OTOPARK_D
-    else:
-        px0 = xw1 + YESIL
-        px1 = px0 + OTOPARK_D
-        rx0, rx1 = px1, px1 + YOL
+    # Orta şerit (iki blok sırası arası). Yüzeyde yalnız yaya ve acil durum yolu,
+    # iki yanında ön bahçeler; araçlar şeridin altındaki kapalı otoparka iner.
+    zx0, zx1 = xw1, xe0
+    zc = (zx0 + zx1) / 2
+    rx0, rx1 = zc - YAYA_YOLU / 2, zc + YAYA_YOLU / 2
     yol_alt = P.bounds[1] - 1
-    yol_ust = kuzey_ust + 0.5
-    # Kuzey uçta dönüş cebi: son 8 m'de otopark şeridi de yola katılır (T dönüş)
-    donus_y0 = yol_ust - 8.0
-    yol = box(rx0, yol_alt, rx1, yol_ust).union(box(min(rx0, px0), donus_y0, max(rx1, px1), yol_ust))
-    yol = yol.intersection(P)
-    yesil_seritler = [
-        box(xw1, yol_alt, xw1 + YESIL, yol_ust).intersection(P),
-        box(xe0 - YESIL, yol_alt, xe0, yol_ust).intersection(P),
-    ]
-
-    # Otopark: beşli sütun önünde dik park; blok aralarının hizasında yaya geçidi bırak
-    bes_sirali = sorted(bes, key=lambda g: g.bounds[1])
-    gecitler = []
-    for g1, g2 in zip(bes_sirali, bes_sirali[1:]):
-        m = (g1.bounds[3] + g2.bounds[1]) / 2
-        gecitler.append((m - OTOPARK_G / 2, m + OTOPARK_G / 2))
-    park_y0 = dikey_aralik(B, px0, px1)[0] + 0.5     # şerit, yapı yaklaşma hattından başlar
-    parklar = []
-    y = park_y0
-    while y + OTOPARK_G <= donus_y0 + 1e-6:
-        cakisan = [a1 for a0, a1 in gecitler if not (y + OTOPARK_G <= a0 or y >= a1)]
-        if cakisan:
-            y = cakisan[0]
-            continue
-        parklar.append(box(px0, y, px1, y + OTOPARK_G))
-        y += OTOPARK_G
-    yaya_gecitleri = [box(px0, a0, px1, a1) for a0, a1 in gecitler]
+    yol_ust = kuzey_ust
+    yol = box(rx0, yol_alt, rx1, yol_ust).intersection(P)
+    yesil_seritler = []
+    yaya_gecitleri = []
 
     # Ortak alan: dörtlü sütunun güneyinde kalan boşluk (son bloğa 3 m bahçe payı)
     dort_alt = min(g.bounds[1] for g in dort)
     if besli == "dogu":
-        ortak = box(P.bounds[0] - 1, P.bounds[1] - 1, xw1, dort_alt - BLOK_ARASI / 2).intersection(P)
+        ortak = box(P.bounds[0] - 1, P.bounds[1] - 1, zx0, dort_alt - BLOK_ARASI / 2).intersection(P)
+        ramp_x = (zx0 - 0.5 - RAMPA_G, zx0 - 0.5)
+        mis_x = (rx0 - 2.5, rx0)
     else:
-        ortak = box(xe0, P.bounds[1] - 1, P.bounds[2] + 1, dort_alt - BLOK_ARASI / 2).intersection(P)
-    # Dörtlü sütunun güneyindeki boşlukta, yola dik ikinci otopark şeridi
-    misafir = []
+        ortak = box(zx1, P.bounds[1] - 1, P.bounds[2] + 1, dort_alt - BLOK_ARASI / 2).intersection(P)
+        ramp_x = (zx1 + 0.5, zx1 + 0.5 + RAMPA_G)
+        mis_x = (rx1, rx1 + 2.5)
+
+    # Rampa: parsel sınırından içeri, ortak alanın yol tarafında; dibinde garaja bağlanır
+    ry0 = dikey_aralik(P, *ramp_x)[0]
+    ry1 = ry0 + RAMPA_L
+    rampa = box(ramp_x[0], ry0, ramp_x[1], ry1).intersection(P)
+
+    # Kapalı otopark: orta şeridin altında, yapı yaklaşma hattı içinde, tek sıra dik park + 6 m koridor
+    gy0, gy1 = dikey_aralik(B, zx0, zx1)
+    gy0 += 0.5
+    gy1 = min(gy1 - 0.5, kuzey_ust)
+    baglanti = box(min(ramp_x[0], zx0), ry1 - 6.0, max(ramp_x[1], zx1), ry1)
+    garaj = unary_union([box(zx0, gy0, zx1, gy1), baglanti])
     if besli == "dogu":
-        mx0, mx1 = rx0 - OTOPARK_D, rx0
+        px0, px1 = zx1 - OTOPARK_D, zx1
     else:
-        mx0, mx1 = rx1, rx1 + OTOPARK_D
-    my = dikey_aralik(B, mx0, mx1)[0] + 0.5
-    while my + OTOPARK_G <= dort_alt - BLOK_ARASI / 2 - 0.5:
-        misafir.append(box(mx0, my, mx1, my + OTOPARK_G))
-        my += OTOPARK_G
+        px0, px1 = zx0, zx0 + OTOPARK_D
+    parklar = []
+    y = gy0
+    while y + OTOPARK_G <= gy1 + 1e-6:
+        parklar.append(box(px0, y, px1, y + OTOPARK_G))
+        y += OTOPARK_G
+
+    # Misafir otoparkı: girişte, yaya yolunun yanında yola paralel cepler (6.0 x 2.5)
+    misafir = []
+    my = dikey_aralik(B, *mis_x)[0] + 0.5
+    while my + 6.0 <= dort_alt - BLOK_ARASI / 2 - 0.5 and len(misafir) < MISAFIR:
+        misafir.append(box(mis_x[0], my, mis_x[1], my + 6.0))
+        my += 6.0
+    ortak = ortak.difference(rampa.buffer(0.01))
     if misafir:
-        serit2 = unary_union(misafir)
-        yesil_seritler = [g.difference(serit2.buffer(0.01)) for g in yesil_seritler]
-        ortak = ortak.difference(serit2.buffer(0.01))
-    # Havuz ve oyun alanı: ortak alanın içinde, otopark ve sınırdan uzak
-    ic = ortak.buffer(-1.5, join_style=2).intersection(P.buffer(-3.0, join_style=2)).difference(
-        unary_union(misafir).buffer(1.5, join_style=2) if misafir else Polygon())
+        ortak = ortak.difference(unary_union(misafir).buffer(0.01))
+
+    # Havuz ve oyun alanı: ortak alanın içinde, rampa, otopark ve sınırdan uzak
+    engel = unary_union([rampa, *misafir]).buffer(1.5, join_style=2)
+    ic = ortak.buffer(-1.0, join_style=2).intersection(P.buffer(-3.0, join_style=2)).difference(engel)
     if ic.geom_type == "MultiPolygon":
         ic = max(ic.geoms, key=lambda g: g.area)
     ox0, oy0, ox1, oy1 = ic.bounds
@@ -291,7 +290,7 @@ def hesapla() -> dict:
                         en_iyi, secim = s, g
         return secim
 
-    havuz = yerlestir(HAVUZ[0], HAVUZ[1], lambda x, y: y) or Polygon()   # kuzeye yakın
+    havuz = yerlestir(HAVUZ[0], HAVUZ[1], lambda x, y: y) or Polygon()
     if not havuz.is_empty:
         ic = ic.difference(havuz.buffer(1.5, join_style=2))
         if ic.geom_type == "MultiPolygon":
@@ -303,14 +302,15 @@ def hesapla() -> dict:
         if g is not None:
             oyun = g
             break
-    # Güvenlik kulübesi: girişte, otopark şeridinin başında
+    # Güvenlik kulübesi: girişte, yaya yolunun rampa olmayan tarafında
     giris_y = dikey_aralik(P, rx0, rx1)[0]
-    kx0 = px0 if besli == "dogu" else px1 - 3.0
-    kulube = box(kx0 + 0.5, giris_y + 1.0, kx0 + 3.5, giris_y + 4.0)
+    kx0 = rx1 + 0.5 if besli == "dogu" else rx0 - 3.5
+    kulube = box(kx0, giris_y + 1.0, kx0 + 3.0, giris_y + 4.0)
 
-    # Özel bahçeler: konut merkezlerine göre Voronoi, yol/ortak alan dışındaki zemin
-    yol_bolge = box(xw1, P.bounds[1] - 1, xe0, yol_ust).intersection(P)
-    bahce_zemin = P.difference(yol_bolge).difference(ortak)
+    # Özel bahçeler: konut merkezlerine göre Voronoi; yaya yolu, ortak alan ve rampa dışındaki zemin
+    bahce_zemin = P.difference(yol).difference(ortak).difference(rampa).difference(kulube.buffer(0.5))
+    for m_ in misafir:
+        bahce_zemin = bahce_zemin.difference(m_)
     merkezler = MultiPoint([u["geom"].centroid for u in konutlar])
     vor = voronoi_diagram(merkezler, envelope=P.envelope.buffer(50))
     for u in konutlar:
@@ -337,12 +337,15 @@ def hesapla() -> dict:
     kontroller.append((f"Emsal {insaat:.2f} ≤ {emsal_sinir:.2f} m²", insaat <= emsal_sinir))
     kontroller.append((f"Otopark {len(parklar) + len(misafir)} ≥ {KONUT_SAYISI} konut", len(parklar) + len(misafir) >= KONUT_SAYISI))
     min_cekme = min(P.exterior.distance(g) for g in tum_bloklar)
+    en_kucuk = min(u["bahce"].area for u in konutlar)
+    kontroller.append((f"Her villanın özel bahçesi var, en küçüğü {en_kucuk:.1f} m²", en_kucuk >= 50))
     kontroller.append((f"Parsel sınırına en yakın blok {min_cekme:.2f} m ≥ {CEKME:.2f} m", min_cekme >= CEKME))
 
     return dict(
         p1=p1, p2=p2, tapu_alan=tapu_alan, P=P, B=B, rot=rot, O=(O.x, O.y), tmye=tmye,
         a=a, b=b, F=F, bloklar=bloklar, konutlar=konutlar, yol=yol, yesil_seritler=yesil_seritler,
-        yaya_gecitleri=yaya_gecitleri, oyun=oyun, rx=(rx0, rx1), px=(px0, px1), artik=artik,
+        yaya_gecitleri=yaya_gecitleri, oyun=oyun, rx=(rx0, rx1), px=(rx1, zx1), artik=artik,
+        rampa=rampa, garaj=garaj, zx=(zx0, zx1),
         parklar=parklar, misafir=misafir, ortak=ortak, havuz=havuz, kulube=kulube,
         taks_sinir=taks_sinir, emsal_sinir=emsal_sinir, taban=taban, insaat=insaat,
         kontroller=kontroller, min_ara=min_ara, besli=besli,
@@ -355,7 +358,7 @@ def hesapla() -> dict:
 # --------------------------------------------------------------------------
 KATMANLAR = {
     "PARSEL": 7, "ESKI_PARSEL": 8, "CEKME": 1, "BLOK": 5, "KONUT": 4, "YOL": 9, "YESIL": 3, "OYUN": 40,
-    "OTOPARK": 3, "BAHCE": 82, "ORTAK": 62, "HAVUZ": 150, "YAZI": 7, "OLCU": 2, "KUZEY": 7,
+    "OTOPARK": 3, "KAPALI_OTOPARK": 30, "RAMPA": 8, "BAHCE": 82, "ORTAK": 62, "HAVUZ": 150, "YAZI": 7, "OLCU": 2, "KUZEY": 7,
 }
 
 
@@ -363,7 +366,7 @@ def dxf_yaz(r: dict, path: Path):
     doc = ezdxf.new("R2010", setup=True)
     doc.units = ezdxf.units.M
     for k, c in KATMANLAR.items():
-        doc.layers.add(k, color=c)
+        doc.layers.add(k, color=c, linetype="DASHED" if k == "KAPALI_OTOPARK" else "Continuous")
     msp = doc.modelspace()
     T = r["tmye"]
     yazi_aci = -r["rot"]
@@ -400,8 +403,12 @@ def dxf_yaz(r: dict, path: Path):
     poly(r["ortak"], "ORTAK")
     poly(r["havuz"], "HAVUZ", hatch=150)
     poly(r["kulube"], "BLOK")
-    for p in r["parklar"] + r["misafir"]:
+    for p in r["misafir"]:
         poly(p, "OTOPARK")
+    poly(r["rampa"], "RAMPA")
+    poly(r["garaj"], "KAPALI_OTOPARK")
+    for p in r["parklar"]:
+        poly(p, "KAPALI_OTOPARK")
     for u in r["konutlar"]:
         poly(u["bahce"], "BAHCE")
         poly(u["geom"], "KONUT")
@@ -457,7 +464,7 @@ def dxf_yaz(r: dict, path: Path):
         f"Tevhit parsel alanı (tapu): {r['tapu_alan']:.2f} m²   Emsal {EMSAL:.2f}   TAKS {TAKS:.2f}",
         f"Taban alanı: 36 x {r['F']:.2f} = {r['taban']:.2f} m² (sınır {r['taks_sinir']:.2f})",
         f"İnşaat alanı: 36 x {r['F'] * KAT:.2f} = {r['insaat']:.2f} m² (sınır {r['emsal_sinir']:.2f})",
-        f"9 x dörtlü blok, 2 kat. Konut taban ölçüsü {r['a']:.2f} x {r['b']:.2f} m. Bloklar arası {BLOK_ARASI:.0f} m, çekme {CEKME:.0f} m.",
+        f"9 x dörtlü blok, 2 kat. Konut taban ölçüsü {r["a"]:.2f} x {r["b"]:.2f} m. Bloklar arası {BLOK_ARASI:.0f} m, çekme {CEKME:.0f} m. Kapalı otopark (-1) orta şeridin altında.",
         "Koordinat sistemi: ITRF96 / 3° TM, DOM 30 (EPSG:5254). Ölçü birimi: metre.",
     ]
     for i, s in enumerate(satirlar):
@@ -497,8 +504,8 @@ def olculer(r):
     y = (g.bounds[1] + g.bounds[3]) / 2 + 2
     rx0, rx1 = r["rx"]
     px0, px1 = r["px"]
-    out.append(((rx0, y), (rx1, y), f"{YOL:.2f}"))
-    out.append(((px0, y - 4), (px1, y - 4), f"{OTOPARK_D:.2f}"))
+    out.append(((rx0, y), (rx1, y), f"{rx1 - rx0:.2f}"))
+    out.append(((px0, y - 4), (px1, y - 4), f"{px1 - px0:.2f}"))
     return out
 
 
@@ -547,8 +554,12 @@ def svg_yaz(r: dict, path: Path) -> str:
         s.append(f'<path d="{d_of(g)}" class="serit"/>')
     s.append(f'<path d="{d_of(r["oyun"])}" class="oyun"/>')
     s.append(f'<path d="{d_of(r["yol"])}" class="yol"/>')
-    for p in r["parklar"] + r["misafir"]:
+    for p in r["misafir"]:
         s.append(f'<path d="{d_of(p)}" class="park"/>')
+    s.append(f'<path d="{d_of(r["rampa"])}" class="rampa"/>')
+    s.append(f'<path d="{d_of(r["garaj"])}" class="garaj"/>')
+    for p in r["parklar"]:
+        s.append(f'<path d="{d_of(p)}" class="garajpark"/>')
     s.append(f'<path d="{d_of(r["havuz"])}" class="havuz"/>')
     s.append(f'<path d="{d_of(r["kulube"])}" class="kulube"/>')
     s.append(f'<path d="{d_of(r["p2_tm"])}" class="eski"/>')
@@ -610,10 +621,13 @@ def svg_yaz(r: dict, path: Path) -> str:
     yb = r["yol"].bounds
     rcx = sum(r["rx"]) / 2
     gD = sorted([b_["geom"] for b_ in r["bloklar"] if b_["sutun"] == "dogu"], key=lambda g: g.bounds[1])[3]
-    s.append(text("SİTE İÇİ YOL", (rcx, (gD.bounds[1] + gD.bounds[3]) / 2), 1.6, "etiket2", aci_ek=90))
+    s.append(text("YAYA VE ACİL DURUM YOLU", (rcx, (gD.bounds[1] + gD.bounds[3]) / 2 + 4), 1.3, "etiket2", aci_ek=90))
     gy = dikey_aralik(r["P"], *r["rx"])[0]
     s.append(text("GİRİŞ", (rcx, gy - 3.0), 2.0, "giris"))
-    s.append(text("DÖNÜŞ", ((r["rx"][0] + r["px"][1]) / 2 if r["px"][0] > r["rx"][0] else (r["px"][0] + r["rx"][1]) / 2, yb[3] - 4), 1.5, "etiket2"))
+    rc = r["rampa"].centroid
+    s.append(text("RAMPA ↓", (rc.x, rc.y), 1.4, "etiket", aci_ek=90))
+    gC = sorted([b_["geom"] for b_ in r["bloklar"] if b_["sutun"] == "bati"], key=lambda g: g.bounds[1])[1]
+    s.append(text("KAPALI OTOPARK (−1)", ((r["zx"][0] + r["zx"][1]) / 2, (gC.bounds[1] + gC.bounds[3]) / 2), 1.3, "etiket3", aci_ek=90))
     oc_ = r["oyun"].centroid
     if not r["oyun"].is_empty:
         s.append(text("OYUN ALANI", (oc_.x, oc_.y), 1.5, "etiket"))
@@ -658,8 +672,14 @@ def png_yaz(r: dict, path: Path):
         fill(g, fc="#9fc27f", ec="none")
     fill(r["oyun"], fc="#e8d9a8", ec="#b49a52", lw=0.4)
     fill(r["yol"], fc="#9a9a9a", ec="#666", lw=0.5)
-    for p in r["parklar"] + r["misafir"]:
+    for p in r["misafir"]:
         fill(p, fc="#c4c4c4", ec="#fff", lw=0.6)
+    fill(r["rampa"], fc="#8c8c8c", ec="#555", lw=0.4)
+    for p in r["parklar"]:
+        x, y = T(p).exterior.xy
+        ax.plot(x, y, color="#555", lw=0.4, ls=":")
+    x, y = T(r["garaj"]).exterior.xy
+    ax.plot(x, y, color="#333", lw=0.8, ls="--")
     fill(r["havuz"], fc="#7cc3e8", ec="#3b88b5", lw=0.6)
     fill(r["kulube"], fc="#555", ec="#222", lw=0.5)
     x, y = T(r["B"]).exterior.xy
@@ -704,6 +724,8 @@ def main():
                    "otopark": len(r["parklar"]), "misafir_otopark": len(r["misafir"]),
                    "yol_m2": round(r["yol"].area, 1), "ortak_alan_m2": round(r["ortak"].area, 1),
                    "havuz_m2": round(r["havuz"].area, 1),
+                   "on_bahce_m": round(r["px"][1] - r["px"][0], 2),
+                   "en_kucuk_bahce_m2": round(min(u["bahce"].area for u in r["konutlar"]), 1),
                    "ozel_bahce_toplam_m2": round(sum(u["bahce"].area for u in r["konutlar"]), 1)},
         "bloklar": [{"ad": b["ad"], "sutun": b["sutun"],
                      "konutlar": [{"no": u["no"], "bahce_m2": round(u["bahce"].area, 1)} for u in b["konutlar"]],
