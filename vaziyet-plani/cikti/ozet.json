@@ -1,0 +1,477 @@
+{
+  "parsel": {
+    "ada": "169",
+    "parseller": [
+      "1",
+      "2"
+    ],
+    "tapu_alanlari_m2": [
+      5717.8,
+      678.7
+    ],
+    "tevhit_alani_m2": 6396.5,
+    "koordinattan_hesaplanan_alan_m2": 6371.89,
+    "kenarlar_m": [
+      27.86,
+      28.6,
+      49.37,
+      59.65,
+      6.36,
+      49.28,
+      5.81,
+      74.48,
+      12.94,
+      24.55
+    ]
+  },
+  "imar": {
+    "emsal": 0.7,
+    "taks": 0.35,
+    "cekme_m": 5.0,
+    "bloklar_arasi_m": 6.0,
+    "taban_siniri_m2": 2238.77,
+    "insaat_siniri_m2": 4477.55
+  },
+  "konut": {
+    "adet": 36,
+    "kat": 2,
+    "taban_olcu_m": [
+      8.09,
+      7.66
+    ],
+    "taban_alani_m2": 61.97,
+    "brut_alan_m2": 123.94
+  },
+  "toplam": {
+    "taban_m2": 2230.9,
+    "insaat_m2": 4461.8,
+    "taks_kullanim": 0.3488,
+    "emsal_kullanim": 0.6975,
+    "otopark": 32,
+    "misafir_otopark": 7,
+    "yol_m2": 645.5,
+    "ortak_alan_m2": 497.2,
+    "havuz_m2": 50.0,
+    "ozel_bahce_toplam_m2": 2368.0
+  },
+  "bloklar": [
+    {
+      "ad": "A",
+      "sutun": "dogu",
+      "konutlar": [
+        {
+          "no": 1,
+          "bahce_m2": 76.6
+        },
+        {
+          "no": 2,
+          "bahce_m2": 170.9
+        },
+        {
+          "no": 3,
+          "bahce_m2": 83.2
+        },
+        {
+          "no": 4,
+          "bahce_m2": 24.3
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399168.54,
+          4455759.534
+        ],
+        [
+          399173.757,
+          4455773.939
+        ],
+        [
+          399158.544,
+          4455779.449
+        ],
+        [
+          399153.327,
+          4455765.044
+        ]
+      ]
+    },
+    {
+      "ad": "B",
+      "sutun": "dogu",
+      "konutlar": [
+        {
+          "no": 5,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 6,
+          "bahce_m2": 83.0
+        },
+        {
+          "no": 7,
+          "bahce_m2": 84.3
+        },
+        {
+          "no": 8,
+          "bahce_m2": 24.3
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399175.801,
+          4455779.58
+        ],
+        [
+          399181.018,
+          4455793.985
+        ],
+        [
+          399165.805,
+          4455799.494
+        ],
+        [
+          399160.588,
+          4455785.09
+        ]
+      ]
+    },
+    {
+      "ad": "C",
+      "sutun": "dogu",
+      "konutlar": [
+        {
+          "no": 9,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 10,
+          "bahce_m2": 86.1
+        },
+        {
+          "no": 11,
+          "bahce_m2": 87.9
+        },
+        {
+          "no": 12,
+          "bahce_m2": 24.3
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399183.061,
+          4455799.626
+        ],
+        [
+          399188.278,
+          4455814.03
+        ],
+        [
+          399173.065,
+          4455819.54
+        ],
+        [
+          399167.848,
+          4455805.136
+        ]
+      ]
+    },
+    {
+      "ad": "D",
+      "sutun": "dogu",
+      "konutlar": [
+        {
+          "no": 13,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 14,
+          "bahce_m2": 89.7
+        },
+        {
+          "no": 15,
+          "bahce_m2": 91.5
+        },
+        {
+          "no": 16,
+          "bahce_m2": 24.3
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399190.321,
+          4455819.672
+        ],
+        [
+          399195.538,
+          4455834.076
+        ],
+        [
+          399180.325,
+          4455839.586
+        ],
+        [
+          399175.108,
+          4455825.182
+        ]
+      ]
+    },
+    {
+      "ad": "E",
+      "sutun": "dogu",
+      "konutlar": [
+        {
+          "no": 17,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 18,
+          "bahce_m2": 93.3
+        },
+        {
+          "no": 19,
+          "bahce_m2": 132.4
+        },
+        {
+          "no": 20,
+          "bahce_m2": 76.3
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399197.581,
+          4455839.717
+        ],
+        [
+          399202.798,
+          4455854.122
+        ],
+        [
+          399187.585,
+          4455859.632
+        ],
+        [
+          399182.368,
+          4455845.227
+        ]
+      ]
+    },
+    {
+      "ad": "F",
+      "sutun": "bati",
+      "konutlar": [
+        {
+          "no": 21,
+          "bahce_m2": 89.7
+        },
+        {
+          "no": 22,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 23,
+          "bahce_m2": 85.2
+        },
+        {
+          "no": 24,
+          "bahce_m2": 152.4
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399173.145,
+          4455853.632
+        ],
+        [
+          399178.362,
+          4455868.037
+        ],
+        [
+          399163.149,
+          4455873.547
+        ],
+        [
+          399157.932,
+          4455859.142
+        ]
+      ]
+    },
+    {
+      "ad": "G",
+      "sutun": "bati",
+      "konutlar": [
+        {
+          "no": 25,
+          "bahce_m2": 86.4
+        },
+        {
+          "no": 26,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 27,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 28,
+          "bahce_m2": 88.1
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399165.885,
+          4455833.587
+        ],
+        [
+          399171.102,
+          4455847.991
+        ],
+        [
+          399155.889,
+          4455853.501
+        ],
+        [
+          399150.672,
+          4455839.096
+        ]
+      ]
+    },
+    {
+      "ad": "H",
+      "sutun": "bati",
+      "konutlar": [
+        {
+          "no": 29,
+          "bahce_m2": 83.2
+        },
+        {
+          "no": 30,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 31,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 32,
+          "bahce_m2": 84.7
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399158.624,
+          4455813.541
+        ],
+        [
+          399163.841,
+          4455827.945
+        ],
+        [
+          399148.628,
+          4455833.455
+        ],
+        [
+          399143.412,
+          4455819.051
+        ]
+      ]
+    },
+    {
+      "ad": "I",
+      "sutun": "bati",
+      "konutlar": [
+        {
+          "no": 33,
+          "bahce_m2": 83.0
+        },
+        {
+          "no": 34,
+          "bahce_m2": 37.2
+        },
+        {
+          "no": 35,
+          "bahce_m2": 24.3
+        },
+        {
+          "no": 36,
+          "bahce_m2": 83.0
+        }
+      ],
+      "koseler_tm30": [
+        [
+          399151.364,
+          4455793.495
+        ],
+        [
+          399156.581,
+          4455807.899
+        ],
+        [
+          399141.368,
+          4455813.409
+        ],
+        [
+          399136.151,
+          4455799.005
+        ]
+      ]
+    }
+  ],
+  "kontroller": [
+    {
+      "madde": "A bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "B bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "C bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "D bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "E bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "F bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "G bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "H bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "I bloğu çekme hattı içinde",
+      "uygun": true
+    },
+    {
+      "madde": "Bloklar arası en az mesafe 6.00 m ≥ 6.00 m",
+      "uygun": true
+    },
+    {
+      "madde": "TAKS 2230.90 ≤ 2238.77 m²",
+      "uygun": true
+    },
+    {
+      "madde": "Emsal 4461.80 ≤ 4477.55 m²",
+      "uygun": true
+    },
+    {
+      "madde": "Otopark 39 ≥ 36 konut",
+      "uygun": true
+    },
+    {
+      "madde": "Parsel sınırına en yakın blok 5.50 m ≥ 5.00 m",
+      "uygun": true
+    }
+  ]
+}

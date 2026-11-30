@@ -1,0 +1,46 @@
+# Vaziyet Planı: İrfaniye 169 Ada 1 + 2 Parsel (Tevhit)
+
+**Bursa / Nilüfer / İrfaniye Mahallesi, 169 ada 1 ve 2 parsellerin birleştirilmesiyle** oluşan arsa için 36 adet iki katlı villanın avan vaziyet planı.
+
+| | |
+|---|---|
+| Tevhit alanı (tapu) | 5.717,80 + 678,70 = **6.396,50 m²** |
+| Emsal / TAKS | 0,70 / 0,35 |
+| İzin verilen taban / inşaat | 2.238,78 m² / 4.477,55 m² |
+| Proje taban / inşaat | **2.230,90 m² / 4.461,80 m²** (TAKS 0,349, emsal 0,698) |
+| Konut | 36 adet, 2 kat, taban 8,09 × 7,66 m = 61,97 m², brüt 123,94 m² |
+| Blok | 9 adet dörtlü blok (2 × 2 sırt sırta), bloklar arası 6 m |
+| Otopark | 39 (36 konut + 3 misafir) |
+
+## Yerleşim
+
+- Parsel yaklaşık 55 m genişliğinde, 115 m uzunluğunda ve kuzey-kuzeydoğu yönünde uzanıyor. Dört konutu yan yana dizen sıralı tipte 9 grup bu parsele sığmıyor. Bu yüzden her blokta dört konut sırt sırta (2 × 2) yerleştirildi ve böylece her konut köşe konut oldu.
+- Bloklar iki sıra halinde: doğuda 5 blok (A–E), batıda 4 blok (F–I). Ortada 11,50 m'lik yol bölgesi var: 0,50 yeşil + 5,50 yol + 5,00 dik otopark + 0,50 yeşil. Kuzey uçta araç dönüş cebi bulunuyor.
+- Giriş güneyde. Batı sırasının güneyinde kalan boşlukta havuz, oyun alanı, 7 dik park yeri ve güvenlik kulübesi yer alıyor.
+- Özel bahçeler, her konuta en yakın zemin paylaştırılarak çizildi (Voronoi).
+
+## Varsayımlar ve teyit edilmesi gerekenler
+
+- Ada 169'un yalnızca bu iki parselden oluştuğu ve dört yandan yola cepheli olduğu varsayıldı. Bu nedenle tüm cephelerde **5 m çekme** alındı.
+- Aynı parseldeki binalar arası mesafe, yan bahçe mesafelerinin toplamı (3 + 3 = **6 m**) olarak alındı.
+- TKGM koordinatları yaklaşık ±0,5 m hassasiyette. Bloklar çekme hattına ayrıca **0,50 m pay** bırakılarak yerleştirildi.
+- Tevhit sırasında terk (DOP) çıkarsa net alan, taban ve emsal hakları düşer.
+- Site içi yol 6,00 m istenirse konut tabanı yaklaşık 61 m²'ye iner (`YOL` parametresi).
+- Bu çalışma avan önerisidir. Ruhsat projesi için güncel imar durumu belgesi ve aplikasyon krokisi esas alınmalıdır.
+
+## Çalıştırma
+
+```bash
+pip install shapely ezdxf pyproj matplotlib
+python vaziyet.py         # cikti/ altına DXF, SVG, PNG ve ozet.json yazar
+python sayfa_olustur.py   # cikti/vaziyet.html sunum sayfasını üretir
+```
+
+`vaziyet.py` başındaki parametreler (çekme, bloklar arası mesafe, yol ve otopark ölçüleri, emsal/TAKS) değiştirilerek yerleşim yeniden hesaplanabilir. Betik konut ölçüsünü ve yerleşim açısını kendisi arar, sonra çekme, bloklar arası mesafe, TAKS, emsal ve otopark kontrollerini yazdırır.
+
+## Çıktılar
+
+- `cikti/vaziyet_plani.dxf`: AutoCAD/NetCAD için, **ITRF96 / 3° TM, DOM 30 (EPSG:5254)** koordinatlarında ve katmanlı (PARSEL, ESKI_PARSEL, CEKME, BLOK, KONUT, YOL, OTOPARK, BAHCE, ORTAK, HAVUZ, OYUN, OLCU, YAZI). Aplikasyon krokisinin üzerine doğrudan oturur.
+- `cikti/vaziyet_plani.svg` ve `.png`: kuzey yukarı plan.
+- `cikti/vaziyet.html`: plan, imar hesabı ve konut seçimi olan sunum sayfası.
+- `cikti/ozet.json`: alan hesapları, blok köşe koordinatları (TM30) ve kontroller.
