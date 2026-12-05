@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4632/9 Kütle Modeli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an architect's study model shown to the owner
+   IDEA the white foam maquette on a site board, with a sun lamp you can move
+   PICTURE the live 3D model of parcel, shop podium and 8-floor tower, with shadows
+   COLOUR board grey-green, white model, glass grey-blue, parcel line in signal orange
+   TYPE Archivo for everything, weights doing the work
+   LAYOUT title + key figures across the top, model full width, plan and table side by side below */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f1,#111416);--ink:light-dark(#14181b,#e8ebe6);--mute:light-dark(#5a6268,#9aa3a8);--line:light-dark(#d6d9d2,#2a3034);--panel:light-dark(#ffffff,#181c1f);--acc:#ff5a1f;--board:light-dark(#e3e6de,#1a1e21);--road:light-dark(#c4c8c0,#2b3135);--site:light-dark(#eef0ea,#22272a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(5,auto);gap:4px 28px}
+.k b{display:block;font-size:24px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.k span{font-size:13px;color:var(--mute);white-space:nowrap}
+.viewer{position:relative;height:min(66vh,680px);min-height:380px;background:var(--board);border-block:1px solid var(--line)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ov{position:absolute;display:flex;gap:6px;flex-wrap:wrap}
+.views{top:12px;left:max(4vw,16px)}
+.north{top:12px;right:max(4vw,16px);width:52px;height:52px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center}
+.north svg{width:40px;height:40px;transition:none}
+button.v,.seg button{font:500 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.v[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{bottom:10px;left:max(4vw,16px);font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:4px 10px;border-radius:6px}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;align-items:start}
+.ctl label,.lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:6px;gap:8px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--acc);background:transparent}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.ctl .chk{display:flex;justify-content:flex-start;gap:10px;align-items:center;min-height:40px;font-size:15px;font-weight:400;cursor:pointer;margin:4px 0 0}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px}
+h2{font-size:22px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+.cap{color:var(--mute);font-size:14px;margin:0 0 14px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.plan svg{width:100%;display:block}
+.plan text{font:500 15px Archivo,sans-serif;fill:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+ul.as{margin:0;padding-left:18px;color:var(--ink)}
+ul.as li{margin-bottom:6px}
+.note{font-size:13px;color:var(--mute)}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:900px){.top{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr))}.ctl{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.north{top:auto;bottom:12px}.ctl{grid-template-columns:1fr}.viewer{height:58vh}.hint{display:none}.k b{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>4632 ada 9 parsel kütle modeli</h1>
+    <p class="sub">Odunluk, Nilüfer / Bursa. Zemin katta dükkânlar, sol kanadın üstünde katta 6 daireli 8 katlı konut bloğu. Parsel TKGM KML'den, zemin kat sizin planınızdan.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="viewer" id="viewer" aria-label="3B kütle modeli">
+  <canvas id="cv"></canvas>
+  <div class="ov views" role="group" aria-label="Bakış">
+    <button class="v" data-view="persp" aria-pressed="true">Perspektif</button>
+    <button class="v" data-view="top" aria-pressed="false">Üstten</button>
+    <button class="v" data-view="street" aria-pressed="false">Dere Sk.'tan</button>
+    <button class="v" data-view="court" aria-pressed="false">Avludan</button>
+  </div>
+  <div class="ov north" title="Kuzey"><svg viewBox="-20 -20 40 40" id="nsvg"><path d="M0-16 7 8 0 3-7 8z" fill="#ff5a1f"/><text x="0" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">K</text></svg></div>
+  <div class="ov hint">Sürükle: döndür · sağ tık / iki parmak: kaydır · tekerlek: yakınlaş</div>
+</section>
+
+<section class="band"><div class="wrap ctl">
+  <div>
+    <label for="floors">Konut kat sayısı <output id="floorsO">8 kat</output></label>
+    <input type="range" id="floors" min="1" max="15" step="1" value="8">
+    <label class="chk"><input type="checkbox" id="tint" checked> Daireleri renklendir</label>
+  </div>
+  <div>
+    <div class="lbl"><span>Güneş tarihi</span><output id="sunO"></output></div>
+    <div class="seg" role="group" aria-label="Tarih" id="dates">
+      <button data-m="5" aria-pressed="false">21 Haziran</button>
+      <button data-m="2" aria-pressed="true">21 Mart</button>
+      <button data-m="11" aria-pressed="false">21 Aralık</button>
+    </div>
+  </div>
+  <div>
+    <label for="hour">Saat <output id="hourO">14:00</output></label>
+    <input type="range" id="hour" min="6" max="20" step="0.25" value="14">
+    <label class="chk"><input type="checkbox" id="setb" checked> Yapı yaklaşma sınırını göster</label>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>Normal kat: 6 daire, orta çekirdek, avlu tarafında galeri koridor</h2>
+    <p class="cap" id="planCap"></p>
+    <div class="plan"><svg id="plan" role="img" aria-label="Normal kat planı şeması"></svg></div>
+    <p class="note">Şematik yerleşimdir; daire sınırları ve çekirdek ölçüsü proje aşamasında değişebilir.</p>
+  </div>
+  <div>
+    <h2>Alan özeti</h2>
+    <p class="cap">Kat sayısı değiştikçe güncellenir.</p>
+    <table><tbody id="tbl"></tbody></table>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>Modelde kabul edilenler</h2>
+    <ul class="as">
+      <li>PDF'teki dış sınır KML parseliyle %98,8 örtüşüyor; çizim kuzeye göre 34,1° dönük, ölçek hatası 0,3 m.</li>
+      <li>Kesikli çizgi yapı yaklaşma sınırı olarak alındı (2.227 m²).</li>
+      <li>"8 katlı" = zemin kat dükkânlar + üstünde 8 konut katı (48 daire). Kaydırıcıyla değiştirilebilir.</li>
+      <li>Kat yükseklikleri: dükkân 4,50 m, konut katı 3,00 m. Çekirdek çatıda 3,2 m yükselir.</li>
+      <li>Konut bloğu sol kanadın dış cephesiyle aynı hizada, 12,0 m derinlikte, dükkân kütlesinin köşe yuvarlaklarını izler.</li>
+      <li>Planın sol üstündeki isimsiz alan konut girişi/lobisi kabul edildi.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Dosyalar</h2>
+    <p class="cap">Repoda <code>kutle-modeli/</code> klasöründe:</p>
+    <ul class="as">
+      <li><code>kutle_modeli.obj</code>: SketchUp, Blender, Rhino için (metre, Y yukarı).</li>
+      <li><code>kutle_modeli_3d.kml</code>: Google Earth'te arazinin üstünde 3B kütle.</li>
+      <li><code>geometri.json</code>: parsel, kütle ve kule koordinatları (yerel metre, doğu/kuzey).</li>
+    </ul>
+  </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const G=/*GEO*/{"parcel":[[24.037,4.612],[24.037,9.054],[19.78,37.924],[7.859,31.262],[-27.901,14.606],[-38.118,27.93],[-50.038,10.164],[-27.05,-19.816],[-10.872,-40.913],[5.305,-28.699],[23.185,-16.485],[24.888,-15.375],[24.888,-14.264]],"setback":[[-37.911,19.332],[-28.852,8.242],[15.698,30.226],[18.904,10.09],[19.98,-13.103],[-10.105,-33.494],[-44.056,10.54]],"podium":[[16.098,17.064],[16.467,17.362],[16.775,17.713],[17.022,18.118],[17.22,18.561],[17.325,19.035],[17.36,19.51],[17.324,19.983],[16.339,26.199],[16.227,26.645],[16.054,27.074],[15.807,27.475],[15.509,27.843],[15.142,28.141],[14.753,28.399],[14.321,28.58],[13.863,28.697],[13.388,28.731],[12.931,28.706],[12.468,28.583],[12.039,28.411],[-28.868,8.231],[-34.892,3.602],[-35.238,3.272],[-35.535,2.905],[-35.783,2.5],[-35.937,2.063],[-36.042,1.588],[-36.061,1.125],[-36.008,0.662],[-35.885,0.2],[-35.696,-0.218],[-35.448,-0.619],[-11.838,-31.252],[-11.536,-31.593],[-11.179,-31.873],[-10.785,-32.104],[-10.364,-32.27],[-9.933,-32.381],[-9.475,-32.427],[-9.029,-32.385],[-8.588,-32.3],[-8.159,-32.128],[-7.763,-31.907],[18.581,-14.051],[18.934,-13.765],[19.22,-13.452],[19.473,-13.09],[19.689,-12.707],[19.811,-12.293],[19.894,-11.856],[19.907,-11.42],[19.576,-4.383],[19.523,-3.919],[19.395,-3.484],[19.206,-3.067],[18.952,-2.693],[18.65,-2.352],[18.31,-2.06],[17.916,-1.829],[17.495,-1.663],[17.064,-1.552],[16.606,-1.507],[16.148,-1.532],[15.702,-1.644],[15.29,-1.806],[14.877,-2.037],[-5.142,-15.606],[-5.537,-15.827],[-5.967,-15.999],[-6.408,-16.084],[-6.854,-16.126],[-7.312,-16.08],[-7.759,-15.98],[-8.18,-15.814],[-8.558,-15.572],[-8.914,-15.291],[-9.216,-14.95],[-17.857,-3.743],[-18.105,-3.342],[-18.316,-2.891],[-18.439,-2.429],[-18.476,-1.955],[-18.452,-1.465],[-18.336,-1.006],[-18.148,-0.547],[-17.901,-0.141],[-17.588,0.236],[-17.219,0.534],[-16.802,0.793],[15.681,16.805]],"dividers":[[[16.683,24.011],[3.074,17.303]],[[5.741,11.896],[0.401,22.682]],[[-17.857,-3.743],[-24.759,10.257]],[[-12.176,16.483],[-6.852,5.686]],[[-17.857,-3.743],[-27.374,-11.095]],[[-5.142,-15.606],[-16.912,-24.676]],[[-12.579,-10.584],[-22.108,-17.921]],[[-5.142,-15.606],[1.604,-25.558]],[[6.525,-14.961],[19.648,-6.066]],[[3.152,-9.984],[9.898,-19.936]],[[-11.019,-20.135],[-4.527,-29.713]],[[-0.555,8.791],[-5.879,19.588]],[[-13.149,2.581],[-18.462,13.362]]],"ring":[[16.832,23.091],[17.409,19.472],[17.486,18.693],[17.492,17.914],[17.427,17.135],[17.281,16.371],[17.063,15.606],[16.785,14.896],[16.409,14.19],[16.001,13.533],[15.504,12.936],[14.969,12.359],[14.362,11.853],[13.712,11.412],[13.044,11.031],[-10.628,-0.647],[-11.057,-0.89],[-11.414,-1.204],[-11.738,-1.565],[-12.002,-1.982],[-12.173,-2.43],[-12.278,-2.905],[-12.313,-3.379],[-12.266,-3.869],[-12.142,-4.331],[-11.959,-4.777],[-11.695,-5.167],[-8.343,-9.517],[-8.04,-9.858],[-7.684,-10.138],[-7.306,-10.381],[-6.886,-10.546],[-6.438,-10.646],[-5.98,-10.692],[-5.533,-10.651],[-5.093,-10.565],[-4.664,-10.393],[-4.267,-10.172],[11.702,0.652],[12.244,0.972],[12.815,1.216],[13.412,1.384],[14.027,1.492],[14.654,1.514],[15.281,1.464],[15.892,1.332],[16.488,1.119],[17.029,0.845],[17.555,0.489],[18.016,0.09],[18.45,-0.375],[18.802,-0.896],[19.079,-1.444],[19.307,-2.025],[19.459,-2.634],[19.523,-3.255],[19.615,-5.211]],"planter":[[6.726,5.681],[-9.743,-2.444],[-9.965,-2.571],[-10.133,-2.779],[-10.245,-2.998],[-10.303,-3.227],[-10.296,-3.484],[-10.229,-3.723],[-10.102,-3.945],[-6.75,-8.295],[-6.575,-8.484],[-6.356,-8.597],[-6.115,-8.671],[-5.864,-8.691],[-5.625,-8.624],[-5.392,-8.513],[9.341,1.473],[9.596,1.693],[9.79,1.967],[9.935,2.278],[9.998,2.606],[9.99,2.933],[9.884,3.264],[9.729,3.563],[8.654,5.184],[8.445,5.422],[8.198,5.61],[7.93,5.761],[7.63,5.819],[7.325,5.849],[7.02,5.809],[6.726,5.681]],"trees":[[-5.946,-3.427,2.3],[-3.024,-3.823,2.3],[3.803,2.23,2.3],[7.426,2.785,2.3]],"road":[[-39.317,-58.538],[-33.641,-54.79],[-11.196,-40.289],[24.027,-16.412],[24.344,-15.865],[24.591,-15.318],[24.777,-14.717],[24.908,-14.106],[24.985,-13.484],[24.975,-12.874],[23.896,10.602],[19.569,37.715],[19.641,39.045],[19.631,40.391],[19.544,41.709],[19.376,43.042],[19.132,44.348],[18.816,45.653],[18.436,46.915],[17.969,48.164],[17.426,49.386],[16.833,50.575],[16.166,51.736],[15.416,52.842],[14.618,53.915],[13.765,54.927],[12.848,55.895],[11.893,56.815],[10.856,57.678],[9.793,58.477],[8.676,59.214],[7.532,59.887],[6.345,60.482],[5.131,61.013],[3.863,61.482],[2.596,61.881],[1.297,62.187],[-0.002,62.422],[23.413,78.287],[32.079,65.584],[33.068,59.537],[33.985,53.491],[34.811,47.405],[35.583,41.33],[36.267,35.244],[36.88,29.157],[37.418,23.042],[37.873,16.943],[38.268,10.826],[38.593,4.71],[38.831,-1.418],[38.998,-7.547],[39.083,-13.659],[39.108,-19.789],[25.019,-29.291],[24.667,-28.841],[24.25,-28.436],[23.795,-28.079],[23.297,-27.8],[22.761,-27.57],[22.193,-27.433],[21.626,-27.366],[21.032,-27.365],[20.461,-27.468],[19.895,-27.614],[19.368,-27.852],[18.886,-28.155],[-34.454,-65.709]],"neighbors":[[[-50.25,10.399],[-62.608,-7.328]],[[-11.197,-40.286],[-33.644,-54.789],[-35.504,-50.924],[-37.43,-47.102],[-39.431,-43.309],[-41.482,-39.548],[-43.58,-35.821],[-45.756,-32.121],[-47.996,-28.466],[-50.285,-24.844],[-52.639,-21.266],[-55.042,-17.721],[-57.51,-14.22],[-60.026,-10.752],[-62.608,-7.328]],[[-38.226,27.639],[-24.72,45.669]]],"labels":[{"t":"Yol","p":[6.002,-33.266],"a":[-11.209,-40.298],"b":[23.93,-16.481]},{"t":"Yol (Dere Sk.)","p":[34.399,10.138],"a":[23.89,10.598],"b":[19.573,37.708]}],"frame":[[-83.116,6.082],[23.413,78.287],[73.879,3.83],[-32.651,-68.374]],"tower":{"origin":[-35.705,-0.214],"axis":[0.6103719062506013,-0.792114976540658],"normal":[0.792114976540658,0.6103719062506013],"u0":-2.2,"u1":41.91,"depth":12.0,"r":2.5},"geo":{"lat0":40.20032846153846,"lon0":28.99621769230769,"mlat":111038.45619783779,"mlon":85143.86923194198}}/*GEO*/;
+const PODIUM_H=4.5,STORE_H=3.8,FLOOR_H=3.0,SLAB=0.32,CORE_W=6.0,CORR=1.6,PARAPET=0.9;
+const FLAT_COLS=['#e9b44c','#79b8a8','#df7f6f','#7f9fd8','#b893d4','#a3c46e'];
+const fmt=(v,d=0)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const area=p=>Math.abs(p.reduce((s,q,i)=>{const r=p[(i+1)%p.length];return s+q[0]*r[1]-r[0]*q[1]},0))/2;
+
+/* ---------- tower geometry in (u,v) ---------- */
+const T=G.tower,A=T.origin,AX=T.axis,NV=T.normal,U0=T.u0,U1=T.u1,DEP=T.depth,R=T.r,LEN=U1-U0;
+const P2=(u,v)=>[A[0]+AX[0]*u+NV[0]*v,A[1]+AX[1]*u+NV[1]*v];
+function ruv(ua,ub,va,vb,rs,re){
+  const out=[],n=8;
+  if(rs){for(let i=0;i<=n;i++){const t=Math.PI+Math.PI/2*i/n;out.push([ua+R+R*Math.cos(t),va+R+R*Math.sin(t)])}}else out.push([ua,va]);
+  if(re){for(let i=0;i<=n;i++){const t=1.5*Math.PI+Math.PI/2*i/n;out.push([ub-R+R*Math.cos(t),va+R+R*Math.sin(t)])}}else out.push([ub,va]);
+  out.push([ub,vb],[ua,vb]);return out;
+}
+const towerUV=ruv(U0,U1,0,DEP,true,true);
+const towerArea=area(towerUV);
+const uc=(U0+U1)/2,FW=(LEN-CORE_W)/6;
+const flats=[];
+for(let i=0;i<6;i++){
+  const ua=i<3?U0+i*FW:uc+CORE_W/2+(i-3)*FW,ub=ua+FW;
+  const uv=ruv(ua,ub,0,DEP-CORR,i===0,i===5);
+  flats.push({ua,ub,uv,a:area(uv)});
+}
+const coreUV=ruv(uc-CORE_W/2,uc+CORE_W/2,0,DEP-CORR,false,false);
+const corrUV=ruv(U0,U1,DEP-CORR,DEP,false,false);
+const flatSum=flats.reduce((s,f)=>s+f.a,0),common=towerArea-flatSum;
+const podArea=area(G.podium),parcelTK=3372.09;
+
+/* ---------- page text ---------- */
+const kp=document.getElementById('kpis'),tb=document.getElementById('tbl');
+function updateText(nf){
+  const total=podArea+towerArea*nf,h=PODIUM_H+nf*FLOOR_H;
+  kp.innerHTML=[[fmt(parcelTK)+' m²','Parsel (TKGM)'],[fmt(podArea)+' m²','Zemin kat taban'],[String(nf*6),'Daire ('+nf+' kat × 6)'],[fmt(h,1)+' m','Bina yüksekliği'],[fmt(total/parcelTK,2),'Brüt alan / parsel']]
+    .map(k=>`<div class="k"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  const rows=[
+    ['Parsel alanı (TKGM)',fmt(parcelTK,2)+' m²'],
+    ['Zemin kat dükkân kütlesi',fmt(podArea)+' m²'],
+    ['Taban alanı / parsel (TAKS)',fmt(podArea/parcelTK,2)],
+    ['Dükkân sayısı (plandan)','13 + giriş'],
+    ['Normal kat brüt alanı',fmt(towerArea)+' m²'],
+    ['Konut katları toplamı',nf+' × '+fmt(towerArea)+' = '+fmt(towerArea*nf)+' m²'],
+    ['Toplam brüt inşaat alanı',fmt(total)+' m²'],
+    ['Brüt alan / parsel',fmt(total/parcelTK,2)],
+    ['Daire sayısı',nf+' × 6 = '+nf*6],
+    ['Bina yüksekliği (çatı kotu)',fmt(PODIUM_H,2)+' + '+nf+' × '+fmt(FLOOR_H,2)+' = '+fmt(h,2)+' m'],
+  ];
+  tb.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+  document.getElementById('floorsO').textContent=nf+' kat';
+}
+document.getElementById('planCap').textContent=`Kat ${fmt(LEN,1)} × ${fmt(DEP,1)} m, brüt ${fmt(towerArea)} m². Daire içi ≈ ${fmt(flatSum/6)} m², ortak alan payıyla ≈ ${fmt(towerArea/6)} m² brüt.`;
+
+/* ---------- plan svg ---------- */
+const planSvg=document.getElementById('plan');
+function drawPlan(){
+  const W=Math.max(280,planSvg.clientWidth),m=10,sc=(W-2*m)/LEN,H=Math.round(DEP*sc+2*m+26);
+  planSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);planSvg.style.height=H+'px';
+  const X=u=>m+(u-U0)*sc,Y=v=>m+v*sc,cw=FW*sc,wide=cw>78;
+  const poly=(uv,fill,op)=>`<polygon points="${uv.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" fill-opacity="${op}" stroke="currentColor" stroke-width="1.2"/>`;
+  const cy=Y((DEP-CORR)/2);
+  let h='';
+  flats.forEach((f,i)=>{h+=poly(f.uv,FLAT_COLS[i],.55);const cx=X((f.ua+f.ub)/2);h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-weight="700">D${i+1}</text><text x="${cx}" y="${cy+14}" text-anchor="middle">${wide?'≈'+fmt(f.a)+' m²':fmt(f.a)}</text>`});
+  h+=poly(coreUV,'currentColor',.12)+(CORE_W*sc>86?`<text x="${X(uc)}" y="${cy-4}" text-anchor="middle" font-weight="700">Çekirdek</text><text x="${X(uc)}" y="${cy+14}" text-anchor="middle">merd. + 2 asans.</text>`:`<text x="${X(uc)}" y="${cy+5}" text-anchor="middle" font-weight="700">Ç</text>`);
+  h+=poly(corrUV,'currentColor',.05)+(CORR*sc>15?`<text x="${X(uc)}" y="${Y(DEP-CORR/2)+5}" text-anchor="middle" style="font-size:13px">galeri koridor</text>`:'');
+  h+=`<text x="${m}" y="${H-6}" style="font-size:13px;fill:var(--mute)">${wide?'Üst kenar dış cephe (batı), alt kenar avlu. ':'Üst: dış cephe, alt: avlu. '}${CORE_W*sc>86?'':'Ç: merdiven + 2 asansör'}</text>`;
+  planSvg.innerHTML=h;
+}
+const planRO=new ResizeObserver(drawPlan);planRO.observe(planSvg);
+
+/* ---------- three scene ---------- */
+const cv=document.getElementById('cv'),vw=document.getElementById('viewer');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,0.5,2000);
+const controls=new THREE.OrbitControls(camera,cv);
+controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.495;controls.minDistance=8;controls.maxDistance=400;
+const hemi=new THREE.HemisphereLight(0xffffff,0x9aa096,0.5);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,0.62);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:1,far:400});sun.shadow.bias=-0.0004;
+scene.add(sun,sun.target);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
+const mats={board:M(0xe3e6de),road:M(0xc4c8c0),site:M(0xeef0ea),white:M(0xf7f7f3),fascia:M(0xfbfbf8),
+  glass:M(0x8fa4ae,{roughness:.35,metalness:.1}),tglass:M(0xc3d1d8,{roughness:.4}),core:M(0xe2e2dc),planter:M(0x9cae86),
+  trunk:M(0x8a7360),crown:M(0x7fa36b,{flatShading:true}),flat:FLAT_COLS.map(c=>M(c,{roughness:.7}))};
+const toV=p=>new THREE.Vector2(p[0],p[1]);
+function ext(pts,z0,h,mat,shadow=true){
+  const sh=new THREE.Shape(pts.map(toV));
+  const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:1});
+  g.translate(0,0,z0);g.rotateX(-Math.PI/2);
+  const m=new THREE.Mesh(g,mat);m.castShadow=shadow;m.receiveShadow=true;return m;
+}
+function flatShape(pts,y,mat){
+  const g=new THREE.ShapeGeometry(new THREE.Shape(pts.map(toV)));g.rotateX(-Math.PI/2);g.translate(0,y,0);
+  const m=new THREE.Mesh(g,mat);m.receiveShadow=true;return m;
+}
+function line(pts,y,color,closed,dashed){
+  const g=new THREE.BufferGeometry().setFromPoints(pts.concat(closed?[pts[0]]:[]).map(p=>new THREE.Vector3(p[0],y,-p[1])));
+  const mat=dashed?new THREE.LineDashedMaterial({color,dashSize:1.6,gapSize:1,transparent:true,opacity:.8}):new THREE.LineBasicMaterial({color});
+  const l=new THREE.Line(g,mat);if(dashed)l.computeLineDistances();return l;
+}
+function boxAt(p,w,d,h,y0,mat,rot){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(p[0],y0+h/2,-p[1]);m.rotation.y=rot;m.castShadow=true;m.receiveShadow=true;return m;
+}
+const ROT=Math.atan2(AX[1],AX[0]);
+const nm=(o,n)=>(o.name=n,o);
+
+/* ground */
+const site=new THREE.Group();scene.add(site);
+const ground=flatShape(G.frame,0,mats.board);ground.scale.set(1,1,1);site.add(ground);
+const big=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),mats.board);big.rotation.x=-Math.PI/2;big.position.y=-0.05;big.receiveShadow=true;site.add(big);
+site.add(flatShape(G.road,0.02,mats.road));
+site.add(flatShape(G.parcel,0.03,mats.site));
+const parcelLine=line(G.parcel,0.08,0xff5a1f,true);site.add(parcelLine);
+const setbackLine=line(G.setback,0.07,0x6b7378,true,true);site.add(setbackLine);
+G.neighbors.forEach(n=>site.add(line(n,0.06,0x9aa09a,false)));
+site.add(line(G.ring,0.06,0xa9afa8,false));
+site.add(ext(G.planter,0,0.6,mats.planter));
+G.trees.forEach(t=>{
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.18,.24,3.2,8),mats.trunk);tr.position.set(t[0],1.6,-t[1]);tr.castShadow=true;site.add(tr);
+  const cr=new THREE.Mesh(new THREE.IcosahedronGeometry(t[2],1),mats.crown);cr.position.set(t[0],4.6,-t[1]);cr.castShadow=true;cr.receiveShadow=true;site.add(cr);
+});
+G.labels.forEach(L=>{
+  const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');
+  x.font='600 52px Archivo, sans-serif';const w=x.measureText(L.t).width+44;
+  x.fillStyle='rgba(20,24,27,.78)';x.beginPath();x.roundRect?x.roundRect(256-w/2,14,w,68,34):x.rect(256-w/2,14,w,68);x.fill();
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(L.t,256,50);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false}));
+  sp.scale.set(16,3,1);sp.position.set(L.p[0],2.2,-L.p[1]);site.add(sp);
+});
+
+/* podium */
+const podium=new THREE.Group();scene.add(podium);
+podium.add(nm(ext(G.podium,0,STORE_H,[mats.white,mats.glass]),'zemin_dukkanlar'));
+podium.add(nm(ext(G.podium,STORE_H,PODIUM_H-STORE_H,mats.fascia),'zemin_sacak'));
+const onEdge=p=>{let best=1e9;for(let i=0;i<G.podium.length;i++){const a=G.podium[i],b=G.podium[(i+1)%G.podium.length],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;let t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2;t=Math.max(0,Math.min(1,t));best=Math.min(best,Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy))}return best<0.6};
+G.dividers.forEach(d=>{
+  podium.add(line(d,PODIUM_H+0.02,0xb9bdb6,false));
+  d.forEach(p=>{if(onEdge(p))podium.add(boxAt(p,0.45,0.45,STORE_H,0,mats.fascia,0))});
+});
+
+/* tower */
+const tower=new THREE.Group();scene.add(tower);
+const W2=uv=>uv.map(p=>P2(p[0],p[1]));
+let tinted=true;
+function buildTower(nf){
+  tower.clear();
+  for(let f=0;f<nf;f++){
+    const y=PODIUM_H+f*FLOOR_H;
+    tower.add(nm(ext(W2(towerUV),y,SLAB,mats.white),`kat${f+1}_doseme`));
+    const yb=y+SLAB,hb=FLOOR_H-SLAB;
+    flats.forEach((fl,i)=>{
+      const inset=ruv(fl.ua+0.12,fl.ub-0.12,0.35,DEP-CORR-0.1,i===0,i===5);
+      tower.add(nm(ext(W2(inset),yb,hb,tinted?mats.flat[i]:mats.tglass),`kat${f+1}_daire_D${i+1}`));
+    });
+    tower.add(nm(ext(W2(coreUV),yb,hb,mats.core),`kat${f+1}_cekirdek`));
+    tower.add(nm(ext(W2(ruv(U0+0.4,U1-0.4,DEP-CORR+0.3,DEP-0.05,false,false)),yb,hb,mats.tglass),`kat${f+1}_koridor`));
+  }
+  const top=PODIUM_H+nf*FLOOR_H;
+  tower.add(nm(ext(W2(towerUV),top,SLAB,mats.white),'cati_doseme'));
+  const ring=ruv(U0,U1,0,DEP,true,true);
+  tower.add(nm(ext(W2(ring),top+SLAB,PARAPET,mats.white),'cati_parapet'));
+  tower.add(nm(ext(W2(coreUV),top+SLAB,3.2,mats.white),'cati_cekirdek'));
+  // vertical fins at flat boundaries, both faces
+  const bounds=[U0+FW,U0+2*FW,uc-CORE_W/2,uc+CORE_W/2,uc+CORE_W/2+FW,uc+CORE_W/2+2*FW];
+  bounds.forEach(u=>{[-0.2,DEP+0.2].forEach(v=>{const p=P2(u,v);tower.add(boxAt(p,0.3,0.55,nf*FLOOR_H+SLAB,PODIUM_H,mats.white,ROT))})});
+}
+
+/* sun */
+const dateBtns=[...document.querySelectorAll('#dates button')];let month=2;
+const hourI=document.getElementById('hour'),LAT=G.geo.lat0,LON=G.geo.lon0;
+function sunPos(ms){
+  const n=(ms-946728000000)/864e5,rad=Math.PI/180;
+  const Lm=(280.46+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*rad;
+  const lam=(Lm+1.915*Math.sin(g)+0.02*Math.sin(2*g))*rad,eps=(23.439-0.0000004*n)*rad;
+  const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+  const gmst=((18.697374558+24.06570982441908*n)%24+24)%24;
+  const H=(gmst*15+LON)*rad-ra,phi=LAT*rad;
+  const el=Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H));
+  let az=Math.atan2(-Math.sin(H),Math.tan(dec)*Math.cos(phi)-Math.sin(phi)*Math.cos(H));
+  return {el,az:(az+2*Math.PI)%(2*Math.PI)};
+}
+const center=new THREE.Vector3();{const xs=G.podium.map(p=>p[0]),ys=G.podium.map(p=>p[1]);center.set((Math.min(...xs)+Math.max(...xs))/2,0,-(Math.min(...ys)+Math.max(...ys))/2)}
+function updateSun(){
+  const h=+hourI.value,hh=Math.floor(h),mm=Math.round((h-hh)*60);
+  document.getElementById('hourO').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+  const s=sunPos(Date.UTC(2026,month,21,hh-3,mm));
+  const up=Math.sin(s.el),c=Math.cos(s.el);
+  const dir=new THREE.Vector3(Math.sin(s.az)*c,Math.max(up,0.02),-Math.cos(s.az)*c).normalize();
+  sun.position.copy(center).addScaledVector(dir,180);sun.target.position.copy(center);
+  sun.intensity=s.el>0?0.62:0;hemi.intensity=s.el>0?0.5:0.35;
+  const deg=v=>Math.round(v*180/Math.PI);
+  document.getElementById('sunO').textContent=s.el>0?`yükseklik ${deg(s.el)}°, azimut ${deg(s.az)}°`:'güneş ufkun altında';
+}
+dateBtns.forEach(b=>b.addEventListener('click',()=>{month=+b.dataset.m;dateBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));updateSun()}));
+hourI.addEventListener('input',updateSun);
+
+/* views */
+const tc=P2((U0+U1)/2,DEP/2);
+const views={
+  persp:{pos:[center.x+52,46,center.z+64],tgt:[center.x-6,9,center.z]},
+  top:{pos:[center.x,190,center.z+0.01],tgt:[center.x,0,center.z]},
+  street:{pos:[center.x+62,1.7,center.z+30],tgt:[tc[0],16,-tc[1]]},
+  court:{pos:[center.x+14,1.7,center.z+4],tgt:[tc[0],14,-tc[1]]},
+};
+const vbtn=[...document.querySelectorAll('button.v')];
+function setView(k){const v=views[k],a=camera.aspect,f=a<1.3?Math.min(2.2,1.3/a):1;controls.target.set(...v.tgt);camera.position.set(...v.pos);if(k==='persp'||k==='top')camera.position.sub(controls.target).multiplyScalar(f).add(controls.target);controls.update();vbtn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===k))}
+vbtn.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+
+/* theme */
+function css(n){return getComputedStyle(document.body).getPropertyValue(n).trim()}
+function tone(){
+  const probe=document.createElement('i');document.body.appendChild(probe);
+  const rc=v=>{probe.style.color=v;return new THREE.Color(getComputedStyle(probe).color)};
+  const board=rc('var(--board)');scene.background=board;mats.board.color.copy(board);
+  mats.road.color.copy(rc('var(--road)'));mats.site.color.copy(rc('var(--site)'));probe.remove();
+  scene.fog=new THREE.Fog(board,260,700);
+}
+new MutationObserver(tone).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',tone);
+
+/* controls */
+const fl=document.getElementById('floors');
+const apply=()=>{const n=+fl.value;buildTower(n);updateText(n)};
+fl.addEventListener('input',apply);
+document.getElementById('tint').addEventListener('change',e=>{tinted=e.target.checked;apply()});
+document.getElementById('setb').addEventListener('change',e=>{setbackLine.visible=e.target.checked});
+
+const nsvg=document.getElementById('nsvg');
+function resize(){const w=vw.clientWidth,h=vw.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+const ro=new ResizeObserver(resize);ro.observe(vw);
+function loop(){controls.update();nsvg.style.transform=`rotate(${controls.getAzimuthalAngle()}rad)`;renderer.render(scene,camera);requestAnimationFrame(loop)}
+tone();apply();updateSun();resize();setView('persp');loop();
+window.__model={scene,THREE,tower,podium,site};
+}
+</script>
+</body>
+</html>
