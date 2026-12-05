@@ -1,8 +1,11 @@
-"""geometri.json'u index.html'e gömer ve Google Earth için 3B KML üretir.
+"""geometri.json ve arazi verisini index.html'e gömer, Google Earth dosyalarını üretir.
 
-Kullanım:  python olustur.py [--kat 8]
+Kullanım:  python olustur.py [--kat 8] [--three-dir KLASOR]
+  --three-dir: three.min.js ve OrbitControls.js (r128) bulunan klasör; verilirse
+               internet gerektirmeyen kutle_modeli_tek_dosya.html de yazılır.
+Google Earth KMZ'si için önce `node disa_aktar.js` ile modeller/kutle.dae üretilmiş olmalı.
 """
-import argparse, json, math, re
+import argparse, base64, json, math, re, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -47,12 +50,27 @@ def kml_poly(G, name, ring, h, color):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kat", type=int, default=8, help="konut kat sayısı (zemin dükkân hariç)")
+    ap.add_argument("--three-dir", help="three.min.js ve OrbitControls.js klasörü")
     a = ap.parse_args()
     G = json.loads((HERE / "geometri.json").read_text())
 
     html = (HERE / "index.html").read_text()
     html = re.sub(r"/\*GEO\*/.*?/\*GEO\*/", lambda m: "/*GEO*/" + json.dumps(G, separators=(",", ":")) + "/*GEO*/", html, flags=re.S)
+    ar = "null"
+    if (HERE / "arazi" / "arazi.json").exists():
+        M = json.loads((HERE / "arazi" / "arazi.json").read_text())
+        img = base64.b64encode((HERE / "arazi" / "uydu.jpg").read_bytes()).decode()
+        ar = json.dumps({"bbox": M["bbox"], "capture": M["capture"], "credit": M["credit"],
+                         "img": "data:image/jpeg;base64," + img}, ensure_ascii=False, separators=(",", ":"))
+    html = re.sub(r"/\*ARAZI\*/.*?/\*ARAZI\*/", lambda m: "/*ARAZI*/" + ar + "/*ARAZI*/", html, flags=re.S)
     (HERE / "index.html").write_text(html)
+    if a.three_dir:
+        td = Path(a.three_dir)
+        one = html.replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>',
+                           "<script>/* three.js r128, MIT lisansı */\n" + (td / "three.min.js").read_text() + "\n</script>")
+        one = one.replace('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>',
+                          "<script>/* three.js OrbitControls r128, MIT lisansı */\n" + (td / "OrbitControls.js").read_text() + "\n</script>")
+        (HERE / "kutle_modeli_tek_dosya.html").write_text(one)
 
     top = PODIUM_H + a.kat * FLOOR_H
     parcel = [(p[0], p[1]) for p in G["parcel"]]
@@ -70,7 +88,36 @@ def main():
 </Document></kml>
 """
     (HERE / "kutle_modeli_3d.kml").write_text(kml)
-    print("index.html güncellendi, kutle_modeli_3d.kml yazıldı; bina yüksekliği %.2f m" % top)
+
+    dae = HERE / "modeller" / "kutle.dae"
+    if dae.exists():
+        g = G["geo"]
+        setback = " ".join("%.8f,%.8f,0" % to_ll(G, p) for p in G["setback"] + [G["setback"][0]])
+        doc = f"""<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+  <name>Odunluk 4632 ada 9 parsel - 3B kütle</name>
+  <open>1</open>
+  <LookAt><longitude>{g["lon0"] + 30 / g["mlon"]:.7f}</longitude><latitude>{g["lat0"] - 70 / g["mlat"]:.7f}</latitude><altitude>0</altitude>
+    <heading>-20</heading><tilt>62</tilt><range>230</range><altitudeMode>relativeToGround</altitudeMode></LookAt>
+  <Style id="parsel"><LineStyle><color>ff1f5aff</color><width>3</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+  <Style id="sinir"><LineStyle><color>ccffffff</color><width>1.5</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+  <Placemark><name>3B kütle: zemin dükkânlar + {a.kat} kat konut ({a.kat * 6} daire)</name>
+    <description>Dükkân kütlesi 4,50 m, konut katları 3,00 m. Çatı kotu {top:.2f} m (zeminden).</description>
+    <Model><altitudeMode>relativeToGround</altitudeMode>
+      <Location><longitude>{g["lon0"]:.9f}</longitude><latitude>{g["lat0"]:.9f}</latitude><altitude>0</altitude></Location>
+      <Orientation><heading>0</heading><tilt>0</tilt><roll>0</roll></Orientation>
+      <Scale><x>1</x><y>1</y><z>1</z></Scale>
+      <Link><href>modeller/kutle.dae</href></Link></Model></Placemark>
+  <Placemark><name>4632/9 parsel (TKGM)</name><styleUrl>#parsel</styleUrl><Polygon><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode>
+    <outerBoundaryIs><LinearRing><coordinates>{parcel_coords}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+  <Placemark><name>Yapı yaklaşma sınırı (plandan)</name><styleUrl>#sinir</styleUrl><Polygon><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode>
+    <outerBoundaryIs><LinearRing><coordinates>{setback}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+</Document></kml>
+"""
+        with zipfile.ZipFile(HERE / "kutle_modeli_google_earth.kmz", "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("doc.kml", doc)
+            z.write(dae, "modeller/kutle.dae")
+    print("index.html güncellendi, KML/KMZ yazıldı; bina yüksekliği %.2f m" % top)
 
 
 if __name__ == "__main__":

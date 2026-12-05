@@ -9,11 +9,20 @@ hazırlanmış kütle modeli: zeminde avlulu dükkân kütlesi, sol kanadın üs
 | `kutle_modeli_tek_dosya.html` | İnternet gerektirmeyen tek dosya: indirip çift tıklayınca renkli, döndürülebilir model açılır (three.js içine gömülü) |
 | `kutle_modeli.stl` | GitHub'da tıklayınca döndürülebilir 3B görüntüleyicide açılır (renksiz kütle) |
 | `kutle_modeli.obj` | SketchUp / Blender / Rhino için model (metre, Y yukarı, X doğu, -Z kuzey). Her kat ve her daire ayrı nesne |
-| `kutle_modeli_3d.kml` | Google Earth'te arazinin üstünde 3B kütle |
+| `kutle_modeli_google_earth.kmz` | **Google Earth'te gerçek şehrin içinde renkli 3B model** (COLLADA), parsel ve yapı yaklaşma sınırıyla |
+| `kutle_modeli_3d.kml` | Basit sürüm: iki yükseltilmiş çokgen (Google Earth web'de model açılmazsa) |
+| `arazi/` | Parselin en güncel uydu görüntüsü (Esri Wayback, Vantor, 3 Kasım 2025) ve arazi yükseklikleri |
 | `geometri.json` | Parsel, yapı yaklaşma sınırı, zemin kat kütlesi, dükkân ayrımları, avlu, konut bloğu (yerel metre, doğu/kuzey) |
 | `plandan_geometri.py` | PDF + KML'den `geometri.json` üretir (pdftocairo gerekir) |
 | `obj_to_stl.py` | OBJ'den STL üretir |
+| `arazi_verisi.py` | Uydu görüntüsünü ve yükseklikleri indirir (dron videosunun Wayback seçimini kullanır) |
+| `disa_aktar.js` | Sahneden OBJ ve Google Earth için COLLADA (`modeller/kutle.dae`) üretir |
 | `olustur.py` | `geometri.json`'u `index.html`'e gömer ve KML'i yazar (`--kat 8`) |
+
+## Google Earth'te gerçek arsada görmek
+
+- **Google Earth Pro (bilgisayar, ücretsiz):** `kutle_modeli_google_earth.kmz` dosyasını indirip çift tıklayın. Kamera parsele uçar; bina, çevredeki gerçek 3B binalarla birlikte görünür. Sol alttaki "Katmanlar"dan "3B Binalar" açık olmalı.
+- **Google Earth web (earth.google.com):** Sol menüde Projeler → Yeni proje → "Bilgisayardan KML dosyası içe aktar" → KMZ dosyasını seçin.
 
 ## GitHub'da görüntüleme
 
