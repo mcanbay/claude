@@ -129,6 +129,7 @@ main{position:relative;height:100vh;background:#dde4e8}
    <button data-c="air">Kuş bakışı</button>
    <button data-c="plan">Vaziyet planı</button>
   </div>
+  <button class="go" id="droneB">Dron uçuşunu başlat</button>
  </section>
  <section class="sec">
   <h2>Proje özeti</h2>
@@ -743,15 +744,25 @@ function flyLevel(id){
 }
 const PRE={sw:[[138,52,112],[50,10,22]],front:[[52,13,112],[52,11,22]],air:[[50,135,98],[48,0,22]],plan:[[45,175,22.6],[45,0,22]]};
 function preset(k){const [p,t]=PRE[k];fly(new V3(...p),new V3(...t))}
-let flight=null;
+let flight=null,drone=null;
+const DRONE=[[260,150,250,52,10,20],[165,78,150,52,10,20],[70,30,112,50,10,22],[-22,26,68,40,10,20],[-46,42,-14,42,10,16],[30,55,-78,52,12,16],[128,46,-40,58,12,18],[150,26,42,60,10,20],[98,12,72,62,8,25],[44,7,64,44,6,25],[-6,14,52,30,6,22],[-28,44,28,40,8,20],[30,95,60,48,4,20],[52,150,24,50,0,21]];
+const dPos=new THREE.CatmullRomCurve3(DRONE.map(a=>new V3(a[0],a[1],a[2])),false,'centripetal');
+const dTgt=new THREE.CatmullRomCurve3(DRONE.map(a=>new V3(a[3],a[4],a[5])),false,'centripetal');
+const DRONE_T=50;
+function droneAt(u){camera.position.copy(dPos.getPoint(u));controls.target.copy(dTgt.getPoint(u));camera.lookAt(controls.target)}
+function startDrone(){if(state.mode!=='ext')setMode('ext');flight=null;drone={s:performance.now()};$('#droneB').textContent='Uçuşu durdur'}
+function stopDrone(){drone=null;$('#droneB').textContent='Dron uçuşunu başlat'}
+window.__odunluk={scene,LEVELS,siteBase,siteDecor,droneAt,setMode,stop:()=>{drone=null}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fly(p,t){if(camera.aspect<1)p=t.clone().add(p.clone().sub(t).multiplyScalar(Math.min(1.9,.85/camera.aspect)));if(reduce){camera.position.copy(p);controls.target.copy(t);return}flight={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now(),d:900}}
 
-document.querySelector('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.v)});
-floorsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelector('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(drone)stopDrone();setMode(b.dataset.v)}});
+floorsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(drone)stopDrone();
  if(state.mode==='exp'){state.cur=b.dataset.l;const L=LV(state.cur);fly(new V3(178,82+L.target-28,142),new V3(52,L.base+L.target,20));return}
  if(state.mode==='walk')exitWalk();setMode('cut',b.dataset.l)});
-document.querySelector('.cams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(state.mode==='walk')setMode('ext');preset(b.dataset.c)});
+$('#droneB').addEventListener('click',()=>drone?stopDrone():startDrone());
+renderer.domElement.addEventListener('pointerdown',()=>{if(drone)stopDrone()});
+document.querySelector('.cams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(drone)stopDrone();if(state.mode==='walk')setMode('ext');preset(b.dataset.c)});
 $('#tLabels').addEventListener('change',e=>state.labels=e.target.checked);
 $('#tFrames').addEventListener('change',e=>LEVELS.forEach(L=>L.facade.visible=e.target.checked));
 $('#tDecor').addEventListener('change',e=>siteDecor.visible=e.target.checked);
@@ -847,12 +858,13 @@ function frame(now){
   camera.position.lerpVectors(flight.p0,flight.p1,e);controls.target.lerpVectors(flight.t0,flight.t1,e);if(t>=1)flight=null}
  for(const L of LEVELS){L.off+=(L.target-L.off)*Math.min(1,dt*6);L.group.position.y=L.base+L.off}
  if(selMesh.visible&&selMesh.userData.t)fitBox(selMesh,selMesh.userData.t);
- if(state.mode==='walk')walkStep(dt);else controls.update();
+ if(drone){const u=Math.max(0,Math.min(1,(now-drone.s)/1000/DRONE_T));droneAt(u);if(u>=1)stopDrone()}
+ else if(state.mode==='walk')walkStep(dt);else controls.update();
  renderer.render(scene,camera);
  // labels
  const W=stage.clientWidth,H=stage.clientHeight;
  for(const lb of labels){
-  let show=state.labels&&state.mode!=='walk';
+  let show=state.labels&&state.mode!=='walk'&&!drone;
   if(show){
    if(lb.kind==='site')show=state.mode==='ext';
    else{const L=LV(lb.lv);
