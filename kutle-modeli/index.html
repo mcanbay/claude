@@ -391,7 +391,7 @@ function resize(){const w=vw.clientWidth,h=vw.clientHeight;renderer.setSize(w,h,
 const ro=new ResizeObserver(resize);ro.observe(vw);
 function loop(){controls.update();nsvg.style.transform=`rotate(${controls.getAzimuthalAngle()}rad)`;renderer.render(scene,camera);requestAnimationFrame(loop)}
 tone();apply();updateSun();resize();setView('persp');loop();
-window.__model={scene,THREE,tower,podium,site};
+window.__model={scene,THREE,tower,podium,site,camera,controls};
 }
 </script>
 </body>

@@ -10,6 +10,7 @@ hazırlanmış kütle modeli: zeminde avlulu dükkân kütlesi, sol kanadın üs
 | `kutle_modeli.stl` | GitHub'da tıklayınca döndürülebilir 3B görüntüleyicide açılır (renksiz kütle) |
 | `kutle_modeli.obj` | SketchUp / Blender / Rhino için model (metre, Y yukarı, X doğu, -Z kuzey). Her kat ve her daire ayrı nesne |
 | `kutle_modeli_google_earth.kmz` | **Google Earth'te gerçek şehrin içinde renkli 3B model** (COLLADA), parsel ve yapı yaklaşma sınırıyla |
+| `kutle_drone_turu.kmz` | **Google Earth Pro dron turu** + kat kat manzara noktaları |
 | `kutle_modeli_3d.kml` | Basit sürüm: iki yükseltilmiş çokgen (Google Earth web'de model açılmazsa) |
 | `arazi/` | Parselin en güncel uydu görüntüsü (Esri Wayback, Vantor, 3 Kasım 2025) ve arazi yükseklikleri |
 | `geometri.json` | Parsel, yapı yaklaşma sınırı, zemin kat kütlesi, dükkân ayrımları, avlu, konut bloğu (yerel metre, doğu/kuzey) |
@@ -17,12 +18,24 @@ hazırlanmış kütle modeli: zeminde avlulu dükkân kütlesi, sol kanadın üs
 | `obj_to_stl.py` | OBJ'den STL üretir |
 | `arazi_verisi.py` | Uydu görüntüsünü ve yükseklikleri indirir (dron videosunun Wayback seçimini kullanır) |
 | `disa_aktar.js` | Sahneden OBJ ve Google Earth için COLLADA (`modeller/kutle.dae`) üretir |
+| `drone_turu.py` | Google Earth Pro turu ve manzara noktalarını üretir |
 | `olustur.py` | `geometri.json`'u `index.html`'e gömer ve KML'i yazar (`--kat 8`) |
 
 ## Google Earth'te gerçek arsada görmek
 
 - **Google Earth Pro (bilgisayar, ücretsiz):** `kutle_modeli_google_earth.kmz` dosyasını indirip çift tıklayın. Kamera parsele uçar; bina, çevredeki gerçek 3B binalarla birlikte görünür. Sol alttaki "Katmanlar"dan "3B Binalar" açık olmalı.
 - **Google Earth web (earth.google.com):** Sol menüde Projeler → Yeni proje → "Bilgisayardan KML dosyası içe aktar" → KMZ dosyasını seçin.
+
+## Dron turu ve kat kat manzaralar (Google Earth Pro)
+
+`kutle_drone_turu.kmz` (`python drone_turu.py` ile üretilir): model + parsel + yaklaşık 3 dakikalık tur + 23 manzara noktası.
+
+1. Dosyayı indirip Google Earth Pro'da açın (çift tıklayın). Katmanlar bölümünde "3B Binalar" açık olmalı.
+2. Soldaki Yerler panelinde **"Dron turu"** öğesine çift tıklayın; tur oynar (alt köşedeki oynat/duraklat düğmeleriyle kontrol edilir).
+3. **"Manzara noktaları"** klasöründeki her öğe bir bakıştır: 1., 4. ve 8. katlardan batı (sokak), doğu (avlu, Dere Sk.), kuzey ve güney yönleri; üç sokaktan yaya bakışı; çatı üstü 8 yönlü panorama.
+4. Video için: Araçlar → Film Yapıcı (Movie Maker), kaynak olarak bu turu seçin; MP4 olarak kaydeder.
+
+Tur rotası: yüksekten iniş → parsel etrafında 360° yörünge → yaya bakışları → kat kat manzaralar → çatı panoraması → uzaklaşma. Turlar Google Earth web sürümünde oynamaz; Pro (ücretsiz, bilgisayar) gerekir. Pro'daki uçuş simülatörüyle (Araçlar → Uçuş Simülatörüne Gir) elle de uçulabilir; tur ise aynı rotayı her seferinde tekrarlar.
 
 ## GitHub'da görüntüleme
 
