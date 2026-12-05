@@ -6,11 +6,18 @@ hazırlanmış kütle modeli: zeminde avlulu dükkân kütlesi, sol kanadın üs
 | Dosya | Ne işe yarar |
 |---|---|
 | `index.html` | Tarayıcıda açılan etkileşimli 3B model: kat sayısı, güneş/gölge (tarih + saat), bakış açıları, kat planı şeması, alan özeti |
+| `kutle_modeli.stl` | GitHub'da tıklayınca döndürülebilir 3B görüntüleyicide açılır (renksiz kütle) |
 | `kutle_modeli.obj` | SketchUp / Blender / Rhino için model (metre, Y yukarı, X doğu, -Z kuzey). Her kat ve her daire ayrı nesne |
 | `kutle_modeli_3d.kml` | Google Earth'te arazinin üstünde 3B kütle |
 | `geometri.json` | Parsel, yapı yaklaşma sınırı, zemin kat kütlesi, dükkân ayrımları, avlu, konut bloğu (yerel metre, doğu/kuzey) |
 | `plandan_geometri.py` | PDF + KML'den `geometri.json` üretir (pdftocairo gerekir) |
+| `obj_to_stl.py` | OBJ'den STL üretir |
 | `olustur.py` | `geometri.json`'u `index.html`'e gömer ve KML'i yazar (`--kat 8`) |
+
+## GitHub'da görüntüleme
+
+- **Hızlı bakış:** `kutle_modeli.stl` dosyasına tıklayın. GitHub modeli 3B görüntüleyicide açar; fareyle döndürülür, tekerlekle yakınlaşılır.
+- **Tam etkileşimli sayfa (renkler, kat sayısı, gölge):** GitHub Pages açılmalı. Repo sayfasında Settings → Pages → Source: "Deploy from a branch", Branch: bu dal, klasör `/ (root)` → Save. Birkaç dakika sonra sayfa `https://mcanbay.github.io/claude/kutle-modeli/` adresinde açılır.
 
 ## Kabuller
 
