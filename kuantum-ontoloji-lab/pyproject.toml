@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qlab"
+version = "1.0.0"
+description = "Kuantum Ontolojisi Araştırma Laboratuvarı — Qiskit, Aer, QuTiP ve Streamlit ile 1–10 qubit deneyler"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "qiskit>=2.0",
+    "qiskit-aer>=0.17",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "qutip>=5.0",
+    "streamlit>=1.40",
+    "plotly>=5.20",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "pylatexenc>=2.10",
+]
+
+[project.optional-dependencies]
+ibm = ["qiskit-ibm-runtime>=0.30"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+qlab = "qlab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["qlab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: Streamlit arayüz duman testleri (yavaş)"]
+filterwarnings = ["ignore::DeprecationWarning"]

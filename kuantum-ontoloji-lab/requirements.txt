@@ -1,0 +1,14 @@
+qiskit>=2.0
+qiskit-aer>=0.17
+numpy>=1.26
+scipy>=1.11
+qutip>=5.0
+streamlit>=1.40
+plotly>=5.20
+pandas>=2.0
+matplotlib>=3.8
+pylatexenc>=2.10
+# Gerçek / sahte IBM donanımı için (isteğe bağlı):
+qiskit-ibm-runtime>=0.30
+# Testler:
+pytest>=8
