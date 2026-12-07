@@ -752,7 +752,7 @@ const DRONE_T=50;
 function droneAt(u){camera.position.copy(dPos.getPoint(u));controls.target.copy(dTgt.getPoint(u));camera.lookAt(controls.target)}
 function startDrone(){if(state.mode!=='ext')setMode('ext');flight=null;drone={s:performance.now()};$('#droneB').textContent='Uçuşu durdur'}
 function stopDrone(){drone=null;$('#droneB').textContent='Dron uçuşunu başlat'}
-window.__odunluk={scene,LEVELS,siteBase,siteDecor,droneAt,setMode,stop:()=>{drone=null}};
+window.__odunluk={THREE,scene,LEVELS,siteBase,siteDecor,PARCEL,droneAt,setMode,stop:()=>{drone=null}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fly(p,t){if(camera.aspect<1)p=t.clone().add(p.clone().sub(t).multiplyScalar(Math.min(1.9,.85/camera.aspect)));if(reduce){camera.position.copy(p);controls.target.copy(t);return}flight={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now(),d:900}}
 
