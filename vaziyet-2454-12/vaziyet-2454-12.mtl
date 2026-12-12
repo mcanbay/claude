@@ -1,0 +1,40 @@
+newmtl shopA
+Kd 0.91 0.70 0.56
+
+newmtl shopG
+Kd 0.95 0.82 0.72
+
+newmtl lobby
+Kd 0.35 0.47 0.60
+
+newmtl roof
+Kd 0.80 0.80 0.78
+
+newmtl slab
+Kd 0.70 0.70 0.70
+
+newmtl office
+Kd 0.93 0.92 0.88
+
+newmtl glass
+Kd 0.55 0.75 0.85
+d 0.6
+
+newmtl win
+Kd 0.35 0.48 0.56
+
+newmtl rail
+Kd 0.89 0.88 0.85
+
+newmtl core
+Kd 0.45 0.45 0.47
+
+newmtl wc
+Kd 0.70 0.75 0.78
+
+newmtl hall
+Kd 0.85 0.85 0.83
+
+newmtl ground
+Kd 0.75 0.85 0.68
+
