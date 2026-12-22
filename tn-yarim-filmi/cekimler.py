@@ -618,13 +618,13 @@ def kapanis():
     ins = [yazi("i%d" % i, h, 1.02, kr, (0, -.55, -.2), font="Bold", kal=.16, pah=.025) for i, h in enumerate("İNŞAAT")]
     bpy.context.view_layer.update(); w = [o.dimensions.x for o in ins]; bs = (5.6 - sum(w)) / 5; x = 1.6 - 2.8
     for o, g in zip(ins, w): o.location.x = x + g / 2; x += g + bs
-    slog = yazi("slog", "Yarım bırakmaz", 1.18, kr, (YX - .78, -.55, YZ - .42), font="SemiBold", kal=.14, pah=.02, hiza="RIGHT")
+    slog = yazi("slog", "Yarım bırakmaz", 1.12, kr, (YX - .8, -.55, YZ - .4), font="SemiBold", kal=.14, pah=.01, aralik=1.09, hiza="RIGHT")
     y = Yarim(); y.uzuv(False, False); kam = Kamera(50, .3)
     bpy.context.view_layer.update()
     def poz(t):
         for i, o in enumerate(tn): u = dilim(t, .05 + i * .22, .3 + i * .22); o.hide_render = u <= 0; o.location.y = -.62 - 2.6 * (1 - hizlan(u)); o.rotation_euler = (pi / 2, 0, .3 * (1 - u) * (1 if i else -1))
         for i, o in enumerate(ins): u = dilim(t, .7 + i * .09, .9 + i * .09); o.hide_render = u <= 0; o.location.z = -.2 + .9 * (1 - sek(u)); 
-        u = sek(dilim(t, 1.95, 2.35)); slog.hide_render = t < 1.95; slog.scale = (1, max(.01, u), 1); slog.location.z = YZ - .42
+        u = sek(dilim(t, 1.95, 2.35)); slog.hide_render = t < 1.95; slog.scale = (1, max(.01, u), 1); slog.location.z = YZ - .4
         sp.data.energy = 700 * yum(dilim(t, 2.4, 3.0))
         gz = yum(dilim(t, 2.75, 3.05)); goz = 4.55
         y.poz((YX, -.0 - .06 * math.sin(pi * dilim(t, 2.7, 2.95)), YZ - .5), 0, (0, 0), 1, 0,
