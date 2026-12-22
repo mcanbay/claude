@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İç içe evrenler</title>
+<meta name="claude:search" content="Sonsuz iç içe evrenlerde uçulan, gerçek zamanlı üç boyutlu bir deneyim. Gökteki her küre başka yasaları olan bir evrendir; içine girince onun da küreleri çıkar. Yarık açıp paralel dallara geçilir ya da yedi paralel evren aynı anda görülür. Koyu, sinematik, tam ekran. Infinite zoom, nested multiverse, fractal, ray marching, Droste.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sahne" aria-label="Üç boyutlu evren görünümü. Sürükleyerek bak, bir küreye dokunarak içine gir."></canvas>
+<div id="kureler"></div>
+
+<header>
+  <h1 id="ad">İç içe evrenler</h1>
+  <p id="tur"></p>
+  <p id="not"></p>
+</header>
+
+<aside>
+  <canvas id="harita" role="img" aria-label="İç içe evrenlerin haritası. Bir küreye dokunarak oraya git."></canvas>
+  <ul><li id="derin"></li><li id="daln"></li><li id="zaman"></li><li id="olcek"></li></ul>
+</aside>
+
+<button id="yarik" type="button" aria-label="Paralel evrene yarık aç. Sola sürükle."><span>Yarığı çek</span></button>
+<button id="ileri" type="button" aria-label="İleri uç, basılı tut"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
+
+<p id="sec" role="status" hidden>Yedi paralel evren. Birine dokun, orada kal.</p>
+<p id="ipucu">Gökteki her küre bir evren. Birine dokun ve içine gir.</p>
+
+<nav aria-label="Yolculuk">
+  <button id="oto" type="button" aria-pressed="true" title="Boşluk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Otopilot</button>
+  <button id="dis" type="button" title="C: bu evrenin dışına çık"><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="5.5"/><path d="M13 11l7-7M14.5 4H20v5.5"/></svg>Dışarı</button>
+  <button id="par" type="button" title="E ve Q: komşu dala geç"><svg viewBox="0 0 24 24"><path d="M12 3c-3 3 3 6 0 9s3 6 0 9M4 6v12M20 6v12"/></svg>Paralel</button>
+  <button id="hepsi" type="button" title="X: yedi paralel evreni aynı anda gör"><svg viewBox="0 0 24 24"><path d="M12 12L4 5M12 12l9-4M12 12l-8 6M12 12l5 9"/><circle cx="12" cy="12" r="9"/></svg>Hepsi</button>
+  <button id="ses" type="button" aria-pressed="false" title="M"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg>Ses</button>
+  <button id="ac" type="button" title="L"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h9"/></svg>Defter</button>
+</nav>
+
+<dialog id="defter" aria-labelledby="dt">
+  <button id="kapat" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="dt">Seyir defteri</h2>
+  <p>Gördüğün evrenler bu tarayıcıda saklanır. Birine dokunursan arada bir yarık açılır ve oraya geçersin.</p>
+  <div id="liste"></div>
+  <h3>Bulunduğun evrenin kodu</h3>
+  <div class="satir"><input id="kod" readonly aria-label="Bulunduğun evrenin kodu"><button id="kopya" type="button">Kopyala</button></div>
+  <h3>Bir koda git</h3>
+  <form id="git" class="satir"><input id="hedef" aria-label="Gidilecek evrenin kodu" placeholder="e-0-0-…" autocomplete="off" spellcheck="false"><button>Git</button></form>
+  <p id="kodhata" role="status"></p>
+  <h3>Tuşlar</h3>
+  <dl><dt>Sürükle</dt><dd>Etrafa bak</dd><dt>W A S D, tekerlek</dt><dd>Uç, Shift ile hızlan</dd><dt>1 – 5</dt><dd>O sıradaki küreye dal</dd><dt>C</dt><dd>Bu evrenin dışına çık</dd><dt>Q, E</dt><dd>Komşu paralel dala geç</dd><dt>X</dt><dd>Yedi dalı aynı anda gör, birini seç</dd><dt>Boşluk, M, H</dt><dd>Otopilot, ses, arayüzü gizle</dd></dl>
+</dialog>
+
+<div id="acilis"><div class="halka"><i></i><i></i><i></i><i></i><i></i></div><p><b>İç içe evrenler</b><span id="durum" role="status">Evrenler kuruluyor. İlk açılış birkaç saniye sürebilir.</span></p></div>
+
+<script src="universe.js"></script>
+<script src="shaders.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
