@@ -22,7 +22,7 @@ def renk(im, vin, ad=""):
 def altyazi_kati(W, H, metin):
     from PIL import Image, ImageDraw, ImageFont
     f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", int(H * .042)); im = Image.new("RGBA", (W, H), 0); d = ImageDraw.Draw(im)
-    w = d.textlength(metin, font=f); x, y, p = (W - w) / 2, H * .885, H * .016
+    w = d.textlength(metin, font=f); x, y, p = W * (.64 if metin.startswith("Oysa") else .5) - w / 2, H * .885, H * .016      # yağmurda Yarım solda durur; yazı sağa
     d.rounded_rectangle((x - p * 1.6, y - p * .7, x + w + p * 1.6, y + H * .05 + p * .7), p, fill=(20, 16, 14, 165)); d.text((x, y), metin, font=f, fill=(255, 246, 230, 255))
     a = np.asarray(im).astype(np.float32) / 255; return a[:, :, 2::-1], a[:, :, 3:]
 
@@ -61,7 +61,7 @@ def main():
             if f: isler.append((ad, k, bas + k / K.POZ, f))
     if eksik and not a.eksik: raise SystemExit(f"{len(eksik)} kare eksik: {eksik[:8]} ...")
     yol = f"{KOK}/cikti/{a.ad}.mp4"; os.makedirs(f"{KOK}/cikti", exist_ok=True)
-    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "24", "-i", "-", "-i", f"{KOK}/cikti/ses.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "24", "-i", "-", "-i", f"{KOK}/cikti/ses.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
                            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", "-af", "loudnorm=I=-15:TP=-1.2:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", yol], stdin=subprocess.PIPE)
     with Pool(4, hazirla, (a.kare, H, a.altyazi)) as havuz:
         for b in havuz.imap(poz_isle, isler): ff.stdin.write(b)
