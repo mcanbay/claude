@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada Parsel Sorgulama</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Ada Parsel Sorgulama</h1>
+    <p>Bilgileri girin ya da haritada bir noktaya dokunun.</p>
+  </header>
+
+  <form id="form">
+    <label>İl <select id="il" required disabled><option value="">Yükleniyor…</option></select></label>
+    <label>İlçe <select id="ilce" required disabled><option value="">Önce il seçin</option></select></label>
+    <label>Mahalle / Köy <select id="mahalle" required disabled><option value="">Önce ilçe seçin</option></select></label>
+    <div class="pair">
+      <label>Ada <input id="ada" inputmode="numeric" pattern="[0-9]{1,7}" maxlength="7" placeholder="Yoksa 0" autocomplete="off"></label>
+      <label>Parsel <input id="parsel" inputmode="numeric" pattern="[0-9]{1,7}" maxlength="7" required autocomplete="off"></label>
+    </div>
+    <button class="primary" id="sorgula">Sorgula</button>
+  </form>
+
+  <p id="durum" role="status" aria-live="polite" hidden></p>
+
+  <section id="sonuc" hidden aria-label="Parsel bilgileri">
+    <h2 id="baslik"></h2>
+    <p id="yer"></p>
+    <dl id="bilgi"></dl>
+    <div class="actions">
+      <a id="yol" target="_blank" rel="noopener">Yol tarifi</a>
+      <button id="kopyala">Bağlantıyı kopyala</button>
+      <button id="kml">KML indir</button>
+      <button id="geojson">GeoJSON indir</button>
+    </div>
+  </section>
+
+  <section id="gecmis" hidden>
+    <div class="row"><h2>Son sorgular</h2><button id="temizle" class="link">Temizle</button></div>
+    <ul id="gecmisListe"></ul>
+  </section>
+
+  <footer>
+    Resmî bir TKGM sitesi değildir. Veriler TKGM Parsel Sorgu servisinden alınır, bilgi amaçlıdır ve hukuki belge yerine geçmez.
+  </footer>
+</aside>
+
+<main>
+  <div id="harita" aria-label="Harita"></div>
+  <div class="tools">
+    <button id="katman">Sokak haritası</button>
+    <button id="konum">Konumum</button>
+    <button id="olcu" aria-pressed="true">Kenar ölçüleri</button>
+  </div>
+</main>
+
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
