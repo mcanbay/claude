@@ -296,13 +296,19 @@ class Yuz:
     def __init__(s, ust, y, z, m_ten, b=1.0, kas=True):
         s.b, s.y, s.z = b, y, z
         s.R = 0.175 * b; s.gx = 0.205 * b
-        s.goz, s.bebek, s.parlak, s.kapak, s.kas = [], [], [], [], []
+        s.goz, s.bebek, s.parlak, s.kapak, s.kas, s.kirpik = [], [], [], [], [], []
         for yon in (-1, 1):
             c = (yon * s.gx, y + 0.01, z)
             s.goz.append(kure("goz", s.R, M_goz(), c, ust, u=28, v=14))
             s.bebek.append(kure("bebek", 0.088 * b, M_siyah(), c, ust, u=20, v=10))
             s.parlak.append(kure("parlak", 0.022 * b, isikli("parlak", "#ffffff", 1.6), c, ust, u=10, v=6))
             s.kapak.append(yarim_kure("kapak", s.R * 1.1, m_ten, c, ust))
+            kc = bpy.data.curves.new("kirpik", "CURVE"); kc.dimensions = "3D"; kc.bevel_depth = 0.017 * b; kc.bevel_resolution = 3; kc.use_fill_caps = True
+            ks = kc.splines.new("POLY"); ks.points.add(16); kc.materials.append(M_siyah())
+            for i, p in enumerate(ks.points):                  # kapalı gözün kavisli çizgisi
+                az = math.radians(-68 + 136 * i / 16); el = math.radians(-24 + 16 * (az / 1.19) ** 2); q = s.R * 1.1
+                p.co = (q * math.sin(az) * math.cos(el), -q * math.cos(az) * math.cos(el), q * math.sin(el), 1)
+            o = ekle(bpy.data.objects.new("kirpik", kc), ust); o.location = c; s.kirpik.append(o)
             if kas:
                 k = kure("kas", 0.1 * b, M_siyah(), (0, 0, 0), ust, (1.15, .38, .32), u=16, v=8); s.kas.append(k)
         cv = bpy.data.curves.new("agiz", "CURVE"); cv.dimensions = "3D"; cv.bevel_depth = 0.022 * b; cv.bevel_resolution = 3
@@ -325,7 +331,7 @@ class Yuz:
             th = math.radians(ara(142, 4, sik(k)))
             # kutup (+Z) yönü: th=0 -> -Y (kapalı), 90 -> +Z
             s.kapak[i].rotation_euler = (pi / 2 - th, 0, 0)
-            s.parlak[i].hide_render = k > 0.6; s.bebek[i].hide_render = k > 0.85
+            s.parlak[i].hide_render = k > 0.6; s.bebek[i].hide_render = k > 0.85; s.kirpik[i].hide_render = k <= 0.85
             if s.kas:
                 s.kas[i].location = (yon * s.gx * 1.04, y - 0.035 * b, z + (0.275 + 0.06 * kas[0]) * b)
                 s.kas[i].rotation_euler = (0, yon * 0.42 * kas[1], 0)

@@ -470,12 +470,12 @@ def bosluk():
         q = Vector((tx, ty, tz)).lerp(Vector((ux - .1, uy - .75, 1.15)), in_); q = Vector((ux, uy - .6, 1.3)).lerp(q, yak) if t < 1 else q
         if t > 2.5: q = Vector((bx - 4.9, -1.5, .5)) 
         tt.location = q; tt.rotation_euler = (0, .0, .0) if t < 2.0 or t > 2.5 else (0, .1 * in_, 0)
-        yon = gec(t, (2.45, 155.0), (2.8, 128.0), (4.7, 128.0), (5.05, 40.0), (7, 40.0))
+        yon = gec(t, (2.4, 155.0), (2.85, 22.0), (4.7, 22.0), (5.05, 40.0), (7, 40.0))
         def yerel(p):                                        # dünya -> kukla (4 birimlik) koordinatı
             a = math.radians(-yon); v = Vector(p) - Vector((ux, uy, 0)); k = us.k; return ((v.x * math.cos(a) - v.y * math.sin(a)) / k, (v.x * math.sin(a) + v.y * math.cos(a)) / k, v.z / k)
         if t <= 2.5: el = (yerel(q + Vector((.75, -.35, -.2))), yerel(q + Vector((-.75, -.35, -.2))))
         else: el = ((-.85, -.2, 1.25), ara3((.85, -.2, 1.25), (.62, -.15, 3.95 + .12 * math.sin(t * 16)), kas_))
-        us.poz((ux, uy, 0), yon, (3 * it / .32 + 10 * eg, 0), (ara(-4, 0, in_) + 26 * gor, 7 * kas_, 0), el, kirp=goz_kirp(t, 3.3, 5.3), kas=ara(.0, 1, max(kas_, gor)))
+        us.poz((ux, uy, 0), yon, (3 * it / .32 + 10 * eg, 0), (ara(-4, 0, in_) + 26 * gor, 9 * kas_, 42 * yum(dilim(t, 3.0, 3.25)) * (1 - yum(dilim(t, 3.75, 3.95)))), el, kirp=goz_kirp(t, 2.95, 3.6, 5.3), kas=ara(.0, 1, max(kas_, gor)))
         # Yarım soldan zıplayarak gelir
         g = dilim(t, 3.7, 4.75); zp = abs(math.sin(g * 4 * pi)) * .42 * (g < 1); px = ara(bx - 7.2, bx + .75, g); PY = -4.0
         if t < 3.6: y.poz((-30, 0, 0))
@@ -483,7 +483,7 @@ def bosluk():
             hay = yum(dilim(t, 4.8, 5.15)); sv = yum(dilim(t, 5.6, 5.95)); hop = abs(math.sin((t - 6.0) * 8)) * .16 * dilim(t, 6.0, 6.1)
             y.poz((px, PY, zp + hop), ara(55, 24 * 1 - 60 * sv * 0, hay) + 0, (-9 * hay, 0), 1 + .08 * math.sin(g * 8 * pi) * (g < 1) + .06 * hay, None, None, ((-.64, -.12, ara(.35, .85 + .2 * math.sin(t * 16) * sv, hay)), (.64, -.12, ara(.35, .85 - .2 * math.sin(t * 16) * sv, hay))), 0,
                   bak=gec(t, (4.6, (.2, .2)), (4.95, (.5, 1.0)), (5.5, (.5, 1.0)), (5.75, (-.75, .8)), (6.2, (-.75, .8)), (6.45, (0, .35))), kapak=goz_kirp(t, 4.7, 5.25, 6.35), kas=(ara(.3, 1, hay), .15), agiz=gec(t, (4.7, (.4, .28, 0)), (4.95, (.2, .2, .5)), (5.5, (.2, .2, .5)), (5.7, (.9, .4, 0))))
-        z1 = yum(dilim(t, 0, 3.4)); z2 = yum(dilim(t, 3.5, 5.0))
+        z1 = yum(dilim(t, 0, 3.4)); z2 = yum(dilim(t, 2.5, 4.2))
         k0, h0 = (bx - 2.2, -11.6, 4.2), (bx - 1.0, 0, 3.75); k1, h1 = (bx - 2.0, -10.6, 4.2), (bx - .9, 0, 3.8); k2, h2 = (bx - 1.7, -15.6, 3.1), (bx - .95, 0, 2.35)
         kam.bak(ara3(ara3(k0, k1, z1), k2, z2), ara3(ara3(h0, h1, z1), h2, z2), ara3((bx, -1.4, 3.5), (bx, -3.4, 2.2), z2))
     return poz
@@ -611,7 +611,7 @@ def kapanis():
         if (r, x, z) == hed: tugla((x + MX / 4, 0, z), 1.0, m=kom); continue
         tugla((x, 0, z), m=kom)
     kutu("hd", (40, .7, 20), hm, (0, .04, 0), r=.02, titrek=0, bol=0)
-    dunya("brown_photostudio_02", .22, 30); anah = softbox((-9, -11, 9), (0, 0, 0), 3400, 2.2, "#ffdcae"); softbox((11, -9, 3), (2, 0, 0), 900, 5, "#8fa8e0")
+    dunya("brown_photostudio_02", .22, 30); anah = softbox((-9, -11, 9), (0, 0, 0), 4600, 2.2, "#ffdcae"); softbox((11, -9, 3), (2, 0, 0), 900, 5, "#8fa8e0")
     sp = softbox((YX - 2, -9, 4), (YX, 0, YZ), 0, .6, "#ffe0b0", "SPOT", 17)
     alt = M_altin(); kr = malz("kremyazi", "#f7ecd6", "oak_veneer_01", .3, .5, .1, .2, kat=.2)
     tn = [yazi("T", "T", 4.6, alt, (.1, -.62, 1.25), font="Black", kal=.45, pah=.05), yazi("N", "N", 4.6, alt, (3.1, -.62, 1.25), font="Black", kal=.45, pah=.05)]
@@ -631,7 +631,7 @@ def kapanis():
               bak=gec(t, (3.1, (0, 0)), (3.35, (-1, .35)), (3.95, (-1, .35)), (4.2, (0, 0))), kapak=max(1 - gz, goz_kirp(t, 4.05)), kapak2=max(1 - gz, goz_kirp(t, 4.05), 1.0 if goz < t < goz + .38 else 0),
               kas=(.5 * gz, -.05), agiz=gec(t, (3.0, (.3, .24, 0)), (3.4, (.8, .38, 0)), (4.4, (.8, .38, 0)), (4.6, (1.15, .46, 0))))
         z = yum(t / 6.5); kam.bak((ara(.2, 1.3, z), ara(-22.4, -20.6, z), ara(1.5, 1.0, z)), (1.62, 0, .95), (1.6, -.5, .9))
-        anah.data.energy = ara(800, 3400, yum(dilim(t, 0, .6)))
+        anah.data.energy = ara(1100, 4600, yum(dilim(t, 0, .6)))
     return poz
 
 TUM = dict(sira=sira, kamyon=kamyon, kapi=kapi, masa=masa, kale=kale, yagmur=yagmur, duvar=duvar, bosluk=bosluk, tik=tik, bina=bina, kapanis=kapanis)
