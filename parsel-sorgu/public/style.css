@@ -24,16 +24,19 @@ p { margin: 0; }
 header p, #yer, footer { color: var(--muted); }
 footer { font-size: 12.5px; margin-top: auto; }
 
+#dosyaPaneli { display: grid; gap: 14px; }
+ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 form { display: grid; gap: 12px; }
 label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; min-width: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-select, input, button, .actions a {
+select, input, button, .button, .actions a {
   font: inherit; font-size: 16px; min-height: 44px; width: 100%; padding: 8px 11px;
   color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 7px;
 }
 select:disabled { color: var(--muted); background: var(--soft); }
 button, .actions a { cursor: pointer; font-size: 14px; font-weight: 600; }
 button:hover, .actions a:hover { background: var(--soft); }
+.button { display: grid; place-items: center; text-decoration: none; font-weight: 600; }
 .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-size: 16px; }
 .primary:hover { background: var(--accent); filter: brightness(1.1); }
 button:disabled { opacity: .6; cursor: wait; }

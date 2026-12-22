@@ -1,15 +1,12 @@
-// Statik dosyaları sunar ve TKGM isteklerini aktarır (tarayıcı, CORS nedeniyle
-// TKGM'ye doğrudan erişemez). Harici bağımlılık yoktur.
+// Statik dosyaları sunar. TKGM_API tanımlıysa sorguları TKGM'ye aktarır.
+// TKGM kullanım koşulları (madde 3) web servislerine izinsiz erişimi yasaklar;
+// bu yüzden canlı sorgu varsayılan olarak kapalıdır.
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), "public");
-const DEFAULT_BASES = [
-  "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api",
-  "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3/api",
-];
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -29,11 +26,11 @@ class ApiError extends Error {
 // Yerel adresi TKGM yoluna çevirir; yalnızca bilinen, sayısal yollar geçer.
 export function route(pathname) {
   let m;
-  if (pathname === "/api/iller") return { path: "idariYapi/ilListe", list: true, ttl: 24 * HOUR };
+  if (pathname === "/api/iller") return { path: "idariyapi/illiste", list: true, ttl: 24 * HOUR };
   if ((m = pathname.match(/^\/api\/ilceler\/(\d{1,9})$/)))
-    return { path: `idariYapi/ilceListe/${m[1]}`, list: true, ttl: 24 * HOUR };
+    return { path: `idariyapi/ilceliste/${m[1]}`, list: true, ttl: 24 * HOUR };
   if ((m = pathname.match(/^\/api\/mahalleler\/(\d{1,9})$/)))
-    return { path: `idariYapi/mahalleListe/${m[1]}`, list: true, ttl: 24 * HOUR };
+    return { path: `idariyapi/mahalleliste/${m[1]}`, list: true, ttl: 24 * HOUR };
   if ((m = pathname.match(/^\/api\/parsel\/(\d{1,9})\/(\d{1,7})\/(\d{1,7})$/)))
     return { path: `parsel/${m[1]}/${m[2]}/${m[3]}`, ttl: HOUR };
   if ((m = pathname.match(/^\/api\/konum\/(\d{2}\.\d{1,10})\/(\d{2}\.\d{1,10})$/)))
@@ -59,6 +56,9 @@ function bbox(geometry) {
 export function slimList(data) {
   const items = Array.isArray(data) ? data : data?.features;
   if (!Array.isArray(items)) throw new ApiError(502, "TKGM beklenmeyen bir yanıt verdi.");
+  // Eski API sürümleri liste yerine id'si 0 olan bir "güncelleyiniz" kaydı döndürür.
+  if (items.some((f) => /güncelleyiniz/i.test((f.properties ?? f).text ?? "")))
+    throw new ApiError(502, "TKGM API sürümü eskimiş; TKGM_API adresini güncelleyin.");
   return items
     .map((f) => {
       const p = f.properties ?? f;
@@ -68,38 +68,33 @@ export function slimList(data) {
     .sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
 }
 
-async function fetchTkgm(bases, apiPath) {
-  let notFound = false;
-  for (const base of bases) {
-    let r, data;
-    try {
-      r = await fetch(`${base}/${apiPath}`, {
-        headers: { Accept: "application/json", Referer: "https://parselsorgu.tkgm.gov.tr/" },
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (r.ok) data = await r.json();
-    } catch (e) {
-      console.error(`TKGM ${apiPath}: ${e.cause?.message ?? e.message}`);
-      continue;
-    }
-    if (r.ok) return data;
-    console.error(`TKGM ${apiPath}: HTTP ${r.status}`);
-    // Sınır veya engel varsa ikinci adresi denemek yükü artırmaktan başka işe yaramaz.
-    if (r.status === 429 || r.status === 403)
-      throw new ApiError(429, "TKGM sorguyu reddetti; sorgu sınırına ulaşılmış olabilir. Daha sonra tekrar deneyin.");
-    if (r.status === 404) notFound = true;
+async function fetchTkgm(base, apiPath) {
+  let r, data;
+  try {
+    r = await fetch(`${base.replace(/\/+$/, "")}/${apiPath}`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (r.ok) data = await r.json();
+  } catch (e) {
+    console.error(`TKGM ${apiPath}: ${e.cause?.message ?? e.message}`);
+    throw new ApiError(502, "TKGM servisine ulaşılamadı. Biraz sonra tekrar deneyin.");
   }
-  if (notFound) throw new ApiError(404, "Kayıt bulunamadı.");
+  if (r.ok) return data;
+  console.error(`TKGM ${apiPath}: HTTP ${r.status}`);
+  if (r.status === 429 || r.status === 403)
+    throw new ApiError(429, "TKGM sorguyu reddetti; sorgu sınırına ulaşılmış olabilir. Daha sonra tekrar deneyin.");
+  if (r.status === 404) throw new ApiError(404, "Kayıt bulunamadı.");
   throw new ApiError(502, "TKGM servisine ulaşılamadı. Biraz sonra tekrar deneyin.");
 }
 
-export function createServer({ bases = DEFAULT_BASES } = {}) {
+export function createServer({ api = process.env.TKGM_API } = {}) {
   const cache = new Map();
 
   function lookup(r) {
     const hit = cache.get(r.path);
     if (hit && hit.expires > Date.now()) return hit.promise;
-    const promise = fetchTkgm(bases, r.path).then((data) => {
+    const promise = fetchTkgm(api, r.path).then((data) => {
       if (r.list) return slimList(data);
       const f = data?.type === "FeatureCollection" ? data.features?.[0] : data;
       if (!f?.geometry?.coordinates?.length) throw new ApiError(404, "Parsel bulunamadı.");
@@ -130,8 +125,10 @@ export function createServer({ bases = DEFAULT_BASES } = {}) {
       if (req.method !== "GET" && req.method !== "HEAD") return json(405, { hata: "Desteklenmeyen istek." });
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
       if (pathname.startsWith("/api/")) {
+        if (pathname === "/api/durum") return json(200, { canli: Boolean(api) });
         const r = route(pathname);
         if (!r) return json(400, { hata: "Geçersiz sorgu." });
+        if (!api) return json(503, { hata: "Canlı sorgu kapalı." });
         return json(200, await lookup(r));
       }
       const file = path.join(PUBLIC, pathname === "/" ? "index.html" : pathname);

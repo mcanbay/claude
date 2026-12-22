@@ -1,9 +1,10 @@
-import { edges, fmt, toKml } from "./geo.js";
+import { edges, fmt, fromGeoJson, fromKml, toKml } from "./geo.js";
 
 const $ = (id) => document.getElementById(id);
 const L = window.L;
 const il = $("il"), ilce = $("ilce"), mahalle = $("mahalle"), ada = $("ada"), parsel = $("parsel");
 let current = null;
+let live = false; // Sunucuda izinli bir TKGM bağlantısı tanımlı mı?
 
 // ------------------------------------------------------------------ harita
 const map = L.map("harita", { maxZoom: 21 }).setView([39, 35.3], 6);
@@ -126,7 +127,7 @@ function clearResult() {
   $("sonuc").hidden = true;
 }
 
-const title = (p) => `${p.adaNo || 0} Ada ${p.parselNo ?? ""} Parsel`;
+const title = (p) => (p.parselNo ? `${p.adaNo || 0} Ada ${p.parselNo} Parsel` : "Parsel");
 const place = (p) => [p.mahalleAd, p.ilceAd, p.ilAd].filter(Boolean).join(", ");
 const keyOf = (p) => (p.mahalleId && p.parselNo ? `${p.mahalleId}/${p.adaNo || 0}/${p.parselNo}` : null);
 
@@ -165,7 +166,8 @@ function show(feature) {
   if (matchMedia("(max-width: 760px)").matches) $("sonuc").scrollIntoView({ block: "start" });
 
   const key = keyOf(p);
-  $("kopyala").hidden = !key;
+  $("kopyala").hidden = !key || !live;
+  if (!live) return;
   history.replaceState(null, "", key ? `#${key}` : location.pathname);
   if (key) remember({ key, baslik: title(p), yer: place(p) });
 }
@@ -179,7 +181,15 @@ function queryPoint(lat, lng) {
   if (lat < 35 || lat > 43 || lng < 25 || lng > 46) return status("Seçilen nokta Türkiye dışında.", true);
   pin.clearLayers();
   L.circleMarker([lat, lng], { radius: 7, color: "#fff", fillColor: "#d6336c", fillOpacity: 1, interactive: false }).addTo(pin);
-  query(`konum/${lat.toFixed(7)}/${lng.toFixed(7)}`);
+  if (live) return query(`konum/${lat.toFixed(7)}/${lng.toFixed(7)}`);
+  const a = document.createElement("a");
+  a.href = `https://parselsorgu.tkgm.gov.tr/ara/cografi/${lat.toFixed(7)}/${lng.toFixed(7)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = "Bu noktadaki parseli TKGM'de aç";
+  status("");
+  $("durum").hidden = false;
+  $("durum").replaceChildren(a);
 }
 map.on("click", (e) => {
   // Uzak görünümde isabetli seçim yapılamaz; boşuna TKGM sorgusu harcanmaz.
@@ -232,6 +242,35 @@ $("kml").onclick = () =>
   download("kml", "application/vnd.google-earth.kml+xml", toKml(current, title(current.properties ?? {})));
 $("geojson").onclick = () => download("geojson", "application/geo+json", JSON.stringify(current, null, 2));
 
+// ------------------------------------------------------------------- dosya
+async function openFile(file) {
+  if (!file) return;
+  try {
+    const text = await file.text();
+    let feature;
+    if (text.trimStart().startsWith("{")) {
+      feature = fromGeoJson(JSON.parse(text));
+    } else {
+      const doc = new DOMParser().parseFromString(text, "application/xml");
+      if (doc.querySelector("parsererror")) throw new Error("Dosya okunamadı. KML veya GeoJSON seçin.");
+      feature = fromKml(doc);
+    }
+    show(feature);
+  } catch (e) {
+    clearResult();
+    status(e instanceof SyntaxError ? "Dosya okunamadı. KML veya GeoJSON seçin." : e.message, true);
+  }
+}
+$("dosya").onchange = async (e) => {
+  await openFile(e.target.files[0]);
+  e.target.value = ""; // Aynı dosya yeniden seçilebilsin.
+};
+document.addEventListener("dragover", (e) => e.preventDefault());
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+  openFile(e.dataTransfer.files[0]);
+});
+
 // ------------------------------------------------------------------- geçmiş
 const STORE = "parsel-gecmis";
 function readHistory() {
@@ -268,7 +307,19 @@ function openHash() {
   const key = location.hash.slice(1);
   if (/^\d+\/\d+\/\d+$/.test(key)) query(`parsel/${key}`);
 }
-window.addEventListener("hashchange", openHash);
-renderHistory(readHistory());
-fill(il, "iller");
-openHash();
+try {
+  live = (await api("durum")).canli;
+} catch (e) {
+  status(e.message, true);
+}
+$("form").hidden = !live;
+$("dosyaPaneli").hidden = live;
+$("aciklama").textContent = live
+  ? "Bilgileri girin ya da haritada bir noktaya dokunun."
+  : "TKGM'den indirdiğiniz parseli haritada inceleyin.";
+if (live) {
+  window.addEventListener("hashchange", openHash);
+  renderHistory(readHistory());
+  fill(il, "iller");
+  openHash();
+}

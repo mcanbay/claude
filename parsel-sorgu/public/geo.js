@@ -27,6 +27,55 @@ export function edges(geometry) {
   return out;
 }
 
+// Dosyalardaki alan adları değişebilir; sitenin kullandığı adlara eşlenir.
+const FIELDS = {
+  il: "ilAd", ilad: "ilAd", iladi: "ilAd", ilce: "ilceAd", ilcead: "ilceAd", ilceadi: "ilceAd",
+  mahalle: "mahalleAd", mahallead: "mahalleAd", mahalleadi: "mahalleAd", mahallekoy: "mahalleAd",
+  mahalleid: "mahalleId", ada: "adaNo", adano: "adaNo", parsel: "parselNo", parselno: "parselNo",
+  alan: "alan", tapualani: "alan", yuzolcum: "alan", nitelik: "nitelik",
+  mevki: "mevkii", mevkii: "mevkii", pafta: "pafta", zeminkmdurum: "zeminKmdurum", zemintipi: "zeminKmdurum",
+};
+export function normalizeProps(raw) {
+  const out = {};
+  for (const [k, v] of Object.entries(raw ?? {})) {
+    const key = k.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[^a-z]/g, "");
+    out[FIELDS[key] ?? k] = v;
+  }
+  if (typeof out.alan === "string") out.alan = out.alan.replace(/\s*m(²|2)\s*$/i, "");
+  return out;
+}
+
+export function fromGeoJson(data) {
+  const feature = data?.type === "FeatureCollection"
+    ? data.features?.find((f) => polygons(f.geometry).length)
+    : data?.type === "Feature" ? data : { geometry: data };
+  if (!polygons(feature?.geometry)[0]?.[0]?.length) throw new Error("Dosyada parsel sınırı bulunamadı.");
+  return { type: "Feature", geometry: feature.geometry, properties: normalizeProps(feature.properties) };
+}
+
+// `doc`: DOMParser ile çözümlenmiş KML belgesi.
+export function fromKml(doc) {
+  const all = (el, tag) => [...el.getElementsByTagNameNS("*", tag)];
+  const placemark = all(doc, "Placemark").find((p) => all(p, "Polygon").length);
+  if (!placemark) throw new Error("Dosyada parsel sınırı bulunamadı.");
+  const ring = (el) => {
+    const pts = all(el, "coordinates")[0]?.textContent.trim().split(/\s+/).map((c) => c.split(",").slice(0, 2).map(Number)) ?? [];
+    if (pts.length < 3 || pts.some((c) => c.length < 2 || !c.every(Number.isFinite)))
+      throw new Error("Dosyadaki koordinatlar okunamadı.");
+    const [a, b] = [pts[0], pts.at(-1)];
+    if (a[0] !== b[0] || a[1] !== b[1]) pts.push([...a]);
+    return pts;
+  };
+  const coordinates = all(placemark, "Polygon").map((p) => [
+    ...all(p, "outerBoundaryIs").map(ring),
+    ...all(p, "innerBoundaryIs").map(ring),
+  ]);
+  const properties = {};
+  for (const d of all(placemark, "Data")) properties[d.getAttribute("name")] = all(d, "value")[0]?.textContent.trim() ?? "";
+  for (const d of all(placemark, "SimpleData")) properties[d.getAttribute("name")] = d.textContent.trim();
+  return fromGeoJson({ type: "Feature", geometry: { type: "MultiPolygon", coordinates }, properties });
+}
+
 export const fmt = (n, digits = 2) =>
   n.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 

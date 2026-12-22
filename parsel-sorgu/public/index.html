@@ -12,10 +12,20 @@
 <aside>
   <header>
     <h1>Ada Parsel Sorgulama</h1>
-    <p>Bilgileri girin ya da haritada bir noktaya dokunun.</p>
+    <p id="aciklama"></p>
   </header>
 
-  <form id="form">
+  <section id="dosyaPaneli" hidden>
+    <ol>
+      <li>Parseli TKGM'nin resmî sitesinde il, ilçe, mahalle, ada ve parselle bulun. Konumunu biliyorsanız haritada noktaya dokunun.</li>
+      <li>Sonucu KML veya GeoJSON olarak indirin.</li>
+      <li>İndirdiğiniz dosyayı burada açın.</li>
+    </ol>
+    <a class="button primary" id="resmi" href="https://parselsorgu.tkgm.gov.tr/" target="_blank" rel="noopener">TKGM'de parsel ara</a>
+    <label>KML veya GeoJSON dosyası <input type="file" id="dosya" accept=".kml,.geojson,.json"></label>
+  </section>
+
+  <form id="form" hidden>
     <label>İl <select id="il" required disabled><option value="">Yükleniyor…</option></select></label>
     <label>İlçe <select id="ilce" required disabled><option value="">Önce il seçin</option></select></label>
     <label>Mahalle / Köy <select id="mahalle" required disabled><option value="">Önce ilçe seçin</option></select></label>
@@ -46,7 +56,7 @@
   </section>
 
   <footer>
-    Resmî bir TKGM sitesi değildir. Veriler TKGM Parsel Sorgu servisinden alınır, bilgi amaçlıdır ve hukuki belge yerine geçmez.
+    Resmî bir TKGM sitesi değildir. Sonuçlar bilgi amaçlıdır, resmî işlemlerde kullanılamaz.
   </footer>
 </aside>
 
