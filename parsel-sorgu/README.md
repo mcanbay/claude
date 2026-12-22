@@ -28,6 +28,10 @@ npm start
 
 Tarayıcıda <http://localhost:3000> adresini açın. Port için `PORT`, dışarıdan erişim için `HOST=0.0.0.0` ortam değişkenini kullanın. Testler: `npm test`.
 
+## İnternette yayınlama
+
+Dosya kipi sunucu gerektirmez. GitHub Pages için: depo **Settings → Pages → Deploy from a branch**, bu dal ve **/ (root)**. Kökteki `index.html` siteye yönlendirir. Canlı sorgu için `server.js` çalıştıran bir Node.js barındırması gerekir.
+
 ## Özellikler
 
 - Uydu ve sokak haritası, parsel sınırı, kenar ölçüleri, çevre

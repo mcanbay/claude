@@ -52,7 +52,7 @@ function status(text, error = false) {
 async function api(path) {
   let r;
   try {
-    r = await fetch(`/api/${path}`);
+    r = await fetch(`api/${path}`);
   } catch {
     throw new Error("Sunucuya ulaşılamadı. Bağlantınızı kontrol edin.");
   }
@@ -309,8 +309,8 @@ function openHash() {
 }
 try {
   live = (await api("durum")).canli;
-} catch (e) {
-  status(e.message, true);
+} catch {
+  // Statik barındırmada (GitHub Pages) sunucu yoktur; dosya kipinde kalınır.
 }
 $("form").hidden = !live;
 $("dosyaPaneli").hidden = live;
