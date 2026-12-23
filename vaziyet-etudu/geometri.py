@@ -1,4 +1,4 @@
-"""4632 ada 9 parsel - parsel, çekme mesafeleri ve iki vaziyetin geometrisi.
+"""4632 ada 9 parsel - parsel, çekme mesafeleri ve vaziyetin geometrisi.
 
 Koordinatlar ITRF96 / TM30 (EPSG:5254); OFS çıkarılmış yerel metre.
 Blok ekseni (u,v): v güneybatı komşu sınırına paralel, u caddeye doğru.

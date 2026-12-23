@@ -1,10 +1,10 @@
-"""İki vaziyetin DXF çıktısı: ITRF96 / TM30 koordinatlı, metre, katmanlı."""
+"""Vaziyetin DXF çıktısı: ITRF96 / TM30 koordinatlı, metre, katmanlı."""
 import ezdxf
 from ezdxf.enums import TextEntityAlignment as TA
 from pafta import *
 def yazdir(z,ad):
     d=ezdxf.new('R2010',setup=True); d.units=ezdxf.units.M; m=d.modelspace()
-    KT={'PARSEL':1,'CEKME_3_5_10':5,'CEKME_9KAT_5.50':140,'YOL_SEMATIK':8,'ZEMIN_KUTLE':7,'ZEMIN_DUKKAN':30,'ZEMIN_YAZI':30,'ZEMIN_GECIT':9,'ZEMIN_ORTAK':9,'AVLU':40,'ACIK_OTOPARK':92,'KONUT_BLOK':4,'KAT_DAIRE':4,'KAT_ODA':3,'KAT_CEKIRDEK':6,'KAT_BALKON':150,'KAT_YAZI':4,'BODRUM_SINIR':2,'BODRUM_YOL':8,'BODRUM_PARK':92,'BODRUM_ODA':32,'BODRUM_CEKIRDEK':6,'BODRUM_YAZI':32,'RAMPA':252,'AGAC':94}
+    KT={'PARSEL':1,'CEKME_3_5_10':5,'CEKME_9KAT_5.50':140,'YOL_SEMATIK':8,'ZEMIN_KUTLE':7,'ZEMIN_DUKKAN':30,'ZEMIN_YAZI':30,'ZEMIN_GECIT':9,'ZEMIN_ORTAK':9,'PERGOLA':40,'KAT_KORIDOR':8,'ACIK_OTOPARK':92,'KONUT_BLOK':4,'KAT_DAIRE':4,'KAT_ODA':3,'KAT_CEKIRDEK':6,'KAT_BALKON':150,'KAT_YAZI':4,'BODRUM_SINIR':2,'BODRUM_YOL':8,'BODRUM_PARK':92,'BODRUM_ODA':32,'BODRUM_CEKIRDEK':6,'BODRUM_YAZI':32,'RAMPA':252,'AGAC':94}
     for k,c in KT.items(): d.layers.add(k,color=c)
     d.styles.add('TR',font='arial.ttf')
     o=lambda p:(p[0]+OFS[0],p[1]+OFS[1])
@@ -18,17 +18,19 @@ def yazdir(z,ad):
     for g in (YC,YS,YN): C_(g.difference(PARSEL),'YOL_SEMATIK')
     Z,ar=zemin(z); C_(Z,'ZEMIN_KUTLE'); C_(ar,'ZEMIN_ORTAK'); C_(z['gecit'],'ZEMIN_GECIT')
     for a,g in z['dk']: C_(g,'ZEMIN_DUKKAN'); Y(g.centroid.x,g.centroid.y,f'{a}\n{tr(g.area,1)} m2','ZEMIN_YAZI')
-    if z['avlu'] is not None: C_(z['avlu'],'AVLU')
+    for g in z['per']: C_(g,'PERGOLA'); Y(g.centroid.x,g.centroid.y,'PERGOLA','PERGOLA',.4)
     for g in z['yer']: C_(g,'ACIK_OTOPARK')
-    X,v0=z['X'],z['v0']; C_(z['T'],'KONUT_BLOK')
-    for a,b in MERD+[ASNS]: C_(kutu(X-DER,v0+a,X-DD-KOR,v0+b),'KAT_CEKIRDEK')
-    for e in daireler(z['mod']):
-        t,a0,a1,yn=e; w=a1-a0; ay=aynali(e,z)
-        C_(kutu(X-DD,v0+a0,X,v0+a1) if yn=='D' else kutu(X-DER,v0+a0,X-DER+DB,v0+a1),'KAT_DAIRE')
+    C_(z['T'],'KONUT_BLOK')
+    for g in z['cek']: C_(g,'KAT_CEKIRDEK')
+    C_(yk(UZ,DD,L-UZ,DD+KOR),'KAT_KORIDOR')
+    for e in daireler():
+        t,a0,a1=e; w=a1-a0; ay=aynali(e); g=yk(a0,0,a1,DD)
+        if t=='E': g=g.union(yk(L-UZ,DD,L,DD+KOR) if ay else yk(0,DD,UZ,DD+KOR))
+        C_(g,'KAT_DAIRE')
         for ad_,p,q,r,s in ODA[t]['o']:
             if ay: p,r=w-r,w-p
-            g=kutu(X-s,v0+a0+p,X-q,v0+a0+r) if yn=='D' else kutu(X-DER+q,v0+a0+p,X-DER+s,v0+a0+r); C_(g.intersection(z['T'].buffer(-.25,join_style=2)),'KAT_ODA')
-        cx=X-DD/2 if yn=='D' else X-DER+DB/2; Y(*uv(cx,v0+(a0+a1)/2),f'{TIP[t][0]}\n{tr(alan(e),1)} m2','KAT_YAZI',.35)
+            C_(yk(a0+p,q,a0+r,s),'KAT_ODA')
+        Y(*uv(X-DD/2,V0+(a0+a1)/2),f'{TIP[t][0]}\n{tr(alan(e),1)} m2','KAT_YAZI',.35)
     for g,_,_ in balkonlar(z): C_(g,'KAT_BALKON')
     b=z['bd']; C_(b['B'],'BODRUM_SINIR'); C_(b['yol'],'BODRUM_YOL')
     for i,g in enumerate(b['park'],1): C_(g,'BODRUM_PARK'); Y(g.centroid.x,g.centroid.y,str(i),'BODRUM_YAZI',.4)
@@ -38,6 +40,5 @@ def yazdir(z,ad):
     for x,y in z['agac']: m.add_circle(o((x,y)),1.7,dxfattribs={'layer':'AGAC'})
     au=d.audit(); assert not au.errors,au.errors
     d.saveas(ad); print(ad,len(m))
-for z in (V1,V2):
-    z['bd']=bodrum_tam(z); f,a=plt.subplots(); a.olc=300; bahce(z,a); plt.close(f)
-yazdir(V1,'4632-9-vaziyet-1.dxf'); yazdir(V2,'4632-9-vaziyet-2.dxf')
+V['bd']=bodrum_tam(V); f,a=plt.subplots(); a.olc=300; bahce(V,a); plt.close(f)
+yazdir(V,'4632-9-vaziyet.dxf')
