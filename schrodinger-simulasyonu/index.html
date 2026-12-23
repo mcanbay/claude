@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schrödinger simülasyonu</title>
+<meta name="claude:search" content="Zamana bağlı Schrödinger denklemini tarayıcıda canlı çözen etkileşimli kuantum mekaniği simülasyonu. Tek boyutta tünelleme, basamak, harmonik osilatör, çift kuyu ve elle çizilen potansiyel; iki boyutta çift yarık deneyi. Koyu sahnede faza göre renklenen dalga fonksiyonu, kaydırıcılar, ölçüm düğmesi. Quantum wave packet simulator, double slit, tunnelling.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=STIX+Two+Text:ital@0;1&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0d12);--ink:light-dark(#1b1720,#f3eff5);--mut:light-dark(#625a6b,#aaa1b4);--line:light-dark(#d9d3de,#3a3442);--hot:light-dark(#d3331f,#ff6a55);--soft:light-dark(#f4f0f6,#1c1822);--stage:#16131a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw)}
+header{background:var(--stage);color:#f6f1f8}
+header .in{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding-block:18px 12px}
+h1{font-size:clamp(30px,4.2vw,42px);font-weight:500;line-height:1.05;margin:0}
+.eq{font:italic clamp(17px,2.2vw,23px)/1.3 "STIX Two Text",Cambria,serif;color:#d9cfdf;white-space:nowrap}
+.eq i{font-style:normal}
+#stage{background:var(--stage)}
+#stage .in{padding-bottom:14px}
+canvas{display:block;width:100%}
+#cv.draw{cursor:crosshair;touch-action:none}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:4px;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.tabs{display:flex;gap:22px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:#b9afc2;padding:0 2px;border-radius:0}
+.tabs button[aria-pressed=true]{color:#fff;border-color:#ff6a55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px 12px}
+.chips button{background:#2a2531;color:#efe8f3;border:0;padding:0 14px}
+.chips button[aria-pressed=true]{background:#f6f1f8;color:#16131a}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
+.bar button,.bar select,.f select{background:var(--bg);color:var(--ink);border:1px solid var(--mut);padding:0 14px}
+.bar #play{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1b0d0a);min-width:104px;font-weight:600}
+.bar label{display:flex;gap:10px;align-items:center;margin-left:auto}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(28px,5vw,72px);padding-block:22px 34px}
+h2{font-size:23px;font-weight:500;line-height:1.2;margin:0 0 10px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-block:4px}
+.f input,.f select{grid-column:1/-1}
+.f output{font-weight:600}
+input[type=range]{accent-color:var(--hot);width:100%;height:36px;margin:0}
+p{margin:0 0 12px;max-width:66ch}
+#note{color:var(--mut)}
+.split{display:flex;height:34px;background:var(--soft);border-radius:3px;overflow:hidden}
+.split div{height:100%}
+#pL{background:#3f8fb0}#pM{background:#9b8fa6}#pR{background:var(--hot);margin-left:auto}
+.lab{display:flex;justify-content:space-between;gap:8px;margin:6px 0 12px}
+.lab b{font-weight:600}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px 18px;margin:14px 0 0}
+dt{color:var(--mut);font-size:15px;line-height:1.3}dd{margin:0;font-size:24px;font-weight:500;line-height:1.25}
+.about{background:var(--soft)}
+.about .cols{padding-block:34px 44px}
+[hidden]{display:none!important}
+@media(max-width:680px){.cols{grid-template-columns:minmax(0,1fr)}.bar label{margin-left:0;width:100%}.bar button{flex:1 1 auto}}
+</style></head><body>
+<header><div class="in">
+<h1>Schrödinger denklemi</h1>
+<div class="eq" aria-label="i h-bar, psi'nin zamana göre türevi eşittir eksi h-bar kare bölü iki m, laplasyen psi, artı V psi">iħ ∂ψ<i>/</i>∂t <i>=</i> <i>−</i>(ħ²<i>/2</i>m) <i>∇²</i>ψ <i>+</i> Vψ</div>
+</div></header>
+<div id="stage"><div class="in">
+<div class="tabs" id="tabs"></div>
+<div class="chips" id="chips"></div>
+<canvas id="cv" role="img" aria-label="Dalga fonksiyonunun canlı görüntüsü"></canvas>
+</div></div>
+<main class="in">
+<div class="bar">
+<button id="play">Durdur</button><button id="reset">Baştan başlat</button><button id="meas">Konumu ölç</button><button id="clear">Çizimi temizle</button>
+<select id="view" aria-label="Gösterim"><option value="d">|ψ|², renk = faz</option><option value="r">Re ψ ve Im ψ</option></select>
+<label for="speed">Hız <input type="range" id="speed" min="0.2" max="4" step="0.1"></label>
+</div>
+<div class="cols">
+<section><h2 id="sTitle"></h2><p id="note"></p><div id="ctl"></div></section>
+<section id="r1"><h2>Parçacık nerede?</h2>
+<div class="split" aria-hidden="true"><div id="pL"></div><div id="pM"></div><div id="pR"></div></div>
+<div class="lab"><span>Solda <b id="tL"></b></span><span id="wM">Engelde <b id="tM"></b></span><span>Sağda <b id="tR"></b></span></div>
+<p id="theo"></p>
+<canvas id="mom" role="img" aria-label="Momentum dağılımı"></canvas>
+<dl><div><dt>Süre t</dt><dd id="oT"></dd></div><div><dt>Enerji ⟨E⟩</dt><dd id="oE"></dd></div><div><dt>Δx · Δp (en az 0,5)</dt><dd id="oU"></dd></div><div><dt>Toplam olasılık</dt><dd id="oN"></dd></div></dl>
+</section>
+<section id="r2"><h2>Dedektörde ne birikiyor?</h2><p id="note2"></p>
+<dl><div><dt>İsabet sayısı</dt><dd id="oH"></dd></div><div><dt id="lF">Beklenen saçak aralığı (yaklaşık)</dt><dd id="oF"></dd></div><div><dt>Simülasyonda ölçülen</dt><dd id="oM"></dd></div><div><dt>Ekrana uzaklık</dt><dd id="oS"></dd></div></dl></section>
+</div></main>
+<div class="about"><div class="in cols">
+<section><h2>Görüntü nasıl okunur?</h2>
+<p>Yükseklik ya da parlaklık |ψ|² değerini, yani parçacığın orada bulunma olasılığını verir. Renk, ψ'nin karmaşık düzlemdeki açısıdır (faz). Renkler ne kadar sık değişiyorsa momentum o kadar büyüktür.</p>
+<p>Tek boyutta gri bölge V(x) potansiyeli, kesikli çizgi ise paketin ortalama enerjisidir. Çizgi engelin altındayken sağa geçen kısım tünellemiştir.</p></section>
+<section><h2>Nasıl hesaplanıyor?</h2>
+<p>Birimler ħ = m = 1. Tek boyutta 1024 noktalı ızgarada bölünmüş adımlı Fourier yöntemi kullanılır. Ekran dışındaki yutucu kenarlar kaçan dalgayı geri yansıtmaz, o olasılık sağ ve sol hanelerine eklenir.</p>
+<p>Çift yarık, 330 × 256 noktalı ızgarada sonlu farklarla çözülür. Desen hazır bir formülden çizilmez, denklemin kendisinden çıkar. Yarıkların arkasındaki zayıf dalga görünsün diye engelin sağı ayrıca parlaklaştırılır.</p></section>
+</div></div>
+<script>{
+const $=i=>document.getElementById(i),TAU=2*Math.PI,cv=$('cv'),g=cv.getContext('2d');
+const nf=(v,d=2)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=v=>'%'+nf(100*Math.max(0,v),1);
+// Faz renkleri: sabit açıklıkta OKLCH halkası
+const LUT=new Uint8Array(768),CSS=[];
+for(let i=0;i<256;i++){const h=i/256*TAU,a=.135*Math.cos(h),b=.135*Math.sin(h),L=.76,l=(L+.3963*a+.2158*b)**3,m=(L-.1056*a-.0639*b)**3,s=(L-.0895*a-1.2915*b)**3;
+ [4.0767*l-3.3077*m+.2310*s,-1.2685*l+2.6098*m-.3413*s,-.0042*l-.7034*m+1.7076*s].forEach((c,j)=>LUT[3*i+j]=255*Math.min(1,Math.max(0,c<=.0031?12.92*c:1.055*c**(1/2.4)-.055)));
+ CSS.push(`rgb(${LUT[3*i]},${LUT[3*i+1]},${LUT[3*i+2]})`)}
+const ph=(r,i)=>((Math.atan2(i,r)/TAU+1)*256|0)&255;
+
+/* ---------- Tek boyut: bölünmüş adımlı Fourier ---------- */
+const N=1024,L=80,dx=L/N,DT=.01,X=Float64Array.from({length:N},(_,i)=>-L/2+i*dx),K=Float64Array.from({length:N},(_,i)=>TAU/L*(i<N/2?i:i-N));
+const cosT=new Float64Array(N/2),sinT=new Float64Array(N/2),rev=new Uint16Array(N);
+for(let i=0;i<N/2;i++){cosT[i]=Math.cos(TAU*i/N);sinT[i]=Math.sin(TAU*i/N)}
+for(let i=0;i<N;i++){let r=0;for(let b=0;b<10;b++)r|=(i>>b&1)<<(9-b);rev[i]=r}
+function fft(re,im,inv){
+ for(let i=0;i<N;i++){const j=rev[i];if(j>i){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+ for(let s=2;s<=N;s*=2){const h=s/2,q=N/s;for(let i=0;i<N;i+=s)for(let j=0;j<h;j++){
+  const c=cosT[j*q],n=inv?sinT[j*q]:-sinT[j*q],a=i+j,b=a+h,x=re[b]*c-im[b]*n,y=re[b]*n+im[b]*c;re[b]=re[a]-x;im[b]=im[a]-y;re[a]+=x;im[a]+=y}}
+ if(inv)for(let i=0;i<N;i++){re[i]/=N;im[i]/=N}}
+const re=new Float64Array(N),im=new Float64Array(N),V=new Float64Array(N),vc=new Float64Array(N),vs=new Float64Array(N),kc=new Float64Array(N),ks=new Float64Array(N),fr=new Float64Array(N),fi=new Float64Array(N);
+for(let i=0;i<N;i++){const a=-K[i]*K[i]/2*DT;kc[i]=Math.cos(a);ks[i]=Math.sin(a)}
+const abs=X.map(x=>{const s=Math.max(0,(Math.abs(x)-29)/11);return Math.exp(-6*s*s*DT)});
+let absL=0,absR=0,t1=0,rho0=1,yS=1,flash=null,measured=false,levels=[];
+function phaseV(){for(let i=0;i<N;i++){vc[i]=Math.cos(-V[i]*DT/2);vs[i]=Math.sin(-V[i]*DT/2)}}
+const rot=(c,s)=>{for(let i=0;i<N;i++){const a=re[i]*c[i]-im[i]*s[i];im[i]=re[i]*s[i]+im[i]*c[i];re[i]=a}};
+function step1(){rot(vc,vs);fft(re,im);rot(kc,ks);fft(re,im,1);rot(vc,vs);
+ for(let i=0;i<N;i++)if(abs[i]<1){const p=(re[i]*re[i]+im[i]*im[i])*dx,l=p*(1-abs[i]*abs[i]);if(X[i]<0)absL+=l;else absR+=l;re[i]*=abs[i];im[i]*=abs[i]}t1+=DT}
+const norm=()=>{let s=0;for(let i=0;i<N;i++)s+=re[i]*re[i]+im[i]*im[i];s=1/Math.sqrt(s*dx);for(let i=0;i<N;i++){re[i]*=s;im[i]*=s}};
+// Üç köşegenli Hamiltonyenin özdeğerleri (Sturm + ters yineleme)
+function eigen(n){const o=-1/(2*dx*dx),out=[],lo=Math.min(...V);
+ const cnt=e=>{let c=0,d=1;for(let i=0;i<N;i++){d=V[i]-2*o-e-(i?o*o/d:0);if(d===0)d=1e-12;if(d<0)c++}return c};
+ for(let k=0;k<n;k++){let a=lo,b=lo+60;for(let j=0;j<52;j++){const m=(a+b)/2;cnt(m)>k?b=m:a=m}out.push((a+b)/2)}
+ return out.map((E,k)=>{let v=Float64Array.from(X,(x,i)=>Math.exp(-x*x/40)*(1+.3*Math.sin(x*1.3+k))+1e-3*Math.sin(i));const c=new Float64Array(N);
+  for(let q=0;q<4;q++){let b=V[0]-2*o-E-1e-9;c[0]=o/b;v[0]/=b;for(let i=1;i<N;i++){b=V[i]-2*o-E-1e-9-o*c[i-1];c[i]=o/b;v[i]=(v[i]-o*v[i-1])/b}
+   for(let i=N-2;i>=0;i--)v[i]-=c[i]*v[i+1];const s=1/Math.sqrt(v.reduce((a,x)=>a+x*x,0)*dx);v=v.map(x=>x*s)}
+  let f=0;while(Math.abs(v[f])<.02&&f<N-1)f++;if(v[f]<0)v=v.map(x=>-x);return{E,v}})}
+const packet=(x0,k,s)=>{for(let i=0;i<N;i++){const u=X[i]-x0,a=Math.exp(-u*u/(4*s*s));re[i]=a*Math.cos(k*u);im[i]=a*Math.sin(k*u)}norm()};
+const boxV=(i,a,b,v)=>v*Math.max(0,Math.min(X[i]+dx/2,b)-Math.max(X[i]-dx/2,a))/dx;
+
+/* ---------- Ayarlar ---------- */
+const P={E:['Enerji E',.3,4,.05],V0:['Engel yüksekliği V₀',0,4,.05],a:['Engel genişliği a',.2,6,.1],s:['Paket genişliği σ',1,6,.1],Vs:['Basamak yüksekliği V₀',-2,4,.05],w:['Açısal frekans ω',.15,.6,.01],x0:['Başlangıç konumu x₀',-12,12,.5],Vd:['Tümsek yüksekliği',.3,2.5,.05],b:['Kuyuların merkeze uzaklığı',1.5,5,.1],
+ lam:['Dalga boyu λ',7,14,.5],d:['Yarıklar arası uzaklık d',16,60,2],sw:['Yarık genişliği w',4,24,2]};
+const T1={tunel:['Tünelleme','Engeli aşacak enerjisi olmayan paketin bir kısmı yine de öbür tarafa geçer. Engeli inceltince geçen pay hızla büyür.',['E','V0','a','s']],
+ serbest:['Serbest paket','Hiçbir kuvvet yok, paket yine de yayılır. Dar başlatırsan momentum belirsizliği artar ve daha hızlı dağılır.',['E','s']],
+ basamak:['Basamak','Klasik bir parçacık E > V₀ iken hep geçerdi. Kuantum paketi bu durumda bile kısmen yansır; aşağı inen basamakta da.',['E','Vs','s']],
+ harmonik:['Harmonik osilatör','Yatay çizgiler izinli enerji düzeyleridir. Özdurumlarda |ψ|² yerinde durur, yalnızca renk (faz) döner.',['w','x0'],[['p','Salınan paket'],['0','Taban durum, n = 0'],['1','n = 1'],['2','n = 2'],['01','n = 0 ve 1 süperpozisyonu']]],
+ cift:['Çift kuyu','Sol kuyudaki parçacık tümseği tünelleyerek sağa, sonra yine sola geçer. İlk iki düzey birbirine yaklaştıkça bu gidip gelme yavaşlar.',['Vd','b'],[['p','Sol kuyuda'],['0','Taban durum, n = 0'],['1','n = 1'],['2','n = 2']]],
+ ciz:['Kendin çiz','Sahnenin üzerinde sürükleyerek kendi potansiyelini çiz. Hazır gelen iki ince engel, belirli enerjileri daha kolay geçirir.',['E','s']]};
+const T2={cift2:['Çift yarık','İki yarıktan geçen dalgalar kendileriyle girişir. Ekranda aydınlık ve karanlık saçaklar oluşur.',['lam','d','sw']],
+ tek2:['Tek yarık','Tek yarıkta girişim yoktur, yalnızca kırınım vardır. Yarık daraldıkça dalga daha geniş yayılır.',['lam','sw']],
+ hangi2:['Hangi yarık ölçülürse','Parçacığın hangi yarıktan geçtiği kaydedilirse genlikler değil olasılıklar toplanır ve saçaklar silinir.',['lam','d','sw']]};
+const DEF={tunel:{E:1.1,V0:1.5,a:1.5,s:3.5},serbest:{E:.8,s:1.6},basamak:{E:1.5,Vs:1.1,s:3},harmonik:{w:.3,x0:-9,st:'p'},cift:{Vd:.9,b:2,st:'p'},ciz:{E:1,s:4},cift2:{lam:9,d:44,sw:8},tek2:{lam:9,sw:10},hangi2:{lam:9,d:44,sw:8}};
+let S={tab:1,s1:'tunel',s2:'cift2',p:DEF,view:'d',speed:1,dv:null},play=true;
+const sc=()=>S.tab==1?S.s1:S.s2,par=()=>S.p[sc()];
+const defDraw=()=>Array.from(X,(_,i)=>+(boxV(i,-3,-2.2,2.4)+boxV(i,2.2,3,2.4)).toFixed(3));
+const wells=()=>S.s1=='harmonik'||S.s1=='cift',half=()=>wells()?(S.s1=='cift'?Math.max(5,S.p.cift.b*2.6):18):27;
+function init1(){const c=S.s1,p=S.p[c];if(c=='ciz'&&!S.dv)S.dv=defDraw();
+ for(let i=0;i<N;i++){const x=X[i];V[i]=Math.min(40,c=='tunel'?boxV(i,-p.a/2,p.a/2,p.V0):c=='basamak'?(x>0?p.Vs:x==0?p.Vs/2:0):c=='harmonik'?p.w*p.w*x*x/2:c=='cift'?p.Vd*((x/p.b)**2-1)**2:c=='ciz'?S.dv[i]:0)}
+ phaseV();absL=absR=t1=0;measured=false;flash=null;levels=[];
+ if(wells()){levels=eigen(8);const f=k=>levels[k].v;
+  if(p.st=='p'&&c=='harmonik')packet(p.x0,0,Math.sqrt(1/(2*p.w)));
+  else{im.fill(0);for(let i=0;i<N;i++)re[i]=p.st=='p'?f(0)[i]+f(1)[i]:p.st=='01'?f(0)[i]+f(1)[i]:f(+p.st)[i];norm()}}
+ else packet(c=='serbest'?-14:-Math.min(18,8+3*p.s),Math.sqrt(2*p.E),p.s);
+ rho0=0;for(let i=0;i<N;i++)rho0=Math.max(rho0,re[i]*re[i]+im[i]*im[i]);yS=rho0*1.3;
+ obs();theory()}
+let O={};
+function obs(){fr.set(re);fi.set(im);fft(fr,fi);let n=0,x=0,xx=0,pl=0,pm=0,ev=0,q=0,k=0,kk=0;const e=S.s1=='tunel'?S.p.tunel.a/2:0;
+ for(let i=0;i<N;i++){const r=(re[i]*re[i]+im[i]*im[i])*dx,m=fr[i]*fr[i]+fi[i]*fi[i];n+=r;x+=r*X[i];xx+=r*X[i]**2;ev+=r*V[i];if(X[i]<-e)pl+=r;else if(!e&&i==N/2)pl+=r/2;else if(X[i]<=e&&e)pm+=r;q+=m;k+=m*K[i];kk+=m*K[i]**2}
+ x/=n;k/=q;O={n,x,k,E:kk/q/2+ev/n,dx:Math.sqrt(xx/n-x*x),dk:Math.sqrt(kk/q-k*k),L:pl+absL,M:pm,R:n-pl-pm+absR,q}}
+let Tth=null;
+function theory(){Tth=null;const c=S.s1,p=S.p[c];if(c!='tunel'&&c!='basamak')return;let s=0,w=0;
+ for(let i=0;i<N;i++)if(K[i]>0){const k=K[i],E=k*k/2,m=fr[i]*fr[i]+fi[i]*fi[i];let T;
+  if(c=='tunel'){const v=p.V0,d=E-v,u=Math.sqrt(2*Math.abs(d))*p.a,g2=d>0?Math.sin(u)**2:Math.sinh(u)**2;T=Math.abs(d)<1e-9?1/(1+v*p.a*p.a/2):1/(1+v*v*g2/(4*E*Math.abs(d)))}
+  else{const d=E-p.Vs,z=d>0?Math.sqrt(2*d):0;T=4*k*z/(k+z)**2}s+=m*T;w+=m}
+ Tth=s/w}
+function measure(){const n=O.n;let u=Math.random()*n/dx,i=0;for(;i<N-1;i++){u-=re[i]*re[i]+im[i]*im[i];if(u<=0)break}
+ const sg=.6,xm=X[i]+sg*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+ for(let j=0;j<N;j++){const a=Math.exp(-((X[j]-xm)**2)/(4*sg*sg));re[j]*=a;im[j]*=a}norm();absL=absR=0;measured=true;flash={x:xm,t:performance.now()};obs();draw();read()}
+
+/* ---------- İki boyut: Visscher sonlu farkları ---------- */
+const NX=330,NY=256,PAD=24,PY=40,WX=112,SX=NX-PAD-4,VW=SX-PAD,VH=NY-2*PY,D2=.4,CAP=6000;
+let W2=[],mask2=[],det=new Float64Array(NY),hits=[],n2=0,end2=0,carry=0,runs=0;
+const img=document.createElement('canvas');img.width=VW;img.height=VH;const ig=img.getContext('2d'),id=ig.createImageData(VW,VH);
+function mk(open){const m=new Float32Array(NX*NY);for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const e=Math.max(0,PAD-x,x-(NX-1-PAD))/PAD,f=Math.max(0,PY-y,y-(NY-1-PY))/PY;let v=Math.exp(-.13*e*e-.06*f*f);if(x>=WX&&x<WX+4&&!open.some(c=>Math.abs(y+.5-c)<S.p[S.s2].sw/2))v=0;m[y*NX+x]=v}return m}
+const slits=()=>{const p=S.p[S.s2],c=NY/2;return S.s2=='tek2'?[c]:[c-p.d/2,c+p.d/2]};
+function launch(){const k=TAU/S.p[S.s2].lam,E=2/D2*Math.asin(D2/2*(1-Math.cos(k)));W2=mask2.map(m=>{const R=new Float32Array(NX*NY),I=new Float32Array(NX*NY);
+  for(let y=1;y<NY-1;y++)for(let x=1;x<WX;x++){const i=y*NX+x,a=Math.exp(-((x-62)**2)/(4*13*13)-((y+.5-NY/2)**2)/(4*30*30))*m[i];R[i]=a*Math.cos(k*x);I[i]=a*Math.sin(k*x-E*D2/2)}return{R,I,m}});
+ n2=0;end2=(SX-62+75)/(Math.sin(k)*D2)}
+function init2(){const p=S.p[S.s2],s=slits();if(p.d&&p.sw>p.d-4)p.sw=p.d-4;mask2=S.s2=='hangi2'?s.map(c=>mk([c])):[mk(s)];det.fill(0);hits=[];carry=0;runs=0;launch()}
+function step2(){for(const{R,I,m}of W2){
+  for(let y=1;y<NY-1;y++)for(let i=y*NX+1,e=i+NX-2;i<e;i++)R[i]=(R[i]+D2*(2*I[i]-.5*(I[i-1]+I[i+1]+I[i-NX]+I[i+NX])))*m[i];
+  for(let y=1;y<NY-1;y++)for(let i=y*NX+1,e=i+NX-2;i<e;i++)I[i]=(I[i]-D2*(2*R[i]-.5*(R[i-1]+R[i+1]+R[i-NX]+R[i+NX])))*m[i]}
+ let f=0;const c=step2.c;for(let y=PY;y<NY-PY;y++){let r=0;for(const{R,I}of W2){const i=y*NX+SX-1;r+=R[i]*R[i]+I[i]*I[i]}c[y]=r;f+=r;det[y]+=r}
+ if(hits.length<CAP)carry+=f*.55;while(carry>1){carry--;let u=Math.random()*f,y=PY;for(;y<NY-PY-1;y++){u-=c[y];if(u<=0)break}hits.push([(y-PY+Math.random())/VH,Math.random()])}
+ if(++n2>end2){runs++;if(hits.length<CAP)launch();else setPlay(false)}}
+step2.c=new Float64Array(NY);
+
+/* ---------- Çizim ---------- */
+let W=0,H=0,gR=2e-3;
+function size(){const b=cv.clientWidth,r=Math.min(2,devicePixelRatio||1);W=b;const h=Math.min(540,Math.max(290,innerHeight*.5));H=Math.round(S.tab==1?h:Math.min(h,b*.76*VH/VW));cv.style.height=H+'px';cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);
+ const m=$('mom');m.style.height='120px';m.width=m.clientWidth*r;m.height=120*r;m.getContext('2d').setTransform(r,0,0,r,0,0)}
+const F='Jost,"Century Gothic",sans-serif';
+const text=(c,s,x,y,col,al='left',z=14)=>{c.font=`${z}px ${F}`;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)};
+function geo(){const h=half(),c=S.s1,p=S.p[c],b=H*(c=='ciz'?.74:p.Vs<0?.62:.89),em=c=='harmonik'?6.2:c=='cift'?Math.max(2.2,p.Vd*1.5):c=='ciz'?4.4:Math.max(2.2,p.E*1.3,(p.V0||p.Vs||0)*1.25,-1.9*(p.Vs||0));return{h,b,px:x=>(x+h)/(2*h)*W,py:e=>b-e/em*(b-26),em}}
+function draw1(){const{h,b,px,py,em}=geo();g.fillStyle='#16131a';g.fillRect(0,0,W,H);
+ g.beginPath();g.moveTo(0,H);for(let i=0;i<N;i++)if(Math.abs(X[i])<=h+dx)g.lineTo(px(X[i]),Math.max(-5,py(V[i])));g.lineTo(W,H);g.closePath();g.fillStyle='#322c3b';g.fill();g.strokeStyle='#a99db5';g.lineWidth=1.5;g.stroke();
+ g.lineWidth=1;for(const l of levels)if(l.E<em){g.strokeStyle='#6d6279';g.beginPath();let on=false;for(let i=0;i<N;i+=2)if(V[i]<l.E){const X1=px(X[i]);on?g.lineTo(X1,py(l.E)):g.moveTo(X1,py(l.E));on=true}else on=false;g.stroke()}
+ let mx=0;for(let i=0;i<N;i++)mx=Math.max(mx,re[i]*re[i]+im[i]*im[i]);yS+=(Math.max(rho0*1.3,mx*1.08)-yS)*(mx>yS?1:.04);
+ const at=(a,x)=>{const u=(x+L/2)/dx,i=Math.min(N-2,u|0);return a[i]+(a[i+1]-a[i])*(u-i)},A=b-30;
+ if(S.view=='d'){for(let x=0;x<W;x++){const u=(x/W*2-1)*h,r=at(re,u),q=at(im,u),d=(r*r+q*q)/yS*A;if(d>.25){g.fillStyle=CSS[ph(r,q)];g.fillRect(x,b-d,1.05,d)}}
+  g.beginPath();for(let x=0;x<=W;x+=1){const u=(x/W*2-1)*h,r=at(re,u),q=at(im,u);g.lineTo(x,b-(r*r+q*q)/yS*A)}g.strokeStyle='#fff';g.lineWidth=1.6;g.stroke()}
+ else{const c=b*.55,z=c*.8/Math.sqrt(yS);[[im,'#6fc3e0'],[re,'#ff7a66']].forEach(([a,col])=>{g.beginPath();for(let x=0;x<=W;x++)g.lineTo(x,c-at(a,(x/W*2-1)*h)*z);g.strokeStyle=col;g.lineWidth=2;g.stroke()});text(g,'Re ψ',W-12,22,'#ff7a66','right',16);text(g,'Im ψ',W-62,22,'#6fc3e0','right',16)}
+ g.strokeStyle='#cfc4d8';g.lineWidth=1;g.beginPath();g.moveTo(0,b);g.lineTo(W,b);g.stroke();
+ const y=py(O.E);if(y>8){g.setLineDash([7,6]);g.strokeStyle='#ff8d7b';g.lineWidth=1.5;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.setLineDash([]);text(g,'⟨E⟩ = '+nf(O.E),10,y-7,'#ffab9d','left',15)}
+ const st=h>20?10:h>10?5:3;for(let x=-Math.floor(h/st)*st;x<h;x+=st){const q=px(x);if(q>14&&q<W-14)text(g,nf(x,0),q,H-10,'#d5cbdd','center')}
+ if(S.s1=='ciz'&&!drawn)text(g,'Çizmek için sürükle',W/2,24,'#fff','center',17);
+ if(flash){const k=1-(performance.now()-flash.t)/2600;if(k>0){g.globalAlpha=k;const q=px(flash.x);g.fillStyle='#fff';g.fillRect(q-1,30,2,b-30);text(g,'Ölçüldü: x = '+nf(flash.x,1),Math.min(W-80,Math.max(80,q)),22,'#fff','center',17);g.globalAlpha=1}else flash=null}
+ drawMom()}
+function drawMom(){const m=$('mom'),c=m.getContext('2d'),w=m.clientWidth,cs=getComputedStyle(document.body),ink=cs.color,mut=getComputedStyle($('note')).color;c.clearRect(0,0,w,120);let mx=0;const f=j=>fr[(j+N)%N]**2+fi[(j+N)%N]**2,n=Math.ceil(4.2*L/TAU);for(let j=-n;j<=n;j++)mx=Math.max(mx,f(j));
+ const q=k=>w/2+k/4*(w/2);c.beginPath();c.moveTo(0,94);for(let j=-n;j<=n;j++)c.lineTo(q(j*TAU/L),94-f(j)/mx*70);c.lineTo(w,94);c.fillStyle='#3f8fb0';c.fill();c.fillStyle=mut;c.fillRect(0,94,w,1);
+ for(let k=-3;k<4;k++)text(c,nf(k,0),q(k),112,mut,'center');text(c,'Momentum dağılımı |φ(p)|²',0,14,ink,'left',15)}
+function draw2(){const s=H/VH,fw=VW*s;g.fillStyle='#16131a';g.fillRect(0,0,W,H);const d=id.data,A=W2[0],B=W2[1];let gr=2e-3;for(let y=PY;y<NY-PY;y+=2)for(let i=y*NX+WX+16;i<y*NX+SX;i+=2){let p=A.R[i]**2+A.I[i]**2;if(B)p+=B.R[i]**2+B.I[i]**2;if(p>gr)gr=p}gR+=(gr-gR)*(gr>gR?.5:.06);
+ for(let y=0;y<VH;y++)for(let x=0;x<VW;x++){const i=(y+PY)*NX+x+PAD,o=4*(y*VW+x);let r=A.R[i],q=A.I[i],p=r*r+q*q;
+  if(B){const u=B.R[i],v=B.I[i],z=u*u+v*v;if(z>p){r=u;q=v}p=x+PAD<WX?(p+z)/2:p+z}
+  if(A.m[i]===0&&(!B||B.m[i]===0)){d[o]=205;d[o+1]=194;d[o+2]=214}
+  else{const a=Math.min(1,x+PAD<WX?Math.pow(p*1.1,.38):Math.pow(p/gR,.42)),c=3*ph(r,q);d[o]=22+(LUT[c]-22)*a;d[o+1]=19+(LUT[c+1]-19)*a;d[o+2]=26+(LUT[c+2]-26)*a}d[o+3]=255}
+ ig.putImageData(id,0,0);g.imageSmoothingQuality='high';g.drawImage(img,0,0,fw,H);
+ const rw=W-fw-8,pw=Math.min(rw,rw>200?rw*.45:rw),x0=fw+8;g.fillStyle='#0a080c';g.fillRect(x0,0,pw,H);g.fillStyle='#fff';const z=W<600?1.2:1.7;for(const[y,x]of hits)g.fillRect(x0+x*(pw-z),y*H,z,z);
+ let mx=0;for(let y=PY;y<NY-PY;y++)mx=Math.max(mx,det[y]);
+ const cx=rw>200?x0+pw+14:x0,cw=rw>200?rw-pw-20:rw*.9;if(mx>.05){g.beginPath();for(let y=0;y<VH;y++)g.lineTo(cx+det[y+PY]/mx*cw,(y+.5)*s);g.strokeStyle='#ff6a55';g.lineWidth=2.5;g.stroke()}
+ if(rw>200){text(g,'Biriken olasılık',W-8,20,'#ffab9d','right',15);
+  if(S.s2=='cift2'){const dy=fringe();for(let n=-4;n<5;n++){const y=H/2+n*dy*s;if(isFinite(dy)&&y>0&&y<H){g.fillStyle='#8d8199';g.fillRect(cx-9,y-.5,7,1.5)}}}}}
+const dist=()=>SX-1-(WX+4),fringe=()=>{const p=S.p.cift2,q=p.lam/p.d;return dist()*q/Math.sqrt(1-q*q)};
+const seen=()=>{const c=NY/2;let mx=0;for(const v of det)mx=Math.max(mx,v);if(!runs)return 0;for(let y=c+6;y<NY-PY-2;y++)if(det[y]>.15*mx&&det[y]>det[y-1]&&det[y]>=det[y+1])return y+.5-c;return 0};
+const draw=()=>S.tab==1?draw1():draw2();
+const set=(i,v)=>{if($(i).textContent!==v)$(i).textContent=v};
+function read(){if(S.tab==1){const n=O.L+O.M+O.R;$('pL').style.width=100*O.L/n+'%';$('pM').style.width=100*O.M/n+'%';$('pR').style.width=100*O.R/n+'%';set('tL',pc(O.L));set('tM',pc(O.M));set('tR',pc(O.R));
+  $('wM').hidden=S.s1!='tunel';$('theo').hidden=Tth==null||measured;if(Tth!=null)set('theo',`Çarpışma bitince sağda beklenen analitik değer: ${pc(Tth)}`);
+  set('oT',nf(t1,1));set('oE',nf(O.E));set('oU',nf(O.dx*O.dk));set('oN',nf(n,4))}
+ else{set('oH',nf(hits.length,0));$('lF').parentNode.hidden=$('oM').parentNode.hidden=S.s2!='cift2';set('oM',seen()?nf(seen(),0)+' birim':'…');set('oF',nf(fringe(),0)+' birim');set('oS',nf(dist(),0)+' birim')}}
+
+/* ---------- Arayüz ---------- */
+function setPlay(v){play=v;$('play').textContent=v?'Durdur':'Oynat'}
+const restart=()=>{S.tab==1?init1():init2();draw();read()};
+function ui(){$('tabs').innerHTML=[[1,'Tek boyut'],[2,'Çift yarık deneyi']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${S.tab==k}">${n}</button>`).join('');
+ const T=S.tab==1?T1:T2,c=T[sc()],p=par();$('chips').innerHTML=Object.entries(T).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==sc()}">${v[0]}</button>`).join('');
+ set('sTitle',c[0]);set('note',c[1]);
+ $('ctl').innerHTML=(c[3]?`<div class="f"><label for="st">Başlangıç durumu</label><select id="st">${c[3].map(([k,n])=>`<option value="${k}"${p.st==k?' selected':''}>${n}</option>`).join('')}</select></div>`:'')+c[2].map(k=>{const[n,a,b,s]=P[k];return`<div class="f"><label for="c-${k}">${n}</label><output id="o-${k}">${nf(p[k],s<.1?2:s<1?1:0)}</output><input type="range" id="c-${k}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${p[k]}"></div>`}).join('');
+ $('meas').hidden=$('view').hidden=S.tab!=1;$('clear').hidden=sc()!='ciz';$('r1').hidden=S.tab!=1;$('r2').hidden=S.tab!=2;$('view').value=S.view;$('speed').value=S.speed;cv.classList.toggle('draw',sc()=='ciz');
+ set('note2',S.s2=='cift2'?'Her nokta ayrı bir elektronun tek isabetidir. Tek tek rastgele düşerler, binlercesi bir araya gelince saçaklar belirir.':S.s2=='tek2'?'Noktalar ortada tek bir geniş tepe oluşturur. Yarığı daraltıp genişleterek tepenin değişimini izle.':'İki yarığın desenleri ayrı ayrı toplanır. Aynı yarıklar, aynı elektronlar, ama saçak yok.');size()}
+const go=()=>{ui();restart();setPlay(true)};
+$('tabs').onclick=e=>{const k=e.target.dataset.k;if(k){S.tab=+k;go();history.replaceState(null,'',k==2?'#cift-yarik':'#tek-boyut')}};
+$('chips').onclick=e=>{const k=e.target.dataset.k;if(k){S[S.tab==1?'s1':'s2']=k;go();$('chips').querySelector('[aria-pressed=true]').focus()}};
+$('ctl').oninput=e=>{const k=e.target.dataset.k,p=par();if(k){p[k]=+e.target.value;restart();for(const j of['sw',k])if($('c-'+j)){$('c-'+j).value=p[j];set('o-'+j,nf(p[j],P[j][3]<.1?2:P[j][3]<1?1:0))}}else{p.st=e.target.value;restart()}if(!play&&S.tab==2)setPlay(true)};
+$('play').onclick=()=>{if(!play&&S.tab==2&&hits.length>=CAP)init2();setPlay(!play)};
+$('reset').onclick=()=>{restart();setPlay(true)};$('meas').onclick=measure;
+$('clear').onclick=()=>{S.dv=Array(N).fill(0);drawn=false;restart()};
+$('view').onchange=e=>{S.view=e.target.value;draw()};$('speed').oninput=e=>S.speed=+e.target.value;
+let drawn=false,last=null;
+const pen=e=>{const{h,b,em}=geo(),r=cv.getBoundingClientRect(),x=((e.clientX-r.left)/W*2-1)*h,v=Math.max(-1.2,Math.min(em,(b-(e.clientY-r.top))/(b-26)*em)),q=last||[x,v],a=Math.min(x,q[0]),z=Math.max(x,q[0]);
+ for(let i=0;i<N;i++)if(X[i]>=a-dx/2&&X[i]<=z+dx/2){const u=z-a<dx?1:(X[i]-q[0])/(x-q[0]);S.dv[i]=+(q[1]+(v-q[1])*Math.min(1,Math.max(0,u))).toFixed(3)}last=[x,v];V.set(S.dv);phaseV();obs();draw()};
+cv.onpointerdown=e=>{if(sc()!='ciz')return;cv.setPointerCapture(e.pointerId);drawn=true;last=null;pen(e)};
+cv.onpointermove=e=>{if(last)pen(e)};cv.onpointerup=cv.onpointercancel=()=>{if(last){last=null;restart()}};
+let pt=0,acc=0,fc=0;
+function frame(now){const ms=Math.min(50,now-pt);pt=now;if(play&&!last){acc+=ms/1000*S.speed*(S.tab==1?(wells()?5:4)/DT:300);let n=Math.min(acc|0,S.tab==1?60:24);acc=Math.min(acc-n,1);
+  if(S.tab==1){while(n--)step1();obs();if(!wells()&&O.n<.004)init1()}else while(n--&&play)step2();draw();if(++fc%6==0)read()}
+ else if(flash)draw();requestAnimationFrame(frame)}
+const ro=new ResizeObserver(()=>{if(cv.clientWidth!==W){size();draw()}});
+function boot(d){if(d?.S){S={...S,...d.S,p:{...DEF,...d.S.p}}}else if(location.hash=='#cift-yarik')S.tab=2;ui();restart();ro.observe(cv);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(let i=0;i<(S.tab==1?900:500);i++)S.tab==1?step1():step2();if(S.tab==1)obs();draw();read();setPlay(false)}
+ document.fonts?.ready.then(draw);requestAnimationFrame(t=>{pt=t;frame(t)})}
+addEventListener('hashchange',()=>{const k=location.hash=='#cift-yarik'?2:location.hash=='#tek-boyut'?1:0;if(k&&k!=S.tab){S.tab=k;go()}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
