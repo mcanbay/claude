@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from matplotlib.backends.backend_pdf import PdfPages
 from PIL import Image
 from cizim import *
+from cizim import _a
 ONB=os.environ.get('KARO_ONBELLEK','.onbellek'); os.makedirs(ONB,exist_ok=True)
 KN={'cad':'Odunluk Caddesi','yan':'Yan yol','arka':'Arka yol','kom':'Komşu'}
 KD={'8':'8 daireli kat','10':'10 daireli kat'}
@@ -22,51 +23,63 @@ def saha(ax,yazi=True,sade=False):
     cokgen(ax,YCK.intersection(W),.2,fc=C['kal'],ec='none')
     for g in (YS.intersection(yon_serit(11,2,-200,5)),YN.intersection(kes),YC): cokgen(ax,g.intersection(W),.3,fc=C['yol'],ec='#c4c8cc',lw=.4)
     if yazi:
-        a=TH+90
-        for v in (-22,14): yaz(ax,*uv(47,v),'ODUNLUK CADDESİ',8,rotation=a,color=GRI,weight='medium')
+        a=THC+90
+        for v in (-22,14): yaz(ax,*uvc(47,v),'ODUNLUK CADDESİ',8,rotation=a,color=GRI,weight='medium')
         e=lambda i,j,k,s:(lambda p,q:(p[0]+(q[0]-p[0])*s+(q[1]-p[1])/math.dist(p,q)*k,p[1]+(q[1]-p[1])*s-(q[0]-p[0])/math.dist(p,q)*k))(Q[i],Q[j])
         yaz(ax,*e(8,11,4.3,.42),'YAN YOL',7.5,rotation=math.degrees(math.atan2(Q[11][1]-Q[8][1],Q[11][0]-Q[8][0])),color=GRI,weight='medium')
         yaz(ax,*e(5,6,5.7,.5),'ARKA YOL',7,rotation=math.degrees(math.atan2(Q[5][1]-Q[6][1],Q[5][0]-Q[6][0])),color=GRI,weight='medium')
         for p,r in (((0,38),20),((-32,-14),-58)): yaz(ax,*p,'Komşu parsel',6.5,color='#a3a9ae',rotation=r)
     return W
+def on_alan(z):
+    """sert zemin, yeşil ada, açık otopark"""
+    X,v0=z['X'],z['v0']; Z=zemin(z)[0].union(z['T']); yk=LineString([Q[8],Q[9],Q[10],Q[11]]).buffer(5.06)
+    if z['avlu'] is not None:
+        ic=z['avlu'].buffer(-4.6,join_style=2).buffer(.6); ic=ic.difference(kutu(X,z['v0']+L/2-1.6,60,z['v0']+L/2+1.6))
+        on=unary_union([z['avlu'],PARSEL.intersection(LineString([Q[i%13] for i in range(11,16)]).buffer(10.2)),kutu(X,-60,60,60).intersection(PARSEL).difference(Y3)])
+        k=irot(kutu(X,-60,60,60).intersection(PARSEL)); on=kutu(X,-60,60,60).intersection(PARSEL)
+        ys=[ic] if ic.geom_type=='Polygon' else list(ic.geoms); ck=serit(KUZ,-60,-17.6,40,uv(X,v_hat(KUZ,X))).intersection(PARSEL.buffer(-1)).intersection(kutu(X,z['v0']+L/2+4.5,60,60)); 
+        ck=ck.difference(LineString([Q[i%13] for i in range(11,16)]).buffer(7)).difference(Z.buffer(1.5)); ys=[g for g in ys if g.area>20]+[g for g in (ck.geoms if hasattr(ck,'geoms') else [ck]) if g.area>20]
+        ac=[g.buffer(-1.6).buffer(1.6) for g in ys]; ys=[h for g in ac for h in (g.geoms if hasattr(g,'geoms') else [g]) if h.area>18]
+        return on.union(PARSEL.intersection(yk)).difference(Z),ys,[],None
+    yer,yol=acik_oto(z); on=kutu(X,-60,60,60).intersection(PARSEL)
+    oto=unary_union(yer+[yol]); T=GUN+D
+    cim=kutu(X+7,T+6,60,60).intersection(PARSEL).difference(oto.buffer(1.2,join_style=2)).difference(LineString([Q[i%13] for i in range(11,16)]).buffer(4.5)).difference(kutu(X,v0+L/2-1.6,60,v0+L/2+1.6))
+    # otoparkın güneyinde kalan parça
+    ys=[g for g in (cim.geoms if hasattr(cim,'geoms') else [cim]) if g.area>14 and irot(g).centroid.y<irot(yol).centroid.y]
+    return on.union(PARSEL.intersection(yk)).difference(Z),ys,yer,yol
 def bahce(z,ax,detay=True):
-    Z,_=zemin(z); ram=unary_union([RS,RE]); bos=PARSEL.difference(unary_union([Z,ram]))
-    cokgen(ax,PARSEL,1,fc=C['yesil'],ec='none')
-    sert=unary_union([kutu(z['X'] if z['avlu'] is not None else U,-60,60,60).intersection(PARSEL), PARSEL.intersection(LineString([Q[8],Q[9],Q[10],Q[11]]).buffer(5.06)),z['T']]).difference(Z)
+    Z,_=zemin(z); ram=unary_union([RS,RE]); X,v0=z['X'],z['v0']; W0=X-DER
+    cokgen(ax,PARSEL,1,fc=C['yesil'],ec='none'); sert,ys,yer,oyol=on_alan(z); z['yer']=yer
     cokgen(ax,sert,1.1,fc=C['kal'],ec='#d8d2c4',lw=.3)
-    X,v0=z['X'],z['v0']; c=v0+L/2; W0=X-DER
-    # bahçe yolu: blok arkası boyunca + arka yola ve yan yola bağlantı
-    yol=[kutu(W0-3.2,v0+2 if z['mod']=='8' else -17,W0-1.2,v0+L-2 if z['mod']=='8' else 12)]
-    p1=uv(W0-2.2,c+6); q=RF(-1,12.0); q1=RF(20,12.0)
-    yol.append(LineString([q,q1,p1]).buffer(1.0,join_style=1,cap_style=2))
-    yol.append(kutu(W0-3.2,c-1.5,W0,c+1.5))
-    yol=unary_union(yol).intersection(PARSEL).difference(unary_union([Z,ram.buffer(.3)])); cokgen(ax,yol,1.2,fc='#efe9dc',ec='#d8d2c4',lw=.3)
-    oy=Point(uv(*((W0-12.5,12.5) if z['mod']=='8' else (W0-7.6,-11.5)))).buffer(4.3 if z['mod']=='8' else 3.3)
-    oy=oy.difference(yol.buffer(.4)); cokgen(ax,oy,1.3,fc='#ecd9b0',ec='#cdb57f',lw=.4)
+    if z['avlu'] is not None: cokgen(ax,z['avlu'],1.4,fc=C['avlu'],ec='#d4bb8d',lw=.4)
+    if oyol is not None:
+        cokgen(ax,oyol,1.45,fc='#dfe2e4',ec='none')
+        for g in yer: cokgen(ax,g,1.46,fc='#fbfbfa',ec='#8a9299',lw=.45)
+    for g in ys: cokgen(ax,g,1.5,fc=C['yesil'],ec='#b8c7a2',lw=.4)
+    # arka yoldan yan yola, bloğun arkasından geçen servis ve yangın yolu
+    yol=unary_union([kutu(W0-3.4,-60,W0-1.6,60),kutu(W0-3.4,v0+L/2-1.5,W0,v0+L/2+1.5)]).intersection(PARSEL).difference(unary_union([Z,ram.buffer(.3)]))
+    cokgen(ax,yol,1.6,fc='#efe9dc',ec='#d8d2c4',lw=.3)
+    if z['avlu'] is None:
+        g=max(ys,key=lambda q:q.area); c=g.centroid; oy=Point(c.x,c.y).buffer(3.6)
+    else: oy=Point(uv(W0+2.6,RV1+13.5)).buffer(2.9)
+    cokgen(ax,oy,1.7,fc='#ecd9b0',ec='#cdb57f',lw=.4)
     if detay: yaz(ax,oy.centroid.x,oy.centroid.y,'Çocuk\noyun',6)
-    if z['avlu'] is not None:
-        cokgen(ax,z['avlu'],1.4,fc=C['avlu'],ec='#d4bb8d',lw=.4)
-        ic=z['avlu'].buffer(-5.2,join_style=2)
-        if not ic.is_empty: cokgen(ax,ic.buffer(.8),1.5,fc=C['yesil'],ec='#b8c7a2',lw=.4)
-    cokgen(ax,RS,1.6,fc='#cfd3d6',ec=INK,lw=.4); cokgen(ax,RE,1.6,fc=C['ram'],ec=INK,lw=.6)
-    # ağaçlar
-    uygun=PARSEL.buffer(-1.6).difference(unary_union([Z.buffer(1.9),ram.buffer(1.7),yol.buffer(1.2),oy.buffer(1.7),z['T'].buffer(2.6),kutu(W0-6.2,v0-.5,W0,v0+L+.5)]))
-    sok=sert.buffer(-1.5)
-    n=0; A=[]
-    for i in range(-10,11):
-        for j in range(-10,11):
-            p=Point(i*4.4+(j%2)*2.2,j*4.1)
-            if uygun.contains(p) and not sert.buffer(.8).contains(p): A.append((p.x,p.y))
-    for v in range(-10,36,7):          # cadde boyunca sıra ağaç
-        p=Point(uv(31.2,v)); 
-        if PARSEL.buffer(-1.8).contains(p): A.append((p.x,p.y))
-    if z['avlu'] is not None:
-        ic=z['avlu'].buffer(-5.2,join_style=2); 
-        c0=ic.centroid
-        for d in (-4.5,0,4.5):
-            A.append((c0.x+d*.3,c0.y+d))
+    cokgen(ax,RS,1.6,fc='#cfd3d6',ec=INK,lw=.4); cokgen(ax,RE.difference(z['T']),1.6,fc=C['ram'],ec=INK,lw=.6)
+    A=[]; el=lambda p,r:all(math.dist(p,q)>r for q in A)
+    uyg=PARSEL.buffer(-1.6).difference(unary_union([Z.buffer(2.4),z['T'].buffer(3.4),ram.buffer(1.8),yol.buffer(1.5),oy.buffer(1.9)]+[sert.buffer(.8)]))
+    uy2=unary_union([g.buffer(-1.1) for g in ys]).difference(oy.buffer(1.8))
+    if z['avlu'] is None: uy2=uy2.difference(unary_union(yer+[oyol]).buffer(.6))
+    for i in range(-14,15):
+        for j in range(-14,15):
+            q=uv(i*4.2+(j%2)*2.1,j*3.9)
+            if (uyg.contains(Point(q)) or uy2.contains(Point(q))) and el(q,3.7): A.append(q)
+    for v in range(-10,38,6):          # cadde boyunca sıra ağaç
+        q=uvc(32.2,v)
+        if PARSEL.buffer(-1.7).contains(Point(q)) and el(q,3.7) and (oyol is None or oyol.buffer(1.6).disjoint(Point(q))): A.append(q)
+    for v in np.arange(v0+1,v0+L,5.0):       # arka sınır boyunca perde ağaç
+        pass
     z['agac']=A
-    for p in A: agac(ax,*p,r=1.7)
+    for q in A: agac(ax,*q,r=1.7)
     return Z
 
 # ------------------------------------------------------------------ 02 parsel
@@ -96,14 +109,14 @@ def p_parsel():
     ken=[(11,2,'cad'),(2,4,'kom'),(4,5,'kom'),(5,6,'arka'),(6,8,'kom'),(8,11,'yan')]
     for a,b,t in ken:
         l=sum(math.dist(Q[i%13],Q[(i+1)%13]) for i in range(a,b if b>a else b+13)); olcu(ax,Q[a],Q[b],-3.2 if t!='cad' else -2.6,f'{KN[t]}  {tr(l,1)} m',7.5,C['par'])
-    for p,t in ((uv(29.3,-3),'10 m'),(uv(29.3,20),'10 m')): yaz(ax,*p,t,8,weight='bold',color=C['cek'])
+    for p,t in ((uvc(29.3,-3),'10 m'),(uvc(29.3,20),'10 m')): yaz(ax,*p,t,8,weight='bold',color=C['cek'])
     m=lambda a,b,k,f=.5:(Q[a][0]+(Q[b][0]-Q[a][0])*f-(Q[b][1]-Q[a][1])/math.dist(Q[a],Q[b])*k,Q[a][1]+(Q[b][1]-Q[a][1])*f+(Q[b][0]-Q[a][0])/math.dist(Q[a],Q[b])*k)
     for a,b,k,t in ((8,10,2.5,'5 m'),(5,6,2.5,'5 m'),(6,8,1.5,'3 m'),(2,4,1.5,'3 m')): yaz(ax,*m(a,b,k),t,8,weight='bold',color=C['cek'])
     for i,p in enumerate(Q):
         if i in(0,1,3,9,10,12): continue
         ax.plot(*p,'o',ms=4,mfc='w',mec=C['par'],zorder=9)
     yaz(ax,-2,4,f'Yapılaşabilir alan\n{tr(Y3.area,0)} m²',12,weight='bold'); yaz(ax,-2,-3,f'9. katta (komşu 5,50 m): {tr(Y55.area,0)} m²',8)
-    yaz(ax,*uv(41.5,-4),'ODUNLUK CADDESİ',9,rotation=TH+90,weight='bold'); 
+    yaz(ax,*uvc(41.5,-4),'ODUNLUK CADDESİ',9,rotation=THC+90,weight='bold'); 
     yaz(ax,x1-1,y0+1,'Uydu: Esri World Imagery, Maxar',5.5,ha='right',va='bottom',bbox=dict(fc='w',ec='none',alpha=.7,pad=1))
     s.kuzey(30,265); s.olcekcubuk(20,16,300)
     s.baslik('Parsel'); 
@@ -112,14 +125,14 @@ def p_parsel():
     s.satir('Ön, Odunluk Caddesi','10 m'); s.satir('Yan yol ve arka yol','5 m'); s.satir('Komşu, zemin–4. kat','3 m'); s.satir('Komşu, 9. kat (kat başı +0,50)','5,50 m')
     s.bosluk(); s.baslik('Okuma')
     s.notlar(['Parselin üç yola cephesi var: doğuda Odunluk Caddesi, güneydoğuda yan yol, kuzeybatıda kısa kenardan arka yol. Arka yol da "yan yol" sayılarak 5 m alındı.',
-     'Caddenin karşısı park ve Nilüfer Çayı. Doğu cephesinin manzarası kapanmaz; konut bloğu bu yüzden caddeye paralel.',
+     'Caddenin karşısı park ve Nilüfer Çayı. Güneybatı sınırı ile yan yol birbirine dik; blok bu köşeye, arka sınıra paralel oturdu.',
      'Planlı Alanlar İmar Yönetmeliği md. 23: planda aksi yazmıyorsa 4 katın üzerindeki her kat için komşu mesafesi 0,50 m artar. 9 katta 3 m yerine 5,50 m gerekir. Blok iki okumada da uyacak şekilde kondu.',
      'KML köşeleri yaklaşık 1 m hassasiyetle yuvarlanmış (KML alanı %s m²). Uygulama öncesi aplikasyon krokisi gerekir.'%tr(PARSEL.area,0)])
     return s.f
 
 # ------------------------------------------------------------------ vaziyet
 def p_vaziyet(z,no):
-    s=Pafta(no,f"{z['ad']} · Vaziyet planı",'Cadde boyu dükkan sırası, üstte konut' if z['mod']=='8' else 'Caddeye açık U avlu, orta kolda konut',300)
+    s=Pafta(no,f"{z['ad']} · Vaziyet planı",'Blok arka sınırda, dükkanlar L düzeninde' if z['mod']=='8' else 'Blok arka sınırda, dükkanlar U avluda',300)
     ax=s.eks(9,9,312,279,300,3,1.5); saha(ax); Z=bahce(z,ax)
     cokgen(ax,PARSEL,7,fc='none',ec=C['par'],lw=1.6); cokgen(ax,Y3,7,fc='none',ec=C['cek'],lw=.8,ls='--')
     cokgen(ax,Z,8,fc=C['dk'],ec=INK,lw=.8)
@@ -130,27 +143,28 @@ def p_vaziyet(z,no):
     balkon(z,ax,8.9)
     cokgen(ax,kutu(X-DER+.3,v0+.3,X-.3,v0+L-.3),9.1,fc='none',ec=INK,lw=.3)
     cokgen(ax,kutu(X-DER+.3,v0+ASNS[0],X-DD-KOR,v0+ASNS[1]),9.2,fc='#7893b0',ec=INK,lw=.4)
-    yaz(ax,*uv(X-DER/2+2.6,c-8.5),'Zemin + 8\nh = 28,50 m',9.5,weight='bold',rotation=TH); 
-    yaz(ax,*uv(X-DER/2+2.6,c+9.5),f"{KD[z['mod']]}\n{ozet(z)['n']} daire",8,rotation=TH)
+    yaz(ax,*uv(X-DER/2+2.6,c-8.5),'Zemin + 8\nh = 28,50 m',9.5,weight='bold',rotation=TH-90); 
+    yaz(ax,*uv(X-DER/2+2.6,c+9.5),f"{KD[z['mod']]}\n{ozet(z)['n']} daire",8,rotation=TH-90)
     for a,g in z['dk']:
         d=g.difference(z['T'].buffer(.3))
         if d.area>25: 
             p=d.representative_point() if d.geom_type!='Polygon' else d.centroid; yaz(ax,p.x,p.y,a.split()[0],7,weight='medium')
     if z['avlu'] is not None:
-        yaz(ax,*uv(X+12.6,c+4),f"AVLU {tr(z['avlu'].area,0)} m²",8.5,weight='bold',rotation=TH+90)
-        yaz(ax,*uv(X+3.0,c),'◂ Giriş',7,rotation=TH,weight='medium')
-    else: yaz(ax,*uv(U+3.2,c),'◂ Konut girişi (cadde)',6.5,rotation=TH+90)
-    r=RE.centroid; ra=math.degrees(math.atan2(Q[8][1]-Q[6][1],Q[8][0]-Q[6][0])); yaz(ax,r.x,r.y,f'Otopark rampası %{tr(RAMPA_EGIM*100,0)}  ▸',7,rotation=ra,weight='medium')
-    g=RS.centroid; yaz(ax,g.x-5,g.y+4.5,'Araç\ngirişi',6.3)
+        q=uv(X+2.6,c+4.4); yaz(ax,*q,f"AVLU {tr(z['avlu'].area,0)} m²",8,weight='bold',rotation=TH-90)
+    else:
+        q=unary_union(z['yer']).centroid; yaz(ax,q.x,q.y,f"Açık müşteri otoparkı · {len(z['yer'])} araç",7,rotation=math.degrees(math.atan2(-KUZ[1][1],-KUZ[1][0])),weight='medium')
+    yaz(ax,*uv(X+3.4,c),'◂ Konut girişi',6.5,rotation=TH,weight='medium')
+    r=RE.difference(z['T']).centroid; yaz(ax,r.x,r.y,f'Otopark rampası %{tr(RAMPA_EGIM*100,0)} ▸',7,rotation=TH-90,weight='medium')
+    g=RS.centroid; yaz(ax,g.x-3.6,g.y+4.6,'Araç\ngirişi',6.3)
     # ölçüler
-    olcu(ax,uv(X-DER,v0),uv(X-DER,v0+L),4.6,'36,00',7); olcu(ax,uv(X-DER,v0+L),uv(X,v0+L),-1.7,'15,60',7)
+    olcu(ax,uv(X-DER,v0),uv(X-DER,v0+L),-13.9,'36,00',7); olcu(ax,uv(X-DER,v0+L),uv(X,v0+L),-1.7,'15,60',7)
     from shapely.ops import nearest_points
     def mes(g,i,j=None,t=None):
         e=LineString([Q[i],Q[(i+1)%13]]) if j is None else LineString([Q[k%13] for k in range(i,j)]); a,b=nearest_points(g,e); olcu(ax,(a.x,a.y),(b.x,b.y),0,tr(math.dist((a.x,a.y),(b.x,b.y))),7.2,C['par'],22)
         return a.distance(b)
-    mes(z['T'],11,16); mes(z['T'],3); mes(Z,8,12)
-    if z['mod']=='10': mes(z['T'],7); mes(z['dk'][4][1],11,16); mes(z['dk'][4][1],3)
-    if z['mod']=='8': mes(z['dk'][-1][1],7); mes(z['dk'][4][1],2)
+    mes(z['T'],6); mes(z['T'],11,16); mes(z['dk'][2][1],8,11); mes(z['dk'][0][1],11,16)
+    if z['mod']=='10': mes(z['dk'][7][1],2,5); mes(z['dk'][7][1],11,16)
+    else: mes(z['T'],3)
     s.kuzey(30,265); s.olcekcubuk(20,16,300)
     o=ozet(z); ih=ihtiyac(z); bd=z['bd']
     s.baslik('Alan özeti'); 
@@ -161,16 +175,16 @@ def p_vaziyet(z,no):
     s.bosluk(); s.baslik('Kurgu')
     s.notlar(NOT_V[z['mod']])
     return s.f
-NOT_V={'8':['Beş dükkan doğrudan caddeye, üçü yan yola bakıyor. Köşedeki D1 iki yola cepheli: kafe veya market için en değerli birim.',
- 'Konut girişi dükkan sırasının ortasında, caddeden 3,60 m genişliğinde ayrı bir geçitle. Aynı hol arka bahçeye de açılıyor.',
- 'Araçlar arka yoldan bodruma iniyor. Cadde ve dükkan önü yaya, teras ve vitrin için boş.',
- 'Batı tarafta konutlara ait tek parça bahçe kalıyor.'],
- '10':['U\'nun iki kolu parsel sınırlarını izliyor, avlu doğuya, caddeye ve parka açılıyor.',
- 'Konut bloğu yalnız orta kolun üstünde. Daireler caddeden 25 m içeride, avlu ve park manzaralı; iki kol tek kat kalıyor.',
- 'Güney koldaki üç dükkan hem avluya hem yan yola cepheli. D5 ve D6 avlunun caddedeki başlarını tutuyor.',
+NOT_V={'8':['Blok, çekmeler alındıktan sonra arsanın arkasına, güneybatıdaki 64 m\'lik komşu sınırına paralel oturdu.',
+ 'Dört dükkan yan yol boyunca caddeye kadar uzanıyor. Dört dükkan bloğun altında, ön meydana bakıyor.',
+ 'Blok geriye çekilince önde açılan alan müşteri otoparkı, meydan ve yeşil olarak kullanıldı.',
+ 'Konut araçları arka yoldan bodruma iniyor, müşteri trafiğiyle karışmıyor.'],
+ '10':['Blok, çekmeler alındıktan sonra arsanın arkasına, güneybatıdaki 64 m\'lik komşu sınırına paralel oturdu.',
+ 'U\'nun güney kolu yan yolu, kuzey kolu komşu sınırını izliyor. Avlu arsa gibi caddeye doğru genişliyor.',
+ 'Konut yalnız orta kolun üstünde; iki kol tek katlı.',
  'Araçlar arka yoldan bodruma iniyor, avluya araç girmiyor.']}
 BAL={'A':(4.0,7.4),'B':(.4,3.8),'C':(.5,2.9),'D':(.6,3.2)}
-BDD,BDB=1.2,1.0     # balkon derinliği doğu / batı
+BDD,BDB=1.2,1.0     # balkon derinliği ön / arka
 def balkonlar(z):
     ds=daireler(z['mod']); r=[]; X,v0=z['X'],z['v0']
     for d in ds:
@@ -204,11 +218,11 @@ def p_zemin(z,no):
             for sg in (1,-1):
                 o=Point(m[0]+n[0]*.6*sg,m[1]+n[1]*.6*sg)
                 if g.contains(o) or Z.contains(o): continue
-                on=(z['avlu'] is not None and z['avlu'].buffer(.7).contains(o)) or irot(o).x>U-.5 or o.distance(LineString([Q[8],Q[9],Q[10],Q[11]]))<5.4
+                on=(z['avlu'] is not None and z['avlu'].buffer(.7).contains(o)) or (irot(o).x>X-.3 and (z['avlu'] is None or a in z['kol'])) or o.distance(LineString([Q[8],Q[9],Q[10],Q[11]]))<5.4 or o.distance(LineString([Q[i%13] for i in range(11,16)]))<11.5
                 if on:
                     e=.5/l; P=(p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e);R=(q[0]-(q[0]-p[0])*e,q[1]-(q[1]-p[1])*e)
                     ax.plot([P[0],R[0]],[P[1],R[1]],c='w',lw=2.4,zorder=10); ax.plot([P[0],R[0]],[P[1],R[1]],c=C['cek'],lw=.9,zorder=11)
-        q=g.centroid; e,f=oran(g); yaz(ax,q.x,q.y+1.0,a.split()[0],11,weight='bold'); yaz(ax,q.x,q.y-1.3,f'{tr(g.area,1)} m²\n'+(f'{tr(e,1)} × {tr(f,1)} m' if g.area/(e*f)>.97 else 'köşe birim' if z['mod']=='8' else f'{tr(e,1)} × {tr(f,1)} m'),7,va='center',bbox=dict(fc='#f6dccb',ec='none',pad=.6))
+        q=g.centroid; e,f=oran(g); yaz(ax,q.x,q.y+1.0,a.split()[0],11,weight='bold'); yaz(ax,q.x,q.y-1.3,f'{tr(g.area,1)} m²\n'+(f'{tr(e,1)} × {tr(f,1)} m' if g.area/(e*f)>.97 else 'köşe birim'),7,va='center',bbox=dict(fc='#f6dccb',ec='none',pad=.6))
     # ortak alan
     cokgen(ax,z['gecit'].buffer(-.12,join_style=2).union(kutu(X-z['D']-.4,c-1.68,X-z['D']+.4,c+1.68)),12,fc='#eef1f4',ec='none')
     cokgen(ax,ar.buffer(-.13,join_style=2),9,fc='#eef1f4',ec='none')
@@ -222,24 +236,15 @@ def p_zemin(z,no):
         g=kutu(X-DER,p,X-z['D'],q).difference(Z.buffer(.1))
         if g.area>8: cokgen(ax,g,8.5,fc='#efe9dc',ec=INK,lw=.4,ls=':'); r=g.centroid; yaz(ax,r.x,r.y,t,6.3,color=GRI)
     cokgen(ax,z['T'],13,fc='none',ec=C['kon2'],lw=1.6,ls=(0,(6,2)))
-    if z['avlu'] is not None: yaz(ax,*uv(X+12.6,c+4),f"AVLU  {tr(z['avlu'].area,0)} m²",10,weight='bold',rotation=TH+90)
-    # ölçüler
-    if z['mod']=='8':
-        olcu(ax,uv(U,v0-.0+8),uv(U,c-1.8),-2.6,None,7); olcu(ax,uv(U,c-1.8),uv(U,c+1.8),-2.6,None,7)
-        w=irot(z['dk'][2][1]).bounds
-        for i in range(3):
-            w=irot(z['dk'][2+i][1]).bounds; olcu(ax,uv(U,w[1]),uv(U,w[3]),-2.6,None,7)
-        olcu(ax,uv(U-10.2,w[3]),uv(U,w[3]),1.2,'10,20',7)
-    else:
-        w=[irot(z['dk'][i][1]).bounds for i in (1,2)]; vb=max(q[1] for q in irot(z['dk'][0][1]).exterior.coords if q[0]>X-.3 and q[1]<c-4)
-        for q0,q1 in ((vb,c-1.8),(c-1.8,c+1.8),(w[0][1],w[0][3]),(w[1][1],w[1][3])): olcu(ax,uv(X,q0),uv(X,q1),-1.4,None,7)
-    for a,g in z['dk'][-3:]+([z['dk'][3],z['dk'][4]] if z['mod']=='10' else []):
-        co=list(g.exterior.coords)[:-1]; ed=[(co[i],co[(i+1)%len(co)]) for i in range(len(co))]
-        cc=Point(0,0)
-        p,q=max(ed,key=lambda e:Point((e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2).distance(z['T'].centroid)-.01*abs(math.dist(*e)-8))
-        P_=PARSEL.exterior; 
-        p,q=min([e for e in ed if math.dist(*e)>6.5],key=lambda e:P_.distance(Point((e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2)))
-        n=Point(p[0]-(q[1]-p[1])*.1,p[1]+(q[0]-p[0])*.1); olcu(ax,p,q,-1.3 if g.contains(Point(((p[0]+q[0])/2-(q[1]-p[1])*.05),((p[1]+q[1])/2+(q[0]-p[0])*.05))) else 1.3,None,7)
+    if z['avlu'] is not None: yaz(ax,*uv(X+3.4,c+5),f"AVLU  {tr(z['avlu'].area,0)} m²",9.5,weight='bold',rotation=TH-90)
+    for a in z['on']:
+        w=irot(dict(z['dk'])[a]).bounds; olcu(ax,uv(X,w[1]),uv(X,w[3]),-1.5,None,7)
+    olcu(ax,uv(X,c-1.8),uv(X,c+1.8),-1.5,None,7)
+    for a in z['kol'][1:]:
+        w=irot(dict(z['dk'])[a]).bounds; y0=min(v_hat(YAN,w[0]),v_hat(YAN,min(w[2],12.2)))-.2; olcu(ax,uv(w[0],y0),uv(min(w[2],12.2) if a=='D1' else w[2],y0),-1.3,None,7)
+    w=irot(dict(z['dk'])[z['kol'][-1]]).bounds; olcu(ax,uv(w[0],w[1]),uv(w[0],w[3]),1.0,None,7)
+    for a in z.get('kuzey',[]):
+        c_=list(dict(z['dk'])[a].exterior.coords); olcu(ax,c_[0],c_[1],1.2,None,7)
     s.kuzey(30,265); s.olcekcubuk(20,16,250)
     s.baslik('Dükkan listesi')
     for a,g in z['dk']:
@@ -251,10 +256,10 @@ def p_zemin(z,no):
       'Bitişik iki dükkan aradaki duvar kaldırılarak tek kiracıya verilebilir.','Mavi çizgi vitrin cephesi, kesikli çizgi üstteki konut bloğunun izi.',
       'Merdivenler zeminde doğrudan arka bahçeye tahliye ediliyor.'] if z['mod']=='8' else
       ['Zemin kat yüksekliği 4,50 m. Hiçbir dükkanda derinlik cephenin 1,5 katını geçmiyor; ince uzun birim yok.',
-       'Avluya bakan D1, D2 ve D3 caddeden 25 m geride. Tabela ve aydınlatma avlu ağzında çözülmeli.','Mavi çizgi vitrin cephesi, kesikli çizgi üstteki konut bloğunun izi.','Merdivenler zeminde doğrudan arka bahçeye tahliye ediliyor.'])
+       'Bloğun altındaki D4, D5 ve D6 caddeden içeride kalıyor. Tabela ve aydınlatma avlu ağzında çözülmeli.','Mavi çizgi vitrin cephesi, kesikli çizgi üstteki konut bloğunun izi.','Merdivenler zeminde doğrudan arka bahçeye tahliye ediliyor.'])
     return s.f
-CEP={'8':dict(D1='cadde + yan yol',D2='cadde',D3='cadde',D4='cadde',D5='cadde',D6='yan yol',D7='yan yol',D8='yan yol'),
-     '10':dict(D1='avlu',D2='avlu',D3='avlu',D4='avlu',D5='cadde + avlu',D6='üç cephe',D7='avlu + yan yol',D8='yan yol')}
+CEP={'8':dict(D1='üç cephe',D2='yan yol + meydan',D3='yan yol',D4='yan yol',D5='meydan',D6='meydan',D7='meydan',D8='meydan'),
+     '10':dict(D1='üç cephe',D2='yan yol + avlu',D3='yan yol',D4='avlu',D5='avlu',D6='avlu',D7='avlu',D8='avlu')}
 def merdiven(ax,X,v0,a,b,duvar=True,f=None,u0=None,u1=None):
     """çekirdek gözü: güvenlik holü + çift kollu merdiven (uv)"""
     K=f or (lambda u0,w0,u1,w1:kutu(u0,w0,u1,w1)); u0=X-DER if u0 is None else u0; u1=X-DD-KOR if u1 is None else u1
@@ -341,8 +346,8 @@ def p_kat(z,no):
         olcu(ax,(d[1],yy),(d[2],yy),0,None,6.5); yaz(ax,(d[1]+d[2])/2,yy+1.6,f"No {len(DOGU[m])+i+1} · 1+1 · {tr(alan(d),1)} m²",7,weight='bold')
     for a,b in MERD+[ASNS]: olcu(ax,(a,yy),(b,yy),0,None,6.5)
     for a,b in ((0,DD),(DD,DD+KOR),(DD+KOR,DER)): olcu(ax,(L+1.1,a),(L+1.1,b),0,None,6.5)
-    yaz(ax,L/2,-1.75,'DOĞU  ·  Odunluk Caddesi, park ve çay',7.5,color=GRI,weight='medium'); yaz(ax,L/2,DER+1.0,'BATI  ·  Bahçe',7.5,color=GRI,weight='medium')
-    s.kuzey(300,62,90-TH); s.olcekcubuk(262,18,125,6)
+    yaz(ax,L/2,-1.75,'ÖN (kuzeydoğu)  ·  Cadde, park ve çay yönü',7.5,color=GRI,weight='medium'); yaz(ax,L/2,DER+1.0,'ARKA (güneybatı)  ·  Komşu, 5,50 m',7.5,color=GRI,weight='medium')
+    s.kuzey(296,60,90+TH); s.olcekcubuk(262,18,125,6)
     # alt tablo
     A=s.a; tip=[t for t in 'ABCD' if any(d[0]==t for d in ds)]; bl={b[1][0]:b[2] for b in balkonlar(z)}
     A.text(20,71,'Daire tipleri',fontsize=10,weight='bold',va='top')
@@ -352,16 +357,16 @@ def p_kat(z,no):
     A.plot([20,250],[y-4]*2,c=INK,lw=.6); y-=6.4
     for t in tip:
         n=sum(d[0]==t for d in ds); w=[d for d in ds if d[0]==t][0]
-        for x,h in zip(kol,[{'A':'Doğu köşe','B':'Doğu ara','C':'Doğu','D':'Batı'}[t],TIP[t][0].split()[0],str(n),tr(alan(w),1)+' m²',tr(net(t),1)+' m²',tr(bl[t],1)+' m²',str(n*NK)]): A.text(x,y,h,fontsize=8,va='top')
+        for x,h in zip(kol,[{'A':'Ön köşe','B':'Ön ara','C':'Ön','D':'Arka'}[t],TIP[t][0].split()[0],str(n),tr(alan(w),1)+' m²',tr(net(t),1)+' m²',tr(bl[t],1)+' m²',str(n*NK)]): A.text(x,y,h,fontsize=8,va='top')
         A.plot([20,250],[y-4.6]*2,c=ACIK,lw=.35); y-=6.6
     o=ozet(z)
     for x,h in zip(kol,['Toplam','',str(len(ds)),tr(o['kat'],1)+' m²','','',str(o['n'])]): A.text(x,y,h,fontsize=8,va='top',weight='bold')
-    alt=('Aynı kabukta 10 daire de olur: doğu bandı 6 × 6,00 m bölünür, tümü 1+1, 80 daire.' if m=='8' else 'Aynı kabukta 8 daire de olur: doğu bandı 4 × 2+1 bölünür (66–76 m²), 64 daire.')
+    alt=('Aynı kabukta 10 daire de olur: ön bant 6 × 6,00 m bölünür, tümü 1+1, 80 daire.' if m=='8' else 'Aynı kabukta 8 daire de olur: ön bant 4 × 2+1 bölünür (66–76 m²), 64 daire.')
     A.text(20,y-9,alt+' Çekirdek, dış duvar ve emsal değişmez.',fontsize=8,va='top',color='#3b4249')
     s.baslik('Kat bilançosu'); s.satir('Daireler (emsal)',tr(o['kat'],1)+' m²',C['kon']); s.satir('Koridor',tr(KOR*L,1)+' m²'); s.satir('Merdiven, asansör, şaft',tr((2*MER+ASN)*DB,1)+' m²'); s.satir('Kat brüt alanı',tr(DER*L,1)+' m²',kalin=True); s.satir('Emsal / brüt',f"%{tr(o['kat']/(DER*L)*100,0)}")
     s.bosluk(); s.baslik('Kurgu')
-    n=['Batı dairelerin tümü 1+1, bahçe cepheli.','İki korunumlu merdiven koridorun iki ucuna yakın; kapıları arasında 20 m var. Bodrum dahil yapı yüksekliği 30,50 m\'yi geçtiği için iki kaçış merdiveni öngörüldü.','20\'den fazla daire için iki asansör; biri sedye ölçüsünde olmalı.','YGH: yangın güvenlik holü. Banyo ve WC\'ler şaftla havalandırılır.']
-    s.notlar((['Doğudaki dört 2+1 dairenin tamamı parkı ve çayı görüyor; köşe daireler iki cepheli.'] if m=='8' else ['Doğudaki altı 1+1 avluyu ve parkı görüyor. 6,00 m aks: 3,10 m salon + 2,60 m yatak odası.'])+n)
+    n=['Arka dairelerin tümü 1+1; güneybatıya bakıyor, öğleden sonra güneş alıyor. Komşuyla arası 5,50 m.','İki korunumlu merdiven koridorun iki ucuna yakın; kapıları arasında 20 m var. Bodrum dahil yapı yüksekliği 30,50 m\'yi geçtiği için iki kaçış merdiveni öngörüldü.','20\'den fazla daire için iki asansör; biri sedye ölçüsünde olmalı.','YGH: yangın güvenlik holü. Banyo ve WC\'ler şaftla havalandırılır.']
+    s.notlar((['Dört 2+1 daire ön cephede, cadde ve park yönünde; köşe daireler iki cepheli.'] if m=='8' else ['Altı 1+1 daire ön cephede, avlu ve park yönünde. 6,00 m aks: 3,10 m salon + 2,60 m yatak odası.'])+n)
     s.bosluk(); s.baslik('Daire büyüklüğü'); s.notlar(['Emsal, 8 katta kat başına yaklaşık 450 m² konuta izin veriyor. 8 dairede ortalama 56 m², 10 dairede 45 m² çıkar. 3+1 istenirse kat başına 4–5 daireye inmek gerekir.'])
     return s.f
 
@@ -375,50 +380,43 @@ def p_bodrum(z,no):
     for i,g in enumerate(P):
         cokgen(ax,g,4,fc='#bcd4ea' if i in en else '#cfe3c2' if i in ev else '#fff',ec='#6c757d',lw=.5); c=g.centroid; yaz(ax,c.x,c.y,str(i+1),5.5,color='#59616a')
     for a,g in bd['oda']:
-        cokgen(ax,g,4,fc='#e8dcc8' if 'Sığ' in a else C['su'],ec=INK,lw=1.6); c=g.representative_point() if 'Sığ' not in a else g.centroid
-        yaz(ax,c.x+(0 if 'Sığ' in a else .5),c.y,(a.upper() if 'Sığ' in a else 'Su deposu\nmekanik')+f'\n{tr(g.area,0)} m²',7.5 if 'Sığ' in a else 6,weight='bold')
-    o=U-X; a0=(10.9,15.9) if z['mod']=='8' else (26.5,31.5)
-    for a,b in MERD: merdiven(ax,X,v0,a,b,u0=U-a0[1],u1=U-a0[0]) if False else merdiven_ters(ax,U-a0[1],U-a0[0],v0+a,v0+b)
-    asansor_ters(ax,U-a0[1],U-a0[0],v0+ASNS[0],v0+ASNS[1])
+        cokgen(ax,g,4,fc='#e8dcc8' if 'Sığ' in a else C['su'],ec=INK,lw=1.6); c=g.centroid
+        yaz(ax,c.x+(0 if 'Sığ' in a else .5),c.y,(a.replace('Sığınak','SIĞINAK')+f' · {tr(g.area,0)} m²' if 'Sığ' in a else f'Su deposu\nmekanik\n{tr(g.area,0)} m²'),7 if 'Sığ' in a else 6,weight='bold',rotation=TH-90 if 'Sığ' in a else 0)
+    for a,b in MERD: merdiven_ters(ax,_a,_a+5,v0+a,v0+b)
+    asansor_ters(ax,_a,_a+5,v0+ASNS[0],v0+ASNS[1])
     cokgen(ax,zemin(z)[0].union(z['T']),12,fc='none',ec=C['kon2'],lw=.8,ls=(0,(5,3)))
-    for u in [(p+q)/2 for p,q in YOLLAR]:
-        for v in (-14,14): 
-            p=uv(U-u,v)
-            if bd['yol'].buffer(-1).contains(Point(p)): yaz(ax,*p,'▴',7,rotation=TH,color=GRI)
-    q=uv(U-13.4,(bd['c'][0]+bd['c'][1])/2) if z['mod']=='10' else uv(U-24,(bd['c'][0]+bd['c'][1])/2); yaz(ax,*q,'sürüş yolu ≥ 5,60 m',6.2,rotation=TH,color=GRI)
-    r=RE.centroid; ra=math.degrees(math.atan2(Q[8][1]-Q[6][1],Q[8][0]-Q[6][0])); yaz(ax,r.x,r.y,f'Rampa 6,00 × 24,00 m · %{tr(RAMPA_EGIM*100,0)} ▸',6.5,rotation=ra)
-    yaz(ax,*uv(29.0,30) if False else (6,36.0),'',6)
+    q=uv(YOLLAR[1][0]-10,(bd['c'][0]+bd['c'][1])/2); yaz(ax,*q,'sürüş yolu ≥ 5,70 m',6.2,rotation=TH,color=GRI)
+    r=RE.centroid; yaz(ax,r.x,r.y,f'Rampa 5,80 × {tr(RV0-RV1,1)} m · %{tr(RAMPA_EGIM*100,0)} ▸',6.5,rotation=TH-90)
     s.kuzey(30,265); s.olcekcubuk(20,16,300)
     s.baslik('Otopark ihtiyacı'); hk=ih
     if z['mod']=='8': s.satir('48 daire < 80 m² (3 daireye 1)','16'); s.satir('16 daire 80–120 m² (2 daireye 1)','8')
     else: s.satir('80 daire < 80 m² (3 daireye 1)','27')
     s.satir(f"Dükkan {tr(ozet(z)['dukkan'],0)} m² (50 m²'ye 1)",str(ih['dukkan'])); s.satir('Gereken',str(ih['top']),kalin=True); s.satir('Çizilen',str(len(P)),kalin=True); s.satir('Daire başına, dükkan payı sonrası',tr((len(P)-ih['dukkan'])/ozet(z)['n'],2))
     s.satir('Engelli (3,50 m)',str(len(en)),'#bcd4ea'); s.satir('Elektrikli araç şarjlı',str(len(ev)),'#cfe3c2')
-    s.bosluk(); s.baslik('Sığınak'); s.satir('Konut kişi kabulü',str(ih['kisi'])); s.satir("Ticaret (20 m²'ye 1 kişi)",str(ih['tkisi'])); s.satir('Gereken (kişi başı 1 m²)',f"{ih['siginak']} m²"); s.satir('Çizilen',tr(bd['oda'][0][1].area,0)+' m²',kalin=True)
+    s.bosluk(); s.baslik('Sığınak'); s.satir('Konut kişi kabulü',str(ih['kisi'])); s.satir("Ticaret (20 m²'ye 1 kişi)",str(ih['tkisi'])); s.satir('Gereken (kişi başı 1 m²)',f"{ih['siginak']} m²"); s.satir('Çizilen',tr(sig(bd),0)+' m²',kalin=True)
     s.bosluk(); s.baslik('Notlar')
     s.notlar([f"Bodrum {tr(bd['B'].area,0)} m². Cadde ve yan yoldan 3 m, komşudan 1 m içeride: otopark ön ve yan bahçe altına uzatıldı (Bursa BB İmar Yön. md. 23). Komşu sınırında iksa gerekir.",
        'Park yeri 2,50 × 5,00 m, kolon payı her üç araçta 0,60 m. Döşeme kotu −3,80.','Kişi sayısı kabulü: 1+1 için 2, 2+1 için 3. Sığınak Yönetmeliği\'nin güncel cetveliyle doğrulanmalı.'])
     return s.f
+def sig(bd): return sum(g.area for a,g in bd['oda'] if 'Sığ' in a)
 def merdiven_ters(ax,u0,u1,a,b):
-    cokgen(ax,kutu(u0,a,u1,b),10,fc='#4a5056',ec='none'); cokgen(ax,kutu(u0+.15,a+.15,u0+1.35,b-.15),10.1,fc='#e9eef3',ec='none'); cokgen(ax,kutu(u0+1.5,a+.15,u1-.15,b-.15),10.1,fc='#fff',ec='none')
-    for i in range(8): cokgen(ax,kutu(u0+1.9+i*.28,a+.15,u0+1.91+i*.28,b-.15),10.2,fc='none',ec='#8a9299',lw=.3)
+    cokgen(ax,kutu(u0,a,u1,b),10,fc='#4a5056',ec='none'); cokgen(ax,kutu(u1-1.35,a+.15,u1-.15,b-.15),10.1,fc='#e9eef3',ec='none'); cokgen(ax,kutu(u0+.15,a+.15,u1-1.5,b-.15),10.1,fc='#fff',ec='none')
+    for i in range(8): cokgen(ax,kutu(u0+.8+i*.28,a+.15,u0+.81+i*.28,b-.15),10.2,fc='none',ec='#8a9299',lw=.3)
 def asansor_ters(ax,u0,u1,a,b):
-    cokgen(ax,kutu(u0,a,u1,b),10,fc='#4a5056',ec='none'); cokgen(ax,kutu(u0+.0,a+.15,u0+1.9,b-.15),10.1,fc='#e9eef3',ec='none')
-    for i in (0,1): cokgen(ax,kutu(u0+2.05,a+.15+2*i,u1-.6,a+2.05+2*i),10.1,fc='#fff',ec=INK,lw=.4)
+    cokgen(ax,kutu(u0,a,u1,b),10,fc='#4a5056',ec='none'); cokgen(ax,kutu(u1-1.9,a+.15,u1,b-.15),10.1,fc='#e9eef3',ec='none')
+    for i in (0,1): cokgen(ax,kutu(u0+.6,a+.15+2*i,u1-2.05,a+2.05+2*i),10.1,fc='#fff',ec=INK,lw=.4)
 
 # ------------------------------------------------------------------ kesit
 def p_kesit(z,no):
-    s=Pafta(no,f"{z['ad']} · Kesit",'Doğu–batı, blok ortasından',250); X,v0=z['X'],z['v0']; c=v0+L/2; vk=c+(6.0 if z['mod']=='8' else 5.0)
+    s=Pafta(no,f"{z['ad']} · Kesit",'Arka komşudan caddeye, bloğa dik',250); X,v0=z['X'],z['v0']; c=v0+L/2; vk=c+5.5
     ks=lambda g:[(irot(q).bounds[0],irot(q).bounds[2]) for q in (lambda h:h.geoms if hasattr(h,'geoms') else [h])(g.intersection(LineString([uv(-70,vk),uv(80,vk)]))) if not q.is_empty]
     p0,p1=ks(PARSEL)[0]; ax=s.eks(9,40,312,240,250,(p0+p1)/2+2.9,10.5); x0,x1=ax.get_xlim()
     cokgen(ax,box(x0,-13,x1,0),1,fc='#e4dccb',ec='none'); ax.plot([x0,x1],[0,0],c=INK,lw=1.4,zorder=5)
     b0,b1=ks(z['bd']['B'])[0]; cokgen(ax,box(b0,BKOT-.5,b1,-.0),2,fc='#4a5056',ec='none'); cokgen(ax,box(b0+.35,BKOT,b1-.35,-.6),3,fc='#fff',ec='none')
-    rk=ks(RE); rs=lambda u:max(0,min(24,((uv(u,vk)[0]-RF(5,0)[0])*(Q[8][0]-Q[6][0])+(uv(u,vk)[1]-RF(5,0)[1])*(Q[8][1]-Q[6][1]))/math.dist(Q[6],Q[8])))
-    if rk:
-        ra,rb=rk[0]; da,db=(-rs(u)*RAMPA_EGIM for u in (ra,rb)); cokgen(ax,Polygon([(ra-.3,0),(ra-.3,da-.4),(rb+.3,db-.4),(rb+.3,0)]),2.5,fc='#4a5056',ec='none'); cokgen(ax,Polygon([(ra,.03),(ra,da),(rb,db),(rb,.03)]),6,fc='#fff',ec='none'); yaz(ax,(ra+rb)/2,1.0,'Rampa',7)
+    rk=[]
     dkk=ks(unary_union([g for _,g in z['dk']])); zz=ks(zemin(z)[0])
     if z['avlu'] is not None:      # arkada görünen kuzey kol
-        w=[irot(g).bounds for a,g in z['dk'] if a in('D4','D5')]; cokgen(ax,box(X,0,max(b[2] for b in w),HZ),3,fc='#f1dccf',ec=GRI,lw=.6); yaz(ax,(X+max(b[2] for b in w))/2,2.2,'Avlu\n(arkada kuzey kol)',7)
+        w=[irot(g).bounds for a,g in z['dk'] if a in z['kuzey']]; cokgen(ax,box(X,0,max(b[2] for b in w),HZ),3,fc='#f1dccf',ec=GRI,lw=.6); yaz(ax,(X+max(b[2] for b in w))/2,2.2,'Avlu\n(arkada kuzey kol)',7)
     for a,b in zz: cokgen(ax,box(a,0,b,HZ),4,fc='#4a5056',ec='none'); 
     dB=[(a,b) for a,b in dkk]
     for a,b in zz: cokgen(ax,box(a+.25,.0,b-.25,HZ-.35),4.1,fc='#eef1f4',ec='none')
@@ -438,16 +436,15 @@ def p_kesit(z,no):
     for k,t in [(BKOT,'Bodrum'),(0,'Zemin'),(HZ,'1. kat')]+[(HZ+i*HN,f'{i+1}. kat') for i in range(1,NK)]+[(BINA_H,'Çatı')]:
         ax.plot([T1+2,kx],[k,k],c=ACIK,lw=.35,zorder=1.5); yaz(ax,kx+.4,k+.15,('±' if k==0 else '+' if k>0 else '−')+tr(abs(k)),7,ha='left',va='bottom',weight='bold'); yaz(ax,kx+.4,k-.15,t,5.8,ha='left',va='top',color=GRI)
     for x,t in ((p0,'Parsel\nsınırı'),(p1,'Parsel\nsınırı')): ax.plot([x,x],[-6,33],c=C['par'],lw=.9,ls='-.',zorder=6); yaz(ax,x,34.2,t,6.5,color=C['par'])
-    cek=min(ks(Y3)[0][1],U+1.5); ax.plot([cek]*2,[0,31],c=C['cek'],lw=.8,ls='--',zorder=6); yaz(ax,cek,32,'10 m',6.5,color=C['cek'])
+    cek=ks(Y3)[0][1]; ax.plot([cek]*2,[0,31],c=C['cek'],lw=.8,ls='--',zorder=6); yaz(ax,cek,32,'10 m',6.5,color=C['cek'])
     olcu(ax,(T0,30.6),(T1,30.6),0,'15,60',7); olcu(ax,(T1,-1.5-6),(p1,-7.5),0,tr(p1-T1),7); olcu(ax,(p0,-7.5),(T0,-7.5),0,tr(T0-p0),7); olcu(ax,(T0,-7.5),(T1,-7.5),0,'15,60',7)
-    olcu(ax,(T0-3.2,0),(T0-3.2,HZ),0,'4,50',7); olcu(ax,(T0-3.2,HZ),(T0-3.2,BINA_H),0,'8 × 3,00 = 24,00',7); olcu(ax,(T0-5.2,0),(T0-5.2,BINA_H),0,'28,50',7.5)
-    yaz(ax,(b0+b1)/2,-2.2,'OTOPARK',8,weight='bold');
-    for x in np.arange(p0+3,T0-7,5.2):
-        if rk and rk[0][0]-2.2<x<rk[0][1]+2.2: continue
+    olcu(ax,(T0-2.4,0),(T0-2.4,HZ),0,'4,50',7); olcu(ax,(T0-2.4,HZ),(T0-2.4,BINA_H),0,'8 × 3,00 = 24,00',7); olcu(ax,(T0-4.2,0),(T0-4.2,BINA_H),0,'28,50',7.5)
+    yaz(ax,(b0+b1)/2,-2.2,'OTOPARK',8,weight='bold'); cokgen(ax,box(_a-.25,BKOT,_a,-.6),3.2,fc='#4a5056',ec='none'); yaz(ax,(b0+.35+_a-.25)/2,-2.2,'SIĞINAK',5.5,weight='bold');
+    for x in [q for q in np.arange(T1+(9 if z['mod']=='8' else 20),cek-2,5.2)]:
         cokgen(ax,box(x-.12,0,x+.12,2.2),3,fc='#8d7a5e',ec='none'); ax.add_patch(Circle((x,3.6),1.9,fc=C['agac'],ec=C['agac2'],lw=.5,zorder=3))
-    x=31.2; cokgen(ax,box(x-.12,0,x+.12,2.2),3,fc='#8d7a5e',ec='none'); ax.add_patch(Circle((x,3.6),1.8,fc=C['agac'],ec=C['agac2'],lw=.5,zorder=3))
+    x=p1-3.2; cokgen(ax,box(x-.12,0,x+.12,2.2),3,fc='#8d7a5e',ec='none'); ax.add_patch(Circle((x,3.6),1.8,fc=C['agac'],ec=C['agac2'],lw=.5,zorder=3))
     s.olcekcubuk(20,24,250)
-    s.a.text(20,36,'◂ BATI (bahçe)',fontsize=8,color=GRI); s.a.text(314,36,'DOĞU (cadde, park) ▸',fontsize=8,color=GRI,ha='right')
+    s.a.text(20,36,'◂ GÜNEYBATI (komşu)',fontsize=8,color=GRI); s.a.text(314,36,'KUZEYDOĞU (cadde, park) ▸',fontsize=8,color=GRI,ha='right')
     s.baslik('Kotlar'); 
     for a,b in (('Zemin kat yüksekliği','4,50 m'),('Normal kat yüksekliği','3,00 m'),('Bina yüksekliği','28,50 m'),('Bodrum döşemesi','−3,80 m'),('Yapı yüksekliği (bodrum dahil)',tr(BINA_H-BKOT)+' m')): s.satir(a,b)
     s.bosluk(); s.baslik('Notlar'); s.notlar(['Arazi düz kabul edildi. Kaba uydu yükseklik verisinde parsel içi fark 1–2 m görünüyor; ±0,00 kotu plankoteyle belirlenmeli.',
@@ -455,7 +452,7 @@ def p_kesit(z,no):
     return s.f
 
 # ------------------------------------------------------------------ aksonometri
-def akson(ax,z,az=62,el=33):
+def akson(ax,z,az=84,el=36):
     """az: bakış yönünün kuzeyden saat yönü açısı (kameranın bulunduğu yön)"""
     a=math.radians(az); e=math.radians(el); d=(math.sin(a),math.cos(a)); sg=(-d[1],d[0])   # sg: ekranda sağ
     sg=(-math.cos(a),math.sin(a)) ; 
@@ -466,13 +463,16 @@ def akson(ax,z,az=62,el=33):
     k_=yon_serit(11,2,-200,4)
     for g in (YS.intersection(yon_serit(11,2,-200,5)),YN.intersection(k_),YC): G(g.intersection(W),.3,fc='#dfe1e3',ec='none')
     G(PARSEL,.5,fc=C['yesil'],ec=C['par'],lw=1.1); Z,_=zemin(z)
-    G(kutu(z['X'] if z['avlu'] is not None else U,-60,60,60).intersection(PARSEL),.6,fc='#f3efe5',ec='none')
-    G(PARSEL.intersection(LineString([Q[8],Q[9],Q[10],Q[11]]).buffer(5.06)),.6,fc='#f3efe5',ec='none')
-    if z['avlu'] is not None: G(z['avlu'],.7,fc=C['avlu'],ec='#d4bb8d',lw=.4); G(z['avlu'].buffer(-5.2,join_style=2).buffer(.8),.8,fc=C['yesil'],ec='none')
-    G(RE,.8,fc='#9aa1a7',ec=INK,lw=.3)
+    sert,ys,yer,oyol=on_alan(z); G(sert,.6,fc='#f3efe5',ec='none')
+    if z['avlu'] is not None: G(z['avlu'],.7,fc=C['avlu'],ec='#d4bb8d',lw=.4)
+    if oyol is not None:
+        G(oyol,.71,fc='#d9dcdf',ec='none')
+        for g in yer: G(g,.72,fc='#fff',ec='#9aa1a7',lw=.3)
+    for g in ys: G(g,.75,fc=C['yesil'],ec='none')
+    G(RE.difference(z['T']),.8,fc='#9aa1a7',ec=INK,lw=.3)
     # gölge (21 Mart 10:00 yönünde yumuşak)
     for g,h in [(q,HZ) for _,q in z['dk']]+[(z['T'],BINA_H)]: G(golge(g,h*.55,*gunes(80,10)).intersection(W),.9,fc='#2b333a',ec='none',alpha=.10)
-    isik=(math.sin(math.radians(105)),math.cos(math.radians(105)))
+    isik=(math.sin(math.radians(120)),math.cos(math.radians(120)))
     def ton(c,n):
         import matplotlib.colors as mc
         r=np.array(mc.to_rgb(c)); k=.80+.24*max(-1,min(1,n[0]*isik[0]+n[1]*isik[1])); return tuple(np.clip(r*k,0,1))
@@ -547,8 +547,9 @@ def p_golge(no):
         for sa in (9,10,11,12,13,14): 
             y=1-golgeler(V2,gun,sa).intersection(V2['avlu']).area/V2['avlu'].area; AV[(gun,sa)]=y; s.satir(f'{ga} {sa}:00',f'%{tr(y*100,0)}')
     s.bosluk(); s.baslik('Okuma')
-    s.notlar(['Avlu doğuya açık: kahvaltı ve öğle öncesi güneşli, öğleden sonra bloğun gölgesinde. Yazın akşamüstü için avantaj, kışın öğleden sonra için dezavantaj.',
-      'Kışın öğle saatlerinde iki vaziyette de blok kuzeydeki komşuya gölge düşürüyor. Vaziyet 1\'de gölge caddeye yakın düşüyor, Vaziyet 2\'de komşu parselin içine giriyor.','Çevre binalar hesaba katılmadı.'])
+    s.notlar(['Blok arkada, güneybatıda durduğu için avluyu öğleden sonra gölgeliyor. Martta sabah avlunun dörtte üçü güneşli, öğlen üçte biri. Aralıkta en çok %37.',
+      'Ön cephedeki daireler (kuzeydoğu) 21 Aralık\'ta saat 9\'a, 21 Mart\'ta 10\'a kadar doğrudan güneş alıyor. Arka cephe (güneybatı) kışın 10\'dan gün batımına kadar güneşli.',
+      'Gölge çoğunlukla kendi ön alanımıza ve kuzeydeki komşuya düşüyor.','Çevre binalar hesaba katılmadı.'])
     return s.f
 AV={}
 
@@ -563,23 +564,26 @@ def tablo(s,x,y,kol,sat,b=8,ad=7.2,kalin=(),gen=None):
 def p_ozet():
     s=Pafta(1,'Vaziyet etüdü','İki seçenek, aynı emsal, aynı blok')
     for z,x in ((V1,9),(V2,165)):
-        ax=s.eks(x,128,156,152,560,0,4); pr=akson(ax,z); s.a.text(x+6,282,z['ad'],fontsize=13,weight='bold',va='top'); s.a.text(x+6,275,'Cadde boyu dükkanlar, üstte 8 kat' if z is V1 else 'Caddeye açık U avlu, orta kolda 8 kat',fontsize=8.5,color=GRI,va='top')
+        ax=s.eks(x,128,156,152,560,0,4); pr=akson(ax,z); s.a.text(x+6,282,z['ad'],fontsize=13,weight='bold',va='top'); s.a.text(x+6,275,'Blok arkada, L dükkan, önde açık otopark' if z is V1 else 'Blok arkada, U dükkan, önde avlu',fontsize=8.5,color=GRI,va='top')
     a,b=ozet(V1),ozet(V2); A1,A2=(zemin(V1)[0],zemin(V2)[0]); i1,i2=ihtiyac(V1),ihtiyac(V2)
     f=lambda o:f"{o['n']} daire" 
+    mn=lambda z:f"8 adet, {tr(ozet(z)['dukkan'],0)} m² ({tr(min(g.area for _,g in z['dk']),0)}–{tr(max(g.area for _,g in z['dk']),0)} m²)"
+    cl=LineString([Q[i%13] for i in range(11,16)]); ms=lambda z:tr(z['T'].distance(cl),1)+' m'
     sat=[['','Vaziyet 1','Vaziyet 2'],
-     ['Dükkan',f"8 adet, {tr(a['dukkan'],0)} m² (70–92 m²)",f"8 adet, {tr(b['dukkan'],0)} m² (69–86 m²)"],
-     ['Daire',f"64 (kat başına 8): 32 × 2+1, 32 × 1+1",f"80 (kat başına 10): tümü 1+1"],
+     ['Dükkan',mn(V1),mn(V2)],
+     ['Daire',"64 (kat başına 8): 32 × 2+1, 32 × 1+1","80 (kat başına 10): tümü 1+1"],
      ['Toplam emsal / hak edilen',f"{tr(a['top'],0)} / {tr(EMSAL,0)} m²",f"{tr(b['top'],0)} / {tr(EMSAL,0)} m²"],
-     ['Otopark çizilen / gereken',f"{len(V1['bd']['park'])} / {i1['top']}",f"{len(V2['bd']['park'])} / {i2['top']}"],
-     ['Dükkan cephesi','5 birim caddeye, 3 birim yan yola','2 birim cadde başında, 3 birim avluya dönük\nve 25 m içeride, 3 birim yan yola cepheli'],
-     ['Konutun caddeye mesafesi','10 m',"25,5 m"],
-     ['Güçlü yanı','Her vitrin sokaktan görünür; satışı ve kirası kolay','Kafe ve restoran için açık alan, sakin konut'],
-     ['Zayıf yanı','Alt kat daireler cadde gürültüsüne yakın','Avlu dibindeki 3 dükkan caddeden az görünür']]
+     ['Bodrum otoparkı / gereken',f"{len(V1['bd']['park'])} / {i1['top']}, ayrıca önde {len(acik_oto(V1)[0])} açık",f"{len(V2['bd']['park'])} / {i2['top']}"],
+     ['Dükkanların baktığı yer','4 birim yan yol boyunca, 4 birim ön meydana','3 birim yan yol boyunca, 5 birim avluya'],
+     ['Konutun caddeye mesafesi',ms(V1),ms(V2)],
+     ['Güçlü yanı','Müşteri aracıyla dükkanın önüne gelir','Araçsız, korunaklı avlu; kafe ve restoran için uygun'],
+     ['Zayıf yanı','Meydandaki 4 dükkan caddeden 28–42 m içeride','Avludaki 5 dükkan 27–38 m içeride; kışın avlu gölgeli']]
     tablo(s,16,122,[(0,'left'),(62,'left'),(176,'left')],sat,8.8,9.8,gen=296)
     s.baslik('Sonuç')
-    s.notlar(['Emsal iki vaziyette de tam kullanılıyor. Fark metrekarede değil, dükkanların yola nasıl baktığında.',
-      'Önerim: dükkanlar tek tek satılacaksa Vaziyet 1. Dükkanlar elde tutulup kafe ve restorana kiralanacaksa Vaziyet 2.',
-      'Kat planı bu karardan bağımsız. Blok ikisinde de 15,60 × 36,00 m; 8 daireli ve 10 daireli plan iki vaziyete de oturuyor.'])
+    s.notlar(['Blok çekmelerden sonra arkaya, güneybatı komşu sınırına paralel oturdu (5,50 m). Dükkan kolları yan yolu ve kuzey sınırını izliyor. Emsal iki vaziyette de tam kullanılıyor.',
+      'Önerim Vaziyet 1. Blok geriye çekilince dükkanlar caddeden uzaklaşıyor; önlerindeki açık otopark bunu dengeliyor.',
+      'Ön cephe kuzeydoğuya baktığı için kışın az güneş alıyor. Büyük daireler güneşli arka cepheye de alınabilir; bu kez manzara yerine 5,50 m ötedeki komşuya bakar.',
+      'Blok ikisinde de 15,60 × 36,00 m; 8 ve 10 daireli plan iki vaziyete de oturuyor.'])
     s.bosluk(); s.baslik('Bu emsalin söylediği')
     s.notlar(['4.215 m² emsalden dükkanlar çıkınca kat başına yaklaşık 450 m² konut kalıyor. 8 dairede ortalama 56 m², 10 dairede 45 m². 8–10 daire hedefi 1+1 ve kompakt 2+1 demek; 3+1 sığmaz.'])
     s.bosluk(); s.baslik('Önce netleşmesi gerekenler')
@@ -600,7 +604,7 @@ def p_hesap(no):
         bb=z['bd']['B'].area; tablo(s,x,y,[(0,'left'),(136,'right')],[['Kalem','Alan (m²)'],['Zemin üstü (emsal + harici)',tr(o['top']+top,0)],['Bodrum',tr(bb,0)],['Toplam inşaat alanı',tr(o['top']+top+bb,0)]],8,6.6,(3,))
     s.baslik('Otomatik kontroller')
     for z in (V1,V2):
-        for a,k in kontrol(z)+[('Emsal harici ≤ %30',z['har']<=EMSAL*.3),('Otopark ≥ gereken',len(z['bd']['park'])>=ihtiyac(z)['top']),('Sığınak ≥ gereken',z['bd']['oda'][0][1].area>=ihtiyac(z)['siginak'])]:
+        for a,k in kontrol(z)+[('Emsal harici ≤ %30',z['har']<=EMSAL*.3),('Otopark ≥ gereken',len(z['bd']['park'])>=ihtiyac(z)['top']),('Sığınak ≥ gereken',sig(z['bd'])>=ihtiyac(z)['siginak'])]:
             assert k,a
             s.satir(('V1  ' if z is V1 else 'V2  ')+a.replace('Zemin kat 3 m / 5 m / 10 m hatları içinde','Zemin kat çekmeler içinde').replace('Konut bloğu kat başına +0,50 m artışlı hat içinde','Blok, artışlı çekme içinde').replace('4215.11','4.215,11'),'uygun')
     s.bosluk(); s.baslik('Not'); s.notlar(['Bodrumdaki otopark, sığınak ve teknik alanlar zorunlu ihtiyacı aştığı ölçüde emsal harici sayılmayabilir. Fazla otoparkın durumu belediyeyle görüşülmeli.','Balkonlar bu yüzden küçük tutuldu. İkinci (yangın) merdiveni sınır dışında sayılırsa yaklaşık 130 m² ek balkon alanı açılır; belediyeye sorulmalı.','2+1 ara dairenin brüt alanı balkonla 80 m²\'yi geçtiği için otoparkta üst dilimden hesaplandı.'])
@@ -618,15 +622,16 @@ def p_kabul(no):
      ['Asgari daire büyüklüğü, ticaret oranı','Sınır yok sayıldı',T,'Plan notları'],
      ['Emsal harici %30','Balkon, koridor, tüm çekirdek içinde sayıldı',I,'PAİY md. 5/8 ve 22'],
      ['Otopark: 80 m² altı 3 daireye 1,\n80–120 m² 2 daireye 1, dükkan 50 m²\'ye 1','V1 37, V2 40 araç',I,'Otopark Yönetmeliği Ek-1'],
-     ['Otopark rampası','%16 eğim, 6 m genişlik (sınır %20 ve 2,75 m)',I,'Otopark Yönetmeliği'],
+     ['Otopark rampası','%17 eğim, 5,80 m genişlik (sınır %20 ve 2,75 m)',I,'Otopark Yönetmeliği'],
+     ['Öndeki açık otopark (Vaziyet 1)','24 araç, girişi Odunluk Caddesi\'nden',T,'Nilüfer Belediyesi, UKOME giriş izni'],
      ['Bodrumun bahçe altına uzaması','Yollardan 3 m, komşudan 1 m',I,'Bursa BB İmar Yönetmeliği md. 23'],
      ['Sığınak','1+1 için 2, 2+1 için 3 kişi; kişi başı 1 m²',T,'Sığınak Yönetmeliği (7.11.2025 değişikliği)'],
      ['İki korunumlu merdiven, YGH','Kapılar arası 20 m',T,'Yangın Yönetmeliği md. 48, yangın danışmanı'],
      ['İki asansör','Biri sedye ölçüsünde',I,'PAİY md. 34'],
-     ['Balkon çıkması','Doğuda 1,20 m, batıda 1,00 m',I,'PAİY md. 41 (yol cephesinde en çok 1,50 m)'],
+     ['Balkon çıkması','Önde 1,20 m, arkada 1,00 m',I,'PAİY md. 41 (yol cephesinde en çok 1,50 m)'],
      ['Taşıyıcı sistem','Çizilmedi; bodrumda kolon payı bırakıldı',T,'Statik proje, zemin etüdü'],
      ['Trafo ve doğalgaz','Yer ayrılmadı',T,'UEDAŞ ve Bursagaz görüşü']]
-    tablo(s,16,280,[(0,'left'),(80,'left'),(176,'left'),(216,'left')],sat,7.9,14.2,gen=296)
+    tablo(s,16,280,[(0,'left'),(80,'left'),(176,'left'),(216,'left')],sat,7.9,13.4,gen=296)
     s.baslik('Durum ne demek'); s.notlar(['PAİY: Planlı Alanlar İmar Yönetmeliği.','İkincil kaynaktan: kural, yönetmeliği aktaran kaynaklardan alındı. Resmî metin bu çalışmada açılamadığı için madde madde okunmadı.','Teyit gerekli: çizimde makul bir kabul yapıldı, dayanağı doğrulanmadı.'])
     s.bosluk(); s.baslik('Sıradaki adımlar'); s.notlar(['1. Güncel imar durumu ve plan notlarını alın.','2. Aplikasyon krokisi ve plankoteyi çizdirin; DXF aynı koordinat sisteminde (ITRF96 TM30), üst üste gelir.','3. Vaziyet ve kat planı seçimini yapın.','4. Zemin etüdüyle bodrum kararını kesinleştirin.'])
     return s.f

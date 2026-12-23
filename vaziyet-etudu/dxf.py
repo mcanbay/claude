@@ -4,7 +4,7 @@ from ezdxf.enums import TextEntityAlignment as TA
 from pafta import *
 def yazdir(z,ad):
     d=ezdxf.new('R2010',setup=True); d.units=ezdxf.units.M; m=d.modelspace()
-    KT={'PARSEL':1,'CEKME_3_5_10':5,'CEKME_9KAT_5.50':140,'YOL_SEMATIK':8,'ZEMIN_KUTLE':7,'ZEMIN_DUKKAN':30,'ZEMIN_YAZI':30,'ZEMIN_GECIT':9,'ZEMIN_ORTAK':9,'AVLU':40,'KONUT_BLOK':4,'KAT_DAIRE':4,'KAT_ODA':3,'KAT_CEKIRDEK':6,'KAT_BALKON':150,'KAT_YAZI':4,'BODRUM_SINIR':2,'BODRUM_YOL':8,'BODRUM_PARK':92,'BODRUM_ODA':32,'BODRUM_CEKIRDEK':6,'BODRUM_YAZI':32,'RAMPA':252,'AGAC':94}
+    KT={'PARSEL':1,'CEKME_3_5_10':5,'CEKME_9KAT_5.50':140,'YOL_SEMATIK':8,'ZEMIN_KUTLE':7,'ZEMIN_DUKKAN':30,'ZEMIN_YAZI':30,'ZEMIN_GECIT':9,'ZEMIN_ORTAK':9,'AVLU':40,'ACIK_OTOPARK':92,'KONUT_BLOK':4,'KAT_DAIRE':4,'KAT_ODA':3,'KAT_CEKIRDEK':6,'KAT_BALKON':150,'KAT_YAZI':4,'BODRUM_SINIR':2,'BODRUM_YOL':8,'BODRUM_PARK':92,'BODRUM_ODA':32,'BODRUM_CEKIRDEK':6,'BODRUM_YAZI':32,'RAMPA':252,'AGAC':94}
     for k,c in KT.items(): d.layers.add(k,color=c)
     d.styles.add('TR',font='arial.ttf')
     o=lambda p:(p[0]+OFS[0],p[1]+OFS[1])
@@ -19,6 +19,7 @@ def yazdir(z,ad):
     Z,ar=zemin(z); C_(Z,'ZEMIN_KUTLE'); C_(ar,'ZEMIN_ORTAK'); C_(z['gecit'],'ZEMIN_GECIT')
     for a,g in z['dk']: C_(g,'ZEMIN_DUKKAN'); Y(g.centroid.x,g.centroid.y,f'{a}\n{tr(g.area,1)} m2','ZEMIN_YAZI')
     if z['avlu'] is not None: C_(z['avlu'],'AVLU')
+    for g in z['yer']: C_(g,'ACIK_OTOPARK')
     X,v0=z['X'],z['v0']; C_(z['T'],'KONUT_BLOK')
     for a,b in MERD+[ASNS]: C_(kutu(X-DER,v0+a,X-DD-KOR,v0+b),'KAT_CEKIRDEK')
     for e in daireler(z['mod']):

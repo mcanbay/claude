@@ -1,7 +1,7 @@
 """4632 ada 9 parsel - parsel, çekme mesafeleri ve iki vaziyetin geometrisi.
 
 Koordinatlar ITRF96 / TM30 (EPSG:5254); OFS çıkarılmış yerel metre.
-Blok ekseni (u,v): v cadde boyunca kuzeye, u caddeye doğru (doğu).
+Blok ekseni (u,v): v güneybatı komşu sınırına paralel, u caddeye doğru.
 """
 import math
 from pyproj import Transformer
@@ -30,14 +30,17 @@ def yaklasma(kom=3.0):
     return p
 Y3 = yaklasma(3.0); Y55 = yaklasma(3.0 + 0.5*(KAT-4))
 
-# cadde ekseni
-dx, dy = Q[2][0]-Q[12][0], Q[2][1]-Q[12][1]
-TH = math.degrees(math.atan2(dy, dx)) - 90          # v ekseninin kuzeyden sapması
+# blok ekseni: güneybatı komşu sınırına paralel (v kuzeybatıya, u caddeye doğru)
+TH = math.degrees(math.atan2(Q[6][1]-Q[8][1], Q[6][0]-Q[8][0])) - 90
+# cadde ekseni (yalnız çevre çizimi için)
+THC = math.degrees(math.atan2(Q[2][1]-Q[12][1], Q[2][0]-Q[12][0])) - 90
 def rot(g, a=None): return af.rotate(g, TH if a is None else a, origin=(0,0))
 def irot(g): return af.rotate(g, -TH, origin=(0,0))
 def kutu(u0,v0,u1,v1): return rot(box(min(u0,u1),min(v0,v1),max(u0,u1),max(v0,v1)))
 def uv(u,v):
     p = rot(Point(u,v)); return p.x, p.y
+def uvc(u,v):
+    p = af.rotate(Point(u,v), THC, origin=(0,0)); return p.x, p.y
 if __name__ == '__main__':
     print('TH',TH,'alan',PARSEL.area,'OFS',OFS,'Y3',Y3.area,'Y55',Y55.area)
     for n,g in (('P',PARSEL),('Y3',Y3),('Y55',Y55)):

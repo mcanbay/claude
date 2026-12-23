@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon as MP, Circle, Arc, PathPatch
 from matplotlib.path import Path
 from tasarim import *
+from tasarim import _a
 plt.rcParams.update({'font.family':['Inter','DejaVu Sans'],'font.size':7,'pdf.fonttype':3,'axes.unicode_minus':False})
 MM=1/25.4
 INK='#22282e'; GRI='#7a828a'; ACIK='#c9ced3'
