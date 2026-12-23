@@ -1,307 +1,323 @@
 1
-00:00:01,250 --> 00:00:05,530
+00:00:01,330 --> 00:00:04,870
 Elinizdeki telefonu, bir yıldızı, hatta kendinizi...
 
 2
-00:00:05,530 --> 00:00:07,650
+00:00:04,870 --> 00:00:06,710
 Parçalara ayırmaya devam etseniz,
 
 3
-00:00:07,650 --> 00:00:09,650
+00:00:06,710 --> 00:00:09,020
 en sonunda ne bulurdunuz?
 
 4
-00:00:09,650 --> 00:00:12,250
+00:00:09,170 --> 00:00:11,690
 Sicim teorisinin cevabı şaşırtıcı:
 
 5
-00:00:12,250 --> 00:00:14,920
+00:00:11,690 --> 00:00:14,340
 Titreşen, minicik bir ip.
 
 6
-00:00:15,790 --> 00:00:17,390
-Önce sorunu görelim.
+00:00:15,660 --> 00:00:17,890
+Gelin, önce sorunu görelim.
 
 7
-00:00:17,390 --> 00:00:19,470
+00:00:17,960 --> 00:00:19,750
 Fiziğin iki büyük teorisi var.
 
 8
-00:00:19,470 --> 00:00:22,150
+00:00:19,750 --> 00:00:22,440
 Genel görelilik, kütle çekimini anlatır:
 
 9
-00:00:22,150 --> 00:00:24,990
+00:00:22,440 --> 00:00:25,430
 gezegenleri, yıldızları, galaksileri.
 
 10
-00:00:24,990 --> 00:00:26,909
+00:00:25,779 --> 00:00:27,259
 Kuantum mekaniği ise atomların
 
 11
-00:00:26,910 --> 00:00:28,830
+00:00:27,260 --> 00:00:29,340
 ve parçacıkların dünyasını.
 
 12
-00:00:28,830 --> 00:00:31,950
+00:00:29,340 --> 00:00:32,290
 İkisi de kendi alanında kusursuza yakın çalışır.
 
 13
-00:00:31,950 --> 00:00:34,870
+00:00:32,290 --> 00:00:34,520
 Ama bir kara deliğin merkezinde, ikisini birlikte
 
 14
-00:00:34,870 --> 00:00:38,820
+00:00:34,520 --> 00:00:38,150
 kullanmaya kalktığınızda, denklemler sonsuzluk verir.
 
 15
-00:00:39,690 --> 00:00:41,769
+00:00:39,433 --> 00:00:40,653
 Şimdi maddenin içine inelim.
 
 16
-00:00:41,770 --> 00:00:42,890
+00:00:40,653 --> 00:00:41,803
 Bir atom.
 
 17
-00:00:42,890 --> 00:00:45,210
+00:00:41,803 --> 00:00:44,053
 Atomun merkezinde, çekirdek.
 
 18
-00:00:45,210 --> 00:00:47,129
+00:00:44,053 --> 00:00:46,123
 Çekirdeğin içinde, proton.
 
 19
-00:00:47,130 --> 00:00:49,370
+00:00:46,123 --> 00:00:47,983
 Protonun içinde, kuarklar.
 
 20
-00:00:49,370 --> 00:00:51,370
+00:00:47,983 --> 00:00:49,613
 Bugünkü standart fizik burada durur
 
 21
-00:00:51,370 --> 00:00:54,170
+00:00:49,613 --> 00:00:52,213
 ve kuarkı boyutsuz bir nokta sayar.
 
 22
-00:00:54,170 --> 00:00:56,530
+00:00:52,213 --> 00:00:53,833
 Sicim teorisi bir adım daha atar:
 
 23
-00:00:56,530 --> 00:00:58,890
+00:00:53,833 --> 00:00:56,233
 O noktaya yeterince yaklaşsaydınız,
 
 24
-00:00:58,890 --> 00:01:01,360
+00:00:56,233 --> 00:00:58,463
 titreşen bir sicim görürdünüz.
 
 25
-00:01:02,230 --> 00:01:04,150
+00:00:59,743 --> 00:01:01,003
 Peki ne kadar küçük?
 
 26
-00:01:04,150 --> 00:01:07,470
+00:01:01,003 --> 00:01:04,883
 Bir atomu, gözlemlenebilir evren kadar büyütseydik,
 
 27
-00:01:07,470 --> 00:01:10,670
+00:01:04,883 --> 00:01:07,913
 içindeki sicim ancak bir gökdelen boyuna gelirdi.
 
 28
-00:01:10,670 --> 00:01:12,870
+00:01:08,103 --> 00:01:10,023
 İşte bu yüzden, bugüne kadar hiçbir
 
 29
-00:01:12,870 --> 00:01:15,740
+00:01:10,023 --> 00:01:12,253
 deney bir sicimi doğrudan göremedi.
 
 30
-00:01:16,690 --> 00:01:18,929
+00:01:13,533 --> 00:01:14,973
 Teorinin en güzel fikri şu.
 
 31
-00:01:18,929 --> 00:01:20,529
+00:01:14,973 --> 00:01:16,533
 Bir gitar telini düşünün.
 
 32
-00:01:20,530 --> 00:01:23,889
+00:01:16,533 --> 00:01:20,193
 Aynı tel, farklı titreşince farklı nota verir.
 
 33
-00:01:23,890 --> 00:01:25,169
+00:01:20,193 --> 00:01:21,622
 Sicimler de öyle.
 
 34
-00:01:25,170 --> 00:01:27,729
+00:01:21,683 --> 00:01:24,542
 Bir titreşim, elektron olarak görünür.
 
 35
-00:01:27,729 --> 00:01:29,329
+00:01:24,893 --> 00:01:26,012
 Bir diğeri, kuark.
 
 36
-00:01:29,330 --> 00:01:32,210
+00:01:26,013 --> 00:01:29,542
 Bir başkası, ışığın parçacığı olan foton.
 
 37
-00:01:32,210 --> 00:01:33,809
+00:01:29,542 --> 00:01:30,853
 Yani bütün parçacıklar,
 
 38
-00:01:33,809 --> 00:01:36,520
+00:01:30,853 --> 00:01:33,243
 aynı sicimin farklı notalarıdır.
 
 39
-00:01:37,390 --> 00:01:39,390
+00:01:34,623 --> 00:01:36,223
 Sicimler iki türlü olabilir:
 
 40
-00:01:39,390 --> 00:01:42,190
+00:01:36,223 --> 00:01:39,323
 uçları açık, ya da kapalı bir halka.
 
 41
-00:01:42,190 --> 00:01:44,429
+00:01:39,323 --> 00:01:41,243
 Fizikçiler kapalı halkanın titreşimlerini
 
 42
-00:01:44,429 --> 00:01:47,229
+00:01:41,243 --> 00:01:44,373
 hesapladığında, bir sürprizle karşılaştı.
 
 43
-00:01:47,230 --> 00:01:48,710
+00:01:44,463 --> 00:01:45,363
 Titreşimlerden biri,
 
 44
-00:01:48,710 --> 00:01:51,509
+00:01:45,363 --> 00:01:48,573
 tam olarak gravitonun özelliklerini taşıyordu;
 
 45
-00:01:51,509 --> 00:01:54,830
+00:01:48,573 --> 00:01:51,283
 yani kütle çekimini ilettiği düşünülen parçacığın.
 
 46
-00:01:54,830 --> 00:01:57,509
+00:01:51,283 --> 00:01:54,652
 Kütle çekimini teoriye kimse eklememişti.
 
 47
-00:01:57,510 --> 00:01:59,619
+00:01:54,773 --> 00:01:56,413
 Kendiliğinden ortaya çıktı.
 
 48
-00:02:01,990 --> 00:02:04,950
-Nokta parçacıklar tek noktada çarpışır,
+00:01:57,763 --> 00:01:59,023
+Peki sonsuzluklara ne oldu?
 
 49
-00:02:04,950 --> 00:02:07,110
-sonsuzluk orada doğar.
+00:01:59,023 --> 00:02:02,633
+Nokta parçacıklar, tek bir noktada çarpışır.
 
 50
-00:02:07,110 --> 00:02:11,660
-Sicimler ise yumuşakça birleşir ve hesap sonlu çıkar.
+00:02:02,683 --> 00:02:04,503
+Sorun tam da orada doğar.
 
 51
-00:02:14,329 --> 00:02:16,170
-Ama bunun bir bedeli var.
+00:02:04,503 --> 00:02:06,523
+Sicimler ise birbirine yumuşakça karışır.
 
 52
-00:02:16,170 --> 00:02:19,370
-Denklemler üç uzay boyutunda tutarlı olmuyor.
+00:02:06,523 --> 00:02:09,543
+İki halka birleşir, tek halka olur.
 
 53
-00:02:19,370 --> 00:02:21,850
-Teori, dokuz uzay boyutu ve bir
+00:02:09,542 --> 00:02:11,203
+Çarpışmanın olduğu keskin bir nokta
 
 54
-00:02:21,850 --> 00:02:24,410
-zaman istiyor: toplam on boyut.
+00:02:11,202 --> 00:02:14,153
+kalmaz ve hesaplar sonlu çıkar.
 
 55
-00:02:24,410 --> 00:02:26,410
-Peki diğer altısı nerede?
+00:02:16,105 --> 00:02:17,635
+Ama bunun bir bedeli var.
 
 56
-00:02:26,410 --> 00:02:29,850
-Uzaktan bakınca bir kablo, tek boyutlu bir çizgidir.
+00:02:17,635 --> 00:02:20,675
+Denklemler üç uzay boyutunda tutarlı olmuyor.
 
 57
-00:02:29,850 --> 00:02:31,330
-Ama üzerindeki karınca,
+00:02:20,685 --> 00:02:22,705
+Teori, dokuz uzay boyutu ve bir
 
 58
-00:02:31,329 --> 00:02:33,450
-kablonun çevresinde de dolaşabilir.
+00:02:22,704 --> 00:02:25,635
+zaman istiyor: toplam on boyut.
 
 59
-00:02:33,450 --> 00:02:35,210
-Fazladan boyutlar da böyle,
+00:02:25,655 --> 00:02:27,275
+Peki diğer altısı nerede?
 
 60
-00:02:35,209 --> 00:02:38,330
-uzayın her noktasında minicik kıvrılmış olabilir.
+00:02:27,415 --> 00:02:30,755
+Uzaktan bakınca bir kablo, tek boyutlu bir çizgidir.
 
 61
-00:02:38,329 --> 00:02:41,290
-Kıvrımın biçimi, sicimin nasıl titreşeceğini,
+00:02:30,834 --> 00:02:31,865
+Ama üzerindeki karınca,
 
 62
-00:02:41,290 --> 00:02:44,800
-yani hangi parçacıkların var olacağını belirler.
+00:02:31,864 --> 00:02:34,635
+kablonun çevresinde de dolaşabilir.
 
 63
-00:02:45,670 --> 00:02:47,350
-Peki, doğru mu?
+00:02:34,785 --> 00:02:35,965
+Fazladan boyutlar da böyle,
 
 64
-00:02:47,350 --> 00:02:48,390
-Bilmiyoruz.
+00:02:35,964 --> 00:02:39,035
+uzayın her noktasında minicik kıvrılmış olabilir.
 
 65
-00:02:48,390 --> 00:02:50,990
-Sicim teorisi matematikte çok güçlü,
+00:02:39,174 --> 00:02:41,704
+Kıvrımın biçimi, sicimin nasıl titreşeceğini,
 
 66
-00:02:50,990 --> 00:02:53,030
-ama deneyle doğrulanmış değil.
+00:02:41,704 --> 00:02:44,915
+yani hangi parçacıkların var olacağını belirler.
 
 67
-00:02:53,030 --> 00:02:54,870
-Üstelik boyutlar akıl almaz
+00:02:46,304 --> 00:02:48,005
+Peki, doğru mu?
 
 68
-00:02:54,870 --> 00:02:56,950
-sayıda farklı biçimde kıvrılabilir,
+00:02:48,004 --> 00:02:49,185
+Bilmiyoruz.
 
 69
-00:02:56,950 --> 00:02:58,710
-ve hangisinin bizim evrenimizi
+00:02:49,184 --> 00:02:50,984
+Sicim teorisi matematikte çok güçlü,
 
 70
-00:02:58,710 --> 00:03:00,550
-verdiğini kimse bilmiyor.
+00:02:50,984 --> 00:02:53,515
+ama deneyle doğrulanmış değil.
 
 71
-00:03:00,550 --> 00:03:02,190
-Bazı fizikçiler için bu,
+00:02:53,515 --> 00:02:55,225
+Üstelik boyutlar akıl almaz
 
 72
-00:03:02,190 --> 00:03:04,390
-elimizdeki en umut verici yol.
+00:02:55,224 --> 00:02:56,904
+sayıda farklı biçimde kıvrılabilir,
 
 73
-00:03:04,390 --> 00:03:05,670
-Bazıları içinse,
+00:02:56,904 --> 00:02:58,545
+ve hangisinin bizim evrenimizi
 
 74
-00:03:05,670 --> 00:03:08,780
-sınanması neredeyse imkânsız bir fikir.
+00:02:58,545 --> 00:03:00,415
+verdiğini kimse bilmiyor.
 
 75
-00:03:09,649 --> 00:03:11,850
-Ama eğer doğruysa...
+00:03:00,594 --> 00:03:01,785
+Bazı fizikçiler için bu,
 
 76
-00:03:11,850 --> 00:03:14,690
-Siz, bu ekran ve en uzak yıldız,
+00:03:01,784 --> 00:03:03,945
+elimizdeki en umut verici yol.
 
 77
-00:03:14,690 --> 00:03:18,600
+00:03:03,944 --> 00:03:04,704
+Bazıları içinse,
+
+78
+00:03:04,704 --> 00:03:07,755
+sınanması neredeyse imkânsız bir fikir.
+
+79
+00:03:08,904 --> 00:03:09,904
+Ama eğer doğruysa...
+
+80
+00:03:09,904 --> 00:03:12,904
+Siz, bu ekran ve en uzak yıldız,
+
+81
+00:03:12,904 --> 00:03:16,255
 aynı minicik sicimin çaldığı farklı notalarsınız.
