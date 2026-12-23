@@ -10,7 +10,7 @@ function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 
 // ---------- zaman çizelgesi ----------
-const LEAD=.7,TAIL=.8;const SC=[];{let t0=0;for(let i=1;i<=10;i++){const k=KEL[i],lead=i==1?1.3:i==7?2.2:LEAD,tail=i==10?4.2:i==7?2.6:TAIL;
+const LEAD=.7,TAIL=.8;const SC=[];{let t0=0;for(let i=1;i<=10;i++){const k=KEL[i],lead=i==1?1.3:LEAD,tail=i==10?4.2:i==7?1.4:TAIL;
   SC[i]={i,t0,lead,dur:lead+k.dur+tail,words:k.words};t0+=SC[i].dur}window.TOTAL=t0;}
 window.TIMELINE=SC.slice(1).map(s=>({i:s.i,ses:s.t0+s.lead,t0:s.t0,dur:s.dur}));
 // q(sahne,'kelime',n) -> sahne içi an
