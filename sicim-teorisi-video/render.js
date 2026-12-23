@@ -8,7 +8,7 @@ const grab=(p,t,q)=>p.evaluate(([t,q])=>{draw(t);return cv.toDataURL('image/jpeg
  fs.writeFileSync(`${OUT}/zaman.json`,JSON.stringify({T,tl:await p.evaluate(()=>TIMELINE),caps:await p.evaluate(()=>CAPS())}));
  const N=Math.round(T*FPS),K=4,t0=Date.now();let done=0;
  await Promise.all([...Array(K).keys()].map(async k=>{const[pg]=k?await open(b):[p];const a=Math.floor(N*k/K),z=Math.floor(N*(k+1)/K);
-  const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r',FPS,'-i','-','-an','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-vf','scale=in_range=full:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',`${OUT}/p${k}.mp4`],{stdio:['pipe','inherit','inherit']});
+  const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r',FPS,'-i','-','-an','-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p','-vf','scale=in_range=full:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',`${OUT}/p${k}.mp4`],{stdio:['pipe','inherit','inherit']});
   for(let i=a;i<z;i++){const f=await grab(pg,i/FPS,.95);if(!ff.stdin.write(f))await new Promise(r=>ff.stdin.once('drain',r));if(++done%300==0)console.log(done,'/',N,((Date.now()-t0)/1000|0)+'s')}
   ff.stdin.end();const code=await new Promise(r=>ff.on('close',r));if(code)throw Error('ffmpeg '+code)}));
  fs.writeFileSync(`${OUT}/liste.txt`,[...Array(K).keys()].map(k=>`file 'p${k}.mp4'`).join('\n'));await b.close()})();
