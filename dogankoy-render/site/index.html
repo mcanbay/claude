@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doğanköy proje sunumu</title>
+<meta name="claude:search" content="Doğanköy konut ve ticaret projesinin mimari sunum sayfası. Gerçekçi render galerisi, tanıtım filmi, tarayıcıda döndürülen 3D model (gece/gündüz ve kat kesiti) ve modelden ölçülen kat planları var. Beyaz zeminli, toprak tonlu, büyük görselli bir emlak ve mimarlık tanıtım sayfası.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1e1a19);--ink:light-dark(#2b2422,#f3ece6);--soft:light-dark(#665a54,#c4b6ac);--band:light-dark(#776860,#3a312d);--line:light-dark(#d9d0ca,#4a403b);--acc:light-dark(#8c6420,#dcb372);--oda:light-dark(#ece6e1,#3a322f);--salon:light-dark(#f7f4f1,#2b2523);--bal:light-dark(#e3cfa8,#6a5432);--cam:light-dark(#3d8d93,#7cc7cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2{font-weight:500;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(40px,7vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-weight:500;font-size:22px;margin:0}
+p{max-width:64ch;margin:.7em 0 0}
+.hero{position:relative;background:#2b2422}.hero img{width:100%;height:min(76vh,56.25vw);min-height:380px;object-fit:cover;object-position:42% 60%}
+.hero div{position:absolute;inset:0;padding:clamp(24px,4vw,56px) max(5vw,16px);color:#2b2020;background:linear-gradient(#f0d9d8cc,#f0d9d800 48%)}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:26em}
+.koyu{background:var(--band);color:#fff}.koyu p{color:#f3ebe5}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0}dt{font-size:15px;color:#f3ebe5}dd{margin:0;font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:500}dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
+@media(max-width:640px){dl{grid-template-columns:1fr 1fr}}
+#sahne{position:relative;height:min(74vh,720px);min-height:420px;margin-top:24px;background:#cfdbe2;touch-action:pan-y;overflow:hidden}#sahne canvas{display:block;position:absolute;inset:0}
+#dur{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:#2b2422;font-size:18px}progress{width:220px;accent-color:#8c6420}
+.kol{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:flex;align-items:center;gap:10px;min-height:44px;flex:1 1 280px}input[type=range]{flex:1;accent-color:var(--acc);height:44px}output{width:9.5em;font-variant-numeric:tabular-nums}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:26px}.gal button{padding:0;border:0;background:none;text-align:left;grid-column:span 2;color:inherit}.gal button.b{grid-column:span 3}.gal img{width:100%;aspect-ratio:16/9;object-fit:cover}.gal span{display:block;padding:8px 0 4px}
+@media(max-width:760px){.gal button,.gal button.b{grid-column:span 3}}@media(max-width:460px){.gal button,.gal button.b{grid-column:1/-1}}
+video{width:100%;aspect-ratio:16/9;margin-top:24px;background:#000}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:28px}@media(max-width:900px){.plan{grid-template-columns:1fr}}
+.plan svg{width:100%;display:block;margin:0 0 16px;max-height:460px}.plan text{font-size:.62px;fill:var(--ink);text-anchor:middle;font-weight:500}
+table{border-collapse:collapse;width:100%;margin-top:10px}td{padding:7px 0;border-top:1px solid var(--line)}td+td{text-align:right;font-variant-numeric:tabular-nums}tr.t td{font-weight:600;color:var(--acc)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px)}@media(max-width:760px){.iki{grid-template-columns:1fr}}ul{padding-left:1.1em;margin:.7em 0 0}li{margin:.3em 0}
+dialog{border:0;padding:0;background:#161211;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}dialog[open]{display:grid;grid-template-rows:1fr auto}dialog img{width:100%;height:100%;object-fit:contain;min-height:0}dialog .kol{padding:10px 16px;margin:0;justify-content:space-between}dialog button{background:#2b2422;color:#fff;border-color:#5a4d47}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><img src="img/08_gece_cadde.jpg" alt="Alacakaranlıkta cadde cephesi: aydınlatılmış kat şeritleri, ahşap balkon tavanları ve zemin katta vitrinler"><div><h1>Doğanköy</h1><p>Üç konut bloğu, ortada havuz ve cadde köşesini dönen ticari yapı.</p></div></header>
+<section class="band koyu"><dl class="in">
+<div><dt>daire: A ve B blokta 12’şer, C blokta 10</dt><dd>34</dd></div><div><dt>daire içi döşeme alanı</dt><dd>67–95 m²</dd></div><div><dt>ticari zemin döşemesi, yaklaşık</dt><dd>650 m²</dd></div><div><dt>açık havuz</dt><dd>6 × 12 m</dd></div></dl></section>
+
+<section class="band"><div class="in"><h2>Modeli gezin</h2><p>Döndürmek için sürükleyin, yaklaşmak için iki parmağınızı ya da Ctrl ile tekerleği kullanın. Kesit çubuğunu indirdikçe üst katlar kalkar ve dairelerin içi görünür.</p>
+<div id="sahne"><div id="dur"><span id="durt">3D model yükleniyor</span><progress id="pr" max="3460720" value="0"></progress></div></div>
+<div class="kol" id="gor"></div>
+<div class="kol"><button id="gece" aria-pressed="false">Gece</button><label for="kesit">Kesit<input id="kesit" type="range" min="1.5" max="21" step=".1" value="21"><output id="ko" for="kesit">Tüm yapı</output></label></div></div></section>
+
+<section class="band koyu"><div class="in"><h2>Tanıtım filmi</h2><video id="film" src="film.mp4" poster="img/06_aksam_genel.jpg" controls playsinline preload="metadata"></video></div></section>
+
+<section class="band"><div class="in"><h2>Görseller</h2><div class="gal" id="gal"></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><h2>Her katta iki daire</h2><p>Planlar modelden yatay kesitle çıkarıldı. Rakamlar net döşeme alanıdır (m²). Oda adları plana bakılarak verildi, modelde yazmıyor.</p><div class="plan" id="plan"></div></div></section>
+
+<section class="band koyu"><div class="in iki"><div><h2>Modelden gelenler</h2><ul><li>Blokların, ticari yapının, havuzun, duvarların ve yolların tüm geometrisi ve ölçüleri</li><li>Malzemelerin renk tonları</li><li>Kat hizalarındaki ışık çizgileri ve girişteki tabela</li></ul></div><div><h2>Temsili eklenenler</h2><ul><li>Ağaçlar, tepeler, araçlar, sokak lambaları, şezlong ve masalar</li><li>Perdeler ve salon mobilyaları</li><li>Ahşap, taş ve asfalt dokuları ile ışık şeritlerinin yanması</li><li>Güneş yönü: modelde yukarı yön kuzey kabul edildi</li></ul></div></div></section>
+
+<dialog id="dlg" aria-label="Büyük görsel"><img id="di" alt=""><div class="kol"><button id="dg">Önceki</button><span id="dt"></span><button id="ds">Sonraki</button><button id="dk">Kapat</button></div></dialog>
+<script id="pj" type="application/json">/*PLAN*/</script>
+<script>{
+const $=i=>document.getElementById(i);
+const G=[['06_aksam_genel','Akşam, doğudan genel görünüş',1],['02_cadde','Cadde cephesi, ikindi',1],['03_havuz','Havuz ve B blok'],['07_gece_havuz','Havuz, alacakaranlık'],['05_giris','Site girişi'],['01_kus_bakisi','Güneybatıdan kuş bakışı',1],['12_kus_dogu','Doğudan kuş bakışı',1],['04_ticari_kose','Ticari yapı, köşe'],['11_bahce','Ön bahçe'],['10_kuzey','Kuzey cephe'],['13_salon','C blok 3+1, örnek salon',1],['09_ust','Vaziyet, tam üstten',1]];
+$('gal').innerHTML=G.map((g,i)=>`<button class="${g[2]?'b':''}" data-i="${i}"><img loading="lazy" src="img/${g[0]}.jpg" alt=""><span>${g[1]}</span></button>`).join('');
+let n=0;const ac=i=>{n=(i+G.length)%G.length;$('di').src=`img/${G[n][0]}.jpg`;$('di').alt=$('dt').textContent=G[n][1];if(!$('dlg').open)$('dlg').showModal()};
+$('gal').onclick=e=>{const b=e.target.closest('button');if(b)ac(+b.dataset.i)};$('dg').onclick=()=>ac(n-1);$('ds').onclick=()=>ac(n+1);$('dk').onclick=()=>$('dlg').close();
+$('dlg').onkeydown=e=>{if(e.key=='ArrowLeft')ac(n-1);if(e.key=='ArrowRight')ac(n+1)};
+const P=JSON.parse($('pj').textContent),tr=x=>x.toFixed(1).replace('.',',');
+$('plan').innerHTML=Object.entries(P).map(([k,p])=>{const o=p.oda.filter(a=>a.yan=='sol').sort((a,b)=>b.m-a.m);let y=0;
+const ad=a=>a.t=='salon'?'Salon, mutfak ve hol':a.t=='balkon'?'Balkon':(k=='C'&&a.m==11.7)?'Islak hacim / servis':`Yatak odası ${++y}`;
+return `<article><svg viewBox="0 0 ${p.w} ${p.h}" role="img" aria-label="${k} blok kat planı">${p.oda.map(a=>`<path d="${a.d}" fill="var(--${a.t=='balkon'?'bal':a.t})"/>`).join('')}<path d="${p.kolon}" fill="var(--soft)"/><path d="${p.cek}" fill="var(--soft)"/><path d="${p.duvar}" fill="var(--ink)" fill-rule="evenodd"/><path d="${p.cam}" fill="var(--cam)"/>${p.oda.map(a=>`<text x="${a.x}" y="${a.y+.2}">${tr(a.m)}</text>`).join('')}</svg><h3>${k} blok, ${k=='C'?'3+1, 5 kat':'2+1, 6 kat'}</h3><table>${o.map(a=>`<tr><td>${ad(a)}</td><td>${tr(a.m)} m²</td></tr>`).join('')}<tr class="t"><td>Daire içi toplam</td><td>${tr(p.ic)} m²</td></tr></table></article>`}).join('');
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="gezgin.js"></script>
+</body></html>

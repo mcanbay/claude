@@ -1,0 +1,23 @@
+# Doğanköy: SketchUp modelinden render, film ve web sunumu
+
+SketchUp'tan alınan `.dae` dosyasını Blender (Cycles) ile gerçekçi görsellere, filme ve tarayıcıda gezilen 3D sayfaya çevirir. Model dosyası ve çıktılar depoda tutulmaz.
+
+```bash
+pip install bpy==5.3.1 numpy scipy pillow shapely OpenEXR
+python dae_oku.py model.dae m.npz            # COLLADA -> üçgenler (metre)
+python temizle.py m.npz mc.npz               # çift (ön/arka) yüzleri atar
+python varlik_indir.py v                     # Poly Haven (CC0) doku, gökyüzü, bitki
+python sahne.py mc.npz v sahne.blend         # sahneyi kurar
+python render.py sahne.blend v son hepsi 2560 40        # kareler; ör. "02,08" de olur
+python video.py sahne.blend v vk a_drone,b_cadde,c_havuz,d_ticari,e_gece 1600 12 6
+python ara_kare.py sahne.blend v vk a_drone vo 1600     # her çekim için: ara kareler
+bash film.sh vo film.mp4
+python plan.py mc.npz plan.json              # kat planı + döşeme alanları
+python web_veri.py mc.npz model.bin          # web görüntüleyici verisi
+```
+
+- Kamera ve ışıklar: `render.py` içindeki `KR` ve `IS`. Malzemeler: `sahne.py` içindeki `M`.
+- Dokular, MTL dosyasındaki ortalama renge eşitlenir; orijinal `.jpg` dokular gerekmez.
+- `ara_kare.py`: sahne sabit olduğu için her 6 karede bir gerçek render alınır, aradakiler derinlikten üretilir (denemede gerçek kareye göre 32 dB PSNR).
+- `site/index.html` içindeki `/*PLAN*/` yerine `plan.json` içeriği konur; `img/`, `film.mp4` ve `model.bin` aynı klasöre eklenir.
+- Çevre (ağaç, tepe, araç, mobilya) temsilidir. Kuzey yönü +Y kabul edilmiştir.
