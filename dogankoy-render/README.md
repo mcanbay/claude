@@ -24,6 +24,6 @@ python web_veri.py mc.npz model.bin          # web görüntüleyici verisi
 
 ## Yürünebilen gezinti (`gezinti/`)
 
-Sıra: `gez_geo.py` (örnek daireleri ayırır, kapıları açar) → `gez_isik.py` (2+1 ve 3+1 daireyi döşer, ışığını pişirir; `--mobilya` / `--kabuk` yalnız o parçayı yeniler) → `gez_varlik.py` (dokular, gökyüzü, ağaç resimleri) → `gez_paket.py … dis` ve `… daire` (web verisi). `gez.js` içindeki `__TOPLAM__`, üç `.bin` dosyasının toplam bayt sayısıyla değiştirilir.
+Sıra: `gez_geo.py` (örnek daireleri ayırır, kapıları açar) → `gez_isik.py` (2+1 ve 3+1 daireyi döşer, ışığını pişirir; `--mobilya` / `--kabuk` yalnız o parçayı yeniler) → `gez_varlik.py` (dokular, gökyüzü, ağaç resimleri) → `gez_paket.py … dis` ve `… daire` (web verisi). `gez.js` içindeki `__TOPLAM__`, üç `.json` dosyasının toplam bayt sayısıyla değiştirilir (`.bin` dosyaları `{"b64":"…"}` biçiminde JSON'a çevrilerek yayınlanır).
 
 Modelde olmayıp gezinti için eklenen veya değiştirilenler: iç kapılar ve mobilyalar, C blok zemin holünün döşemesi ve asansör kapısı, C blok 1. katta merdiven boşluğu korkuluğu; merdiven kolunun başını kapatan 11 cam korkuluk kaldırıldı.

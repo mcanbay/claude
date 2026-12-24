@@ -10,8 +10,10 @@ const ODA=[['B',6.3,[['Mutfak',53.78,56.63,179.05,183],['Hol',53.7,56.83,183,187
 const RENK={siva:'#a2958b',beyaz:'#dbd8d3',ahsap:'#fff',tavan:'#fff',koyu:'#39393c',sove:'#9a8d86',yol:'#fff',meydan:'#fff',asfalt:'#fff',kaldirim:'#fff',bordur:'#b1aea7',cim:'#bdb5a0',arazi:'#c6bd90',u_arazi:'#c6bd90',u_yol:'#8f9092',u_kaldirim:'#92807c',cakil:'#b7b4b0',seramik:'#cbc3b7',havuz:'#8fd0dc',deck:'#fff',pirinc:'#b88f4a',led:'#efe3bb',minder:'#ece7dd',hasir:'#8a7360',a_beyaz:'#e8e8e6',a_gri:'#777b80',a_lacivert:'#26344f',a_bordo:'#6b2226',a_cam:'#1b1f24',perde:'#ddd8cf'};
 const DOKU={ahsap:['ahsap',2],tavan:['tavan',2],yol:['yol',2.4],meydan:['meydan',3],asfalt:['asfalt',5],kaldirim:['kaldirim',1.6],cim:['cim',2.6],arazi:['cim',6],u_arazi:['cim',23],deck:['deck',1.6]};
 // --- yükleme
-const DOS={dis:'d/dis.bin',dB:'d/dB.bin',dC:'d/dC.bin'},TOP=__TOPLAM__;let al=0;
-const getir=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);const o=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await o.read();if(done)break;p.push(value);n+=value.length;al+=value.length;$('pr').value=100*al/TOP}const b=new Uint8Array(n);let k=0;for(const x of p){b.set(x,k);k+=x.length}return b.buffer};
+const DOS={dis:'d/dis.json',dB:'d/dB.json',dC:'d/dC.json'},TOP=__TOPLAM__;let al=0;
+const getir=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);const o=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await o.read();if(done)break;p.push(value);n+=value.length;al+=value.length;$('pr').value=100*al/TOP}const b=new Uint8Array(n);let k=0;for(const x of p){b.set(x,k);k+=x.length}
+  // dosya: {"b64":"..."} — .bin dosyaları herkese açık bağlantıda verilmediği için
+  const a=b.indexOf(58)+2,e=b.lastIndexOf(34),t=new Uint8Array(128);[...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'].forEach((c,i)=>t[c.charCodeAt(0)]=i);let m=e-a,y=0;while(b[a+m-1]==61){m--;y++}const o_=new Uint8Array((e-a)/4*3-y);for(let i=a,j=0;i<e;i+=4,j+=3){const v=t[b[i]]<<18|t[b[i+1]]<<12|t[b[i+2]]<<6|t[b[i+3]];o_[j]=v>>16;o_[j+1]=v>>8;o_[j+2]=v}return o_.buffer};
 const ac=buf=>{const hl=new DataView(buf).getUint32(0,true);return[JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),4+hl]};
 const Y=new THREE.TextureLoader(),doku=(u,tekrar,renk)=>new Promise((c,h)=>Y.load('d/'+u,t=>{if(tekrar)t.wrapS=t.wrapT=THREE.RepeatWrapping;if(renk)t.encoding=THREE.sRGBEncoding;if(/_e/.test(u)){t.generateMipmaps=false;t.minFilter=THREE.LinearFilter}t.anisotropy=u=='gok.jpg'?1:DK?4:8;c(t)},undefined,()=>h(Error(u))));
 
