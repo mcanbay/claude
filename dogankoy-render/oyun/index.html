@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Doğanköy çatışması</title>
+<meta name="claude:search" content="Haritası Doğanköy konut projesi olan birinci şahıs nişancı oyunu (FPS). Mavi ve turuncu takım botlarla oynanır, silahlar yerden toplanır, vurulan oyuncu anında dirilir, hedef skora ulaşan takım kazanır. Counter-Strike tarzı takım çatışması, bilgisayar ve telefonda oynanır.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap');
+:root{color-scheme:dark;--k:#1f1a17;--a:#d98f58;--y:#f6f1ea;--m:#5aa9ea;--t:#f2903f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#2a211b;color:var(--y);font:16px/1.4 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas#t{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+.oy canvas#t{cursor:none}
+button,select{font:600 16px/1 Figtree,system-ui,sans-serif;color:var(--y);background:#4a3c33;border:0;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}button:hover{background:#65513f}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#yuk,#menu,#son{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;overflow:auto}
+#yuk{background:#2a211b}#yuk b{font-size:34px;line-height:1.05}#yuk p{margin:0;color:#d8cdc0}progress{width:min(300px,70vw);height:8px;accent-color:var(--a)}
+#menu,#son{background:#1f1a17c8;z-index:5}#menu h1,#son h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0;font-weight:800}#menu p{margin:0;max-width:52ch;color:#e4dacd}
+.sec{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}.sec span{width:100%;font-size:14px;color:#d8cdc0}.sec button[aria-pressed=true]{background:var(--a);color:var(--k)}
+#basla,#tekrar{background:var(--a);color:var(--k);font-size:20px;font-weight:800;min-height:56px;padding:0 44px}#basla:hover,#tekrar:hover{background:#efa771}
+#tus{display:grid;grid-template-columns:auto auto;gap:2px 14px;text-align:left;font-size:15px;color:#d8cdc0}#tus b{color:var(--y)}
+input[type=range]{width:180px;height:30px;accent-color:var(--a)}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000a}
+#skor{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:2px;font-weight:800;font-size:24px;line-height:1}#skor b{padding:8px 16px;min-width:64px;text-align:center;color:#14100e;text-shadow:none}#skor b:first-child{background:var(--m);border-radius:10px 0 0 10px}#skor b:last-child{background:var(--t);border-radius:0 10px 10px 0}
+#can{position:absolute;left:16px;bottom:14px;font-weight:800;font-size:36px;line-height:1}#can small,#mer small{font-size:16px;font-weight:600}#cc{width:150px;height:8px;background:#0008;border-radius:4px;margin-top:6px;overflow:hidden}#cc i{display:block;height:100%;background:var(--y);width:100%}
+#mer{position:absolute;right:16px;bottom:14px;text-align:right;font-weight:800;font-size:36px;line-height:1}#mer p{margin:0 0 4px;font-size:16px;font-weight:600}
+#akis{position:absolute;top:12px;right:12px;display:grid;gap:4px;justify-items:end;font-size:14px;font-weight:600}#akis div{background:#1f1a17b8;border-radius:6px;padding:4px 9px}#akis .ben{background:#7a2f22d8}.m{color:var(--m)}.t{color:var(--t)}
+#radar{position:absolute;left:12px;top:12px;width:150px;height:150px;border-radius:50%;background:#1f1a17a0}
+#nis{position:absolute;left:50%;top:50%;width:0;height:0}#nis i{position:absolute;background:#fff;box-shadow:0 0 2px #000}#nis i:nth-child(1),#nis i:nth-child(2){width:2px;height:9px;left:-1px}#nis i:nth-child(3),#nis i:nth-child(4){height:2px;width:9px;top:-1px}
+#isa{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#fff 46% 54%,transparent 54%)}#isa.k{filter:sepia(1) saturate(9) hue-rotate(-40deg)}
+#yon{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px;opacity:0;background:conic-gradient(from -22deg,#ff4a32 44deg,transparent 0);-webkit-mask:radial-gradient(transparent 108px,#000 110px 126px,transparent 128px);mask:radial-gradient(transparent 108px,#000 110px 126px,transparent 128px)}
+#vur{position:absolute;inset:0;opacity:0;box-shadow:inset 0 0 130px 20px #b3200f}
+#msj{position:absolute;left:0;right:0;top:27%;text-align:center;font-weight:800;font-size:clamp(20px,4vw,30px);opacity:0}#al{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-weight:600}
+#durbun{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 38vmin,#000 38.4vmin)}#durbun::before,#durbun::after{content:"";position:absolute;background:#000}#durbun::before{left:50%;top:0;bottom:0;width:1px}#durbun::after{top:50%;left:0;right:0;height:1px}
+#tablo{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:#1f1a17e6;border-radius:12px;padding:14px 18px;width:min(560px,92vw);display:grid;grid-template-columns:1fr 1fr;gap:20px}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:3px 4px;text-align:right}td:first-child,th:first-child{text-align:left}.benim{font-weight:800}
+.dk{position:fixed;pointer-events:auto;border-radius:50%;width:62px;height:62px;min-height:0;padding:0;font-size:13px;background:#1f1a17a8;display:none}.dok .dk{display:block}#dAt{right:20px;bottom:104px;width:88px;height:88px;background:#b8512ec8;font-size:17px}#dZ{right:122px;bottom:92px}#dD{right:122px;bottom:164px}#dS{right:34px;bottom:204px}#dN{right:106px;bottom:236px}.dok #radar{width:104px;height:104px}.dok #akis{top:58px;font-size:13px}
+#kol{position:fixed;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #ffffffa0;background:#00000030;pointer-events:none}#kol i{position:absolute;left:33px;top:33px;width:42px;height:42px;border-radius:50%;background:#ffffffc8}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="t" tabindex="0" aria-label="Oyun alanı"></canvas>
+<div id="hud" hidden><div id="vur"></div><div id="durbun" hidden></div><div id="yon"></div><canvas id="radar" width="300" height="300"></canvas><div id="skor"><b>0</b><b>0</b></div><div id="akis"></div><div id="nis"><i></i><i></i><i></i><i></i></div><div id="isa"></div><div id="msj"></div><div id="al"></div>
+<div id="can"><span>100</span> <small>can</small><div id="cc"><i></i></div></div><div id="mer"><p></p><span></span></div><div id="tablo" hidden></div>
+<button class="dk" id="dAt">Ateş</button><button class="dk" id="dZ">Zıpla</button><button class="dk" id="dD">Doldur</button><button class="dk" id="dS">Silah</button><button class="dk" id="dN">Nişan</button></div>
+<div id="kol" hidden><i></i></div>
+<div id="menu" hidden><h1>Doğanköy çatışması</h1><p>Mavi takımdasın. Bıçakla başlarsın, silahlar yerde: üstünden geçince alırsın. Vurulunca anında dirilirsin. İlk <b id="hdf">60</b> vuruşa ulaşan takım kazanır.</p>
+<div class="sec" id="zor"><span>Botlar</span><button>Kolay</button><button aria-pressed="true">Orta</button><button>Zor</button></div>
+<div class="sec" id="say"><span>Takım büyüklüğü</span><button>3'e 3</button><button aria-pressed="true">5'e 5</button><button>8'e 8</button></div>
+<label class="sec"><span>Bakış hassasiyeti</span><input type="range" id="has" min="30" max="220" value="100"></label>
+<button id="basla">Oyna</button><div id="tus"></div></div>
+<div id="son" hidden><h1></h1><p></p><button id="tekrar">Yeniden oyna</button></div>
+<div id="yuk"><b>Doğanköy çatışması</b><p id="yt">Harita yükleniyor</p><progress id="pr" max="100" value="0"></progress></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="ek.js"></script><script src="oyun.js"></script><script src="gez.js"></script>
+</body></html>

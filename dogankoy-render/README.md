@@ -27,3 +27,12 @@ python web_veri.py mc.npz model.bin          # web görüntüleyici verisi
 Sıra: `gez_geo.py` (örnek daireleri ayırır, kapıları açar) → `gez_isik.py` (2+1 ve 3+1 daireyi döşer, ışığını pişirir; `--mobilya` / `--kabuk` yalnız o parçayı yeniler) → `gez_varlik.py` (dokular, gökyüzü, ağaç resimleri) → `gez_paket.py … dis` ve `… daire` (web verisi). `gez.js` içindeki `__TOPLAM__`, üç `.json` dosyasının toplam bayt sayısıyla değiştirilir (`.bin` dosyaları `{"b64":"…"}` biçiminde JSON'a çevrilerek yayınlanır).
 
 Modelde olmayıp gezinti için eklenen veya değiştirilenler: iç kapılar ve mobilyalar, C blok zemin holünün döşemesi ve asansör kapısı, C blok 1. katta merdiven boşluğu korkuluğu; merdiven kolunun başını kapatan 11 cam korkuluk kaldırıldı.
+
+## Oyun (`oyun/`)
+
+Haritası bu proje olan, botlara karşı takım çatışması. `gezinti/gez.js` haritayı ve çarpışmayı kurar; `window.OYUN` tanımlıysa kalan işi `oyun/oyun.js` üstlenir.
+
+- `ek.js`: yalnız oyunda olan C blok zemin - 1. kat merdiveni (modelde yok).
+- `ag.js`: botların yürüyüş ağını hesaplar (`AG_HESAP`), sonucu `ag.json`.
+- `oyun.js`: silahlar, botlar, dirilme, ses, arayüz. `index.html`: menü ve göstergeler.
+- Yayın klasörü: `index.html`, `ek.js`, `oyun.js`, `ag.json`, toplam boyutu yazılmış `gez.js` ve turun `d/` verisi.

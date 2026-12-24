@@ -39,9 +39,9 @@ const kur=async()=>{
     const f=new Float32Array(p.v[1]*3),ix=new Uint32Array(bufs[0],o2+p.i[0]*4,p.i[1]);for(let i=0;i<f.length;i++)f[i]=P[p.v[0]*3+i]*p.s;
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f,3));g.setAttribute('ao',new THREE.BufferAttribute(A.subarray(p.v[0],p.v[0]+p.v[1]),1,true));g.setIndex(new THREE.BufferAttribute(ix,1));g.computeVertexNormals();
     const c=p.k=='cam'||p.k=='vitrin',z=['asfalt','kaldirim','bordur','arazi','cim','yol','meydan'].includes(p.k)||p.k.startsWith('u_'),q=new THREE.Mesh(g,c?cam(p.k=='cam'?'.10':'.16'):p.k=='su'?su:mal(p.k));q.castShadow=!c&&!z&&p.k!='su';q.receiveShadow=!c&&p.k!='su'&&!p.k.startsWith('u_');q.renderOrder=c?3:p.k=='su'?2:0;S.add(q);
-    if(!['su','perde','led'].includes(p.k)&&!p.k.startsWith('u_'))CT.push([f,ix])}
+    if(!['su','perde','led'].includes(p.k)&&!p.k.startsWith('u_'))CT.push([f,ix,c?1:0])}
   // C blok 1. kat: modelde merdiven boşluğunun kenarı açık; düşmeyi önleyen cam korkuluk eklendi
-  {const a=85.9-X0,b=87.21-X0,y=183.75-Y0,f=new Float32Array([a,y,5.1,b,y,5.1,b,y,6,a,y,5.1,b,y,6,a,y,6]),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f,3));const q=new THREE.Mesh(g,cam('.12'));q.renderOrder=3;S.add(q);CT.push([f])}
+  if(window.OYUN)window.OYUN.ek({S,CT,mal,X0,Y0});else{const a=85.9-X0,b=87.21-X0,y=183.75-Y0,f=new Float32Array([a,y,5.1,b,y,5.1,b,y,6,a,y,5.1,b,y,6,a,y,6]),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f,3));const q=new THREE.Mesh(g,cam('.12'));q.renderOrder=3;S.add(q);CT.push([f])}
   // örnek daireler: ışığı önceden hesaplanmış yüzeyler
   const kd=new THREE.Vector4(.955,.952,.94,0),ALB={duvar:kd,tavan:new THREE.Vector4(.97,.97,.965,0),zemin:new THREE.Vector4(1,1,1,1),banyo:new THREE.Vector4(.86,.85,.83,2)};
   for(const [i,ob] of [[1,0],[2,2]]){
@@ -62,10 +62,10 @@ const kur=async()=>{
 
   // --- çarpışma ızgarası
   const HC=.5,GX=-58,GY=-33,NX=232,NY=126;let nt=0;for(const [f,i] of CT)nt+=i?i.length/3:f.length/9;
-  const T=new Float32Array(nt*9),N=new Float32Array(nt*3),kut=new Int16Array(nt*4),say=new Uint32Array(NX*NY+1);let k=0;
-  for(const [f,ix] of CT){const n=ix?ix.length:f.length/3;for(let i=0;i<n;i+=3){const o=k*9;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let j=0;j<3;j++){const v=(ix?ix[i+j]:i+j)*3;const x=T[o+j*3]=f[v],y=T[o+j*3+1]=f[v+1];T[o+j*3+2]=f[v+2];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const CF=new Uint8Array(nt),T=new Float32Array(nt*9),N=new Float32Array(nt*3),kut=new Int16Array(nt*4),say=new Uint32Array(NX*NY+1);let k=0;
+  for(const [f,ix,cf=0] of CT){const n=ix?ix.length:f.length/3;for(let i=0;i<n;i+=3){const o=k*9;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let j=0;j<3;j++){const v=(ix?ix[i+j]:i+j)*3;const x=T[o+j*3]=f[v],y=T[o+j*3+1]=f[v+1];T[o+j*3+2]=f[v+2];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
       const ax=T[o+3]-T[o],ay=T[o+4]-T[o+1],az_=T[o+5]-T[o+2],bx=T[o+6]-T[o],by=T[o+7]-T[o+1],bz=T[o+8]-T[o+2];let nx=ay*bz-az_*by,ny=az_*bx-ax*bz,nz=ax*by-ay*bx;const l=Math.hypot(nx,ny,nz)||1;N[k*3]=nx/l;N[k*3+1]=ny/l;N[k*3+2]=nz/l;
-      const c0=Math.max(0,Math.floor((x0-.21-GX)/HC)),c1=Math.min(NX-1,Math.floor((x1+.21-GX)/HC)),d0=Math.max(0,Math.floor((y0-.21-GY)/HC)),d1=Math.min(NY-1,Math.floor((y1+.21-GY)/HC));kut.set([c0,c1,d0,d1],k*4);for(let d=d0;d<=d1;d++)for(let c=c0;c<=c1;c++)say[d*NX+c+1]++;k++}}
+      const c0=Math.max(0,Math.floor((x0-.21-GX)/HC)),c1=Math.min(NX-1,Math.floor((x1+.21-GX)/HC)),d0=Math.max(0,Math.floor((y0-.21-GY)/HC)),d1=Math.min(NY-1,Math.floor((y1+.21-GY)/HC));kut.set([c0,c1,d0,d1],k*4);for(let d=d0;d<=d1;d++)for(let c=c0;c<=c1;c++)say[d*NX+c+1]++;CF[k]=cf;k++}}
   for(let i=1;i<say.length;i++)say[i]+=say[i-1];const LI=new Uint32Array(say[NX*NY]),im=say.slice();for(let i=0;i<nt;i++){const b=i*4;for(let d=kut[b+2];d<=kut[b+3];d++)for(let c=kut[b];c<=kut[b+1];c++)LI[im[d*NX+c]++]=i}
   const huc=(x,y)=>{const c=Math.floor((x-GX)/HC),d=Math.floor((y-GY)/HC);return c<0||d<0||c>=NX||d>=NY?-1:d*NX+c};
   const ADIM=.36,BOY=1.62,YR=.2,zemin=(x,y,z)=>{const h=huc(x,y);let e=z>-.6?-.02:-9;if(h<0)return e;for(let q=say[h];q<say[h+1];q++){const i=LI[q];if(Math.abs(N[i*3+2])<.55)continue;const o=i*9,ax=T[o]-x,ay=T[o+1]-y,bx=T[o+3]-x,by=T[o+4]-y,cx=T[o+6]-x,cy=T[o+7]-y,u=bx*cy-by*cx,v=cx*ay-cy*ax,w=ax*by-ay*bx;if((u<0||v<0||w<0)&&(u>0||v>0||w>0))continue;const s=u+v+w;if(!s)continue;const zz=(u*T[o+2]+v*T[o+5]+w*T[o+8])/s;if(zz<z+ADIM&&zz>e)e=zz}return e};
@@ -74,6 +74,7 @@ const kur=async()=>{
   const a_=new V3(),b_=new V3(),c_=new V3(),pt=new V3(),tri=new THREE.Triangle(a_,b_,c_),yk=new V3(),IT=[.56,.95,1.35,1.7];
   const carp=p=>{tv=tavan(p.x,p.y,p.z);for(let t=0;t<3;t++){let d=0;const h=huc(p.x,p.y);if(h<0)return;for(let q=say[h];q<say[h+1];q++){const i=LI[q];if(Math.abs(N[i*3+2])>.72)continue;const o=i*9,z0=Math.min(T[o+2],T[o+5],T[o+8]),z1=Math.max(T[o+2],T[o+5],T[o+8]);if(z1<p.z+ADIM||z0>p.z+1.85)continue;a_.fromArray(T,o);b_.fromArray(T,o+3);c_.fromArray(T,o+6);
         for(const y of IT){if(y+.12>tv)break;pt.set(p.x,p.y,p.z+y);tri.closestPointToPoint(pt,yk);const dx=p.x-yk.x,dy=p.y-yk.y,dz=pt.z-yk.z,m=dx*dx+dy*dy+dz*dz;if(m<YR*YR){const l=Math.hypot(dx,dy);if(l<1e-5)continue;const r=Math.sqrt(YR*YR-dz*dz)-l;if(r>1e-4){p.x+=dx/l*r;p.y+=dy/l*r;d=1}}}}if(!d)break}};
+  if(window.OYUN)return window.OYUN.kur({S,C,R,gs,zaman,T,N,CF,LI,say,HC,GX,GY,NX,NY,huc,zemin,carp,tavan,X0,Y0,DK});
   const HV=[2.2,8.5,-3.5,8.8]; // havuz: içine yürünmez
   const O={p:new V3(),v:0,yaw:0,eg:0,goz:0,boy:BOY};
   const yuru=(dx,dy)=>{const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.08));for(let i=0;i<n;i++){const e=O.p.clone();O.p.x+=dx/n;O.p.y+=dy/n;carp(O.p);O.p.x=Math.min(56,Math.max(-56,O.p.x));O.p.y=Math.min(28,Math.max(-31,O.p.y));
