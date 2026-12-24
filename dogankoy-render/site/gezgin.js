@@ -1,13 +1,13 @@
-// Doğanköy 3D görüntüleyici: model.bin = uint32 başlık uzunluğu + JSON başlık + int16 konumlar + uint32 indeksler
+// Doğanköy 3D görüntüleyici: model.json içindeki b64 = uint32 başlık uzunluğu + JSON başlık + int16 konumlar + uint32 indeksler
 {
 const $=i=>document.getElementById(i),kap=$('sahne');
 const RENK={siva:'#9f9187',beyaz:'#e9e6e2',ahsap:'#6d5a4d',tavan:'#a57a55',koyu:'#37373a',sove:'#9a8d86',yol:'#6d6e6d',meydan:'#a5a3a0',asfalt:'#5b5c5e',kaldirim:'#92807c',bordur:'#b1aea7',cim:'#6f8a45',arazi:'#8c9a5f',cakil:'#b7b4b0',seramik:'#cbc3b7',havuz:'#8fd0dc',deck:'#a58c71',pirinc:'#b88f4a',led:'#efe3bb',cam:'#8fb0b8',vitrin:'#a9c0c4',su:'#2f9fbd'};
 const GOR={'Genel':[[-62,70,78],[6,4,2]],'Cadde':[[-50,5,34],[4,8,0]],'Havuz':[[12,9,19],[1,4,-6]],'Ticari köşe':[[86,9,30],[36,5,0]],'Kuzey':[[52,24,-62],[0,7,0]],'Üstten':[[16,150,.1],[16,0,0]]};
 const hata=t=>{$('dur').hidden=false;$('dur').style.display='';$('durt').textContent=t;$('pr').hidden=true};
 const yukle=async()=>{
-  const r=await fetch('model.bin');if(!r.ok)throw Error(r.status);const o=r.body.getReader(),p=[];let n=0;
+  const r=await fetch('model.json');if(!r.ok)throw Error(r.status);const o=r.body.getReader(),p=[];let n=0;
   for(;;){const{done,value}=await o.read();if(done)break;p.push(value);n+=value.length;$('pr').value=n}
-  const b=new Uint8Array(n);let k=0;for(const x of p){b.set(x,k);k+=x.length}return b.buffer};
+  const t=new TextDecoder();let s='';for(const x of p)s+=t.decode(x,{stream:true});return Uint8Array.from(atob(JSON.parse(s).b64),c=>c.charCodeAt(0)).buffer};
 const kur=buf=>{
   const hl=new DataView(buf).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl)));
   const nv=H.p.reduce((a,p)=>a+p.v[1],0),v0=4+hl,i0=v0+Math.ceil(nv*6/4)*4,V=new Int16Array(buf,v0,nv*3);

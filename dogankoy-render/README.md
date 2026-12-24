@@ -19,7 +19,7 @@ python web_veri.py mc.npz model.bin          # web görüntüleyici verisi
 - Kamera ve ışıklar: `render.py` içindeki `KR` ve `IS`. Malzemeler: `sahne.py` içindeki `M`.
 - Dokular, MTL dosyasındaki ortalama renge eşitlenir; orijinal `.jpg` dokular gerekmez.
 - `ara_kare.py`: sahne sabit olduğu için her 6 karede bir gerçek render alınır, aradakiler derinlikten üretilir (denemede gerçek kareye göre 32 dB PSNR).
-- `site/index.html` içindeki `/*PLAN*/` yerine `plan.json` içeriği konur; `img/`, `film.mp4` ve `model.bin` aynı klasöre eklenir.
+- `site/index.html` içindeki `/*PLAN*/` yerine `plan.json` içeriği konur; `img/`, `film.mp4` ve `model.json` (`{"b64": model.bin}`) aynı klasöre eklenir.
 - Çevre (ağaç, tepe, araç, mobilya) temsilidir. Kuzey yönü +Y kabul edilmiştir.
 
 ## Yürünebilen gezinti (`gezinti/`)
