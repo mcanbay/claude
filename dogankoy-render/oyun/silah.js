@@ -41,4 +41,4 @@ const ciz=(C,B,a)=>{const d=D[su],P=gorunum[su].P,dt=a.dt,b=M[su].b;E.gir=Math.m
   C2.quaternion.copy(C.quaternion);kok.quaternion.copy(C.quaternion).multiply(RX);C2.fov=C.aspect<1?66:52;C2.aspect=C.aspect;C2.updateProjectionMatrix();R.autoClear=false;R.clearDepth();R.render(S2,C2);R.autoClear=true};
 // ilk kullanımda takılmasın diye her şey ekran kartına önceden gönderilir
 const isit=()=>{for(const t of TIP){gorunum[t].g.visible=true;for(const k of ['mG','mE'])for(const m of ['map','normalMap','roughnessMap'])if(M[t][k][m])R.initTexture(M[t][k][m])}alev.visible=true;KV[0].visible=true;R.compile(S2,C2);R.render(S2,C2);for(const t of TIP)gorunum[t].g.visible=t==su;alev.visible=false;KV[0].visible=false};
-return{dunya,tak,ates,ciz,isik,isit,botAlev,M,D,kabza:{bicak:[-.03,0],tabanca:[.01,-.06],hafif:[.05,-.09],pompa:[-.05,-.05],tufek:[.06,-.08],keskin:[.0,-.05]}}};
+return{env,dunya,tak,ates,ciz,isik,isit,botAlev,M,D,kabza:{bicak:[-.03,0],tabanca:[.01,-.06],hafif:[.05,-.09],pompa:[-.05,-.05],tufek:[.06,-.08],keskin:[.0,-.05]}}};

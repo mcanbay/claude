@@ -46,3 +46,13 @@ Gerçek ölçülü modeller. Kalaşnikof (`ak.py`), pompalı (`pompa.py`) ve haf
     python paket.py PISMIS SITE/s                # oyunun s/ klasörü
 
 `oyun/silah.js` bu verileri yükler; elde tutuş, nişan, şarjör değiştirme, mekanizma ve kovan hareketleri oradadır.
+
+### Askerler (`oyun/asker/`)
+
+Gövde, iskelet ve ağırlıklar MakeHuman/MPFB verisinden gelir (CC0). Üniforma küçük bir kumaş çözücüyle gövdenin üstüne serilir; kask, çelik yelek, gözlük, dizlik ve botlar kodla modellenir.
+
+    MH=.../mpfb2/ python asker.py CIKTI --on     # önizleme
+    MH=.../mpfb2/ python asker.py CIKTI          # düşük çokgenli model, iki takım rengi, normal ve pürüzlülük dokuları
+    python paket.py CIKTI SITE/a                 # oyunun a/ klasörü
+
+`oyun/asker.js` yürüme, koşma, çömelme, nişan alma, silahı iki elle tutma ve düşme hareketlerini her karede hesaplar; hazır animasyon kullanılmaz.

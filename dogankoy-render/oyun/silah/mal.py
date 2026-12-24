@@ -47,13 +47,13 @@ def yap(ad,olc=1.0,cikis='renk'):
         cr=N('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].position=.08;e[0].color=(.040,.009,.004,1);e[1].position=.9;e[1].color=(.46,.17,.052,1);x=e.new(.42);x.color=(.17,.043,.013,1);x=e.new(.66);x.color=(.31,.090,.025,1);L(mk,cr.inputs[0])
         # katmanlı kontrplak çizgileri
         w=N('ShaderNodeTexWave');w.bands_direction='Y';w.inputs['Scale'].default_value=95;w.inputs['Distortion'].default_value=.8;L(tc,w.inputs['Vector']);taban=kar(ara(w.outputs[1],.3,.9,0,.30),cr.outputs[0],(.11,.028,.010));taban=kar(ara(lek,.35,.7,0,.35),taban,(.12,.035,.012));kab=bw.outputs[0]
-    elif ad=='kumas':
+    elif ad in('kumas','kaskkumas'):
         taban=kar(ara(gur(26,2,.5),.47,.52),renk,tuple(v*.45 for v in renk));taban=kar(ara(gur(31,2,.5,None),.58,.62,0,.8),taban,(.075,.095,.12));kab=None
     else:taban=kar(ara(lek,.3,.75,0,.55),renk,tuple(v*1.7 for v in renk));kab=None
     c=kar(asn,taban,kr);c=kar(mat('SUBTRACT',1,mat('ADD',mat('MULTIPLY',kir,.6),.4)),c,(.004,.0035,.003))
     ruz=mat('ADD',mat('ADD',mat('MULTIPLY',asn,kpz-pz),pz),mat('MULTIPLY',mat('SUBTRACT',lek,.5),.34));ruz=mat('ADD',ruz,mat('MULTIPLY',mat('SUBTRACT',1,kir),.25))
     b=N('ShaderNodeBump');b.inputs['Strength'].default_value=kg;b.inputs['Distance'].default_value=.0006
-    if ad in('kumas','eldiven'):
+    if ad in('kumas','kaskkumas','eldiven','maske','yelek','canta'):
         v1=N('ShaderNodeTexWave');v1.inputs['Scale'].default_value=190;v1.bands_direction='X';v2=N('ShaderNodeTexWave');v2.inputs['Scale'].default_value=190;v2.bands_direction='Z';L(tc,v1.inputs['Vector']);L(tc,v2.inputs['Vector']);yk=mat('ADD',mat('MULTIPLY',v1.outputs[1],v2.outputs[1]),mat('MULTIPLY',ince,.5))
     else:yk=mat('ADD',mat('MULTIPLY',gur(ks,4,.6),1),mat('MULTIPLY',ciz,-1.2*as_))
     if kab:yk=mat('ADD',yk,mat('MULTIPLY',kab,2.5))
