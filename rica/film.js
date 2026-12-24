@@ -24,7 +24,7 @@ const KAM = {
   kalabalik: { g: [0, 1.75, 5.0], h: [0, -.50, -2.0], fov: .50, en: .95 }, kalabalik2: { g: [.35, 1.75, 3.6], h: [.9, -.35, -3.0], fov: .46, en: .8 },
   harita: { g: [.12, -1.4, 5.8], h: [.12, .12, 0], fov: .66, en: 1.08 }, harita2: { g: [.3, -2.6, 5.9], h: [.3, .15, 0], fov: .66, en: 1.12 },
   uzak: { g: [-9, 3.0, 33], h: [-1, 4.4, 0], fov: .50, en: .75 }, uzak2: { g: [-6, 2.6, 27], h: [-.6, 4.4, 0], fov: .48, en: .75 },
-  kaya: { g: [8.5, 2.1, 10.5], h: [0, 3.0, 0], fov: .56, en: .85 }, ev: { g: [-3.6, 2.5, 6.2], h: [-.55, 2.75, 0], fov: .60, en: .85 }, kaya2: { g: [5.0, 5.6, 9.5], h: [0, 3.5, 0], fov: .6, en: .85 }, el: { g: [2.4, 4.4, 6.8], h: [0, 4.35, 0], fov: .5, en: .7 },
+  kaya: { g: [8.5, 2.1, 10.5], h: [0, 3.0, 0], fov: .56, en: .85 }, ev: { g: [-5.2, 2.6, 9.0], h: [-.55, 3.2, 0], fov: .60, en: .70, yuk: .08 }, kaya2: { g: [5.0, 5.6, 9.5], h: [0, 3.5, 0], fov: .6, en: .85 }, el: { g: [2.4, 4.4, 6.8], h: [0, 4.35, 0], fov: .5, en: .7 },
   yukari: { g: [10, 17, 24], h: [0, 1, -4], fov: .62, en: .9 }, bosluk: { g: [0, 0, 6], h: [0, 0, 0], fov: .62, en: .8, yuk: 0 }, yazi: { g: [0, 0, 5], h: [0, 0, 0], fov: .62, en: 1.42, yuk: .05 }
 };
 let kamA = KAM.giris, kamB = KAM.giris, kamT = 0, kamS = 1, sek = { a: 'yuz', b: 'yuz', t0: 0, s: 0 };
@@ -119,9 +119,9 @@ async function sIsik() {
 }
 async function sNermin() {
   Ses.muzik('fener', { gir: 6, ses: .95 }); Ses.duzey('deniz', .8, 4); kamera('kaya', 9); await bekle(3.5); await de('nermin', { ara: .8 });
-  Ses.muzik('telsiz', { gir: 1.2, ses: .55 }); ust('Kuzgun Burnu Feneri, telsiz kaydı'); ton('lamba', .85, 2.4); await bekle(1.2); await de('n_gemilere', { ara: .8 }); kamera('ev', 16); await de('kez', { ara: .5 });
+  Ses.muzik('telsiz', { gir: 1.2, ses: .55 }); $('ust').classList.add('yan'); ust('Kuzgun Burnu Feneri, telsiz kaydı'); ton('lamba', .85, 2.4); await bekle(1.2); await de('n_gemilere', { ara: .8 }); kamera('ev', 16); await de('kez', { ara: .5 });
   await de('n_hayir1', { ara: .7 }); await de('n_hayir2', { ara: .6 }); await de('n_hayir3', { ara: .7 }); await de('n_hayir4', { ara: .9 }); await de('ihtiyac', { ara: .5 }); kamera('kaya2', 20); await de('n_gemi', { ara: .7 }); await de('n_biri', { ara: 1.8 });
-  Ses.sus('telsiz', .6); ust(); ton('lamba', 0, .3); Ses.cal('sondu', { ses: .5 }); await bekle(1.8); await de('dokunmadim', { ara: 1 }); await de('sondurmedim', { ara: 1.5 });
+  Ses.sus('telsiz', .6); ust(); setTimeout(() => $('ust').classList.remove('yan'), 800); ton('lamba', 0, .3); Ses.cal('sondu', { ses: .5 }); await bekle(1.8); await de('dokunmadim', { ara: 1 }); await de('sondurmedim', { ara: 1.5 });
   if (sonduren) { await de('sen', { ara: 2.4 }); } else await de('sen_degil', { ara: 2 }); 
 }
 let dur = 0;
@@ -184,9 +184,10 @@ function kare(ms) {
 let basladi = false, taktiSn = 0, hazirSn = 0;
 function duraklat() { if (!basladi) return; const d = Ses.ctx.state === 'running'; d ? Ses.dur() : Ses.sur(); $('dur').setAttribute('aria-pressed', d); $('dur').setAttribute('aria-label', d ? 'Sürdür' : 'Duraklat'); film.classList.toggle('durdu', d); }
 $('dur').onclick = duraklat; let ses1 = true; $('sesi').onclick = () => { ses1 = !ses1; Ses.sessiz(!ses1); $('sesi').setAttribute('aria-pressed', !ses1); };
+window.addEventListener('unhandledrejection', e => { if (e.reason instanceof Iptal) e.preventDefault(); });
 document.addEventListener('visibilitychange', () => { if (basladi && document.hidden && Ses.ctx.state === 'running') duraklat(); });
 let gizle; const canlan = () => { film.classList.add('hareket'); clearTimeout(gizle); gizle = setTimeout(() => film.classList.remove('hareket'), 2600); }; film.addEventListener('pointermove', canlan); film.addEventListener('pointerdown', canlan);
-$('basa').onclick = () => { $('son').classList.remove('gir'); $('son').hidden = true; Ses.hepsiniSus(2); ara.clear(); Object.assign(U, { gun: 0, safak: .2, lamba: 0, koz: 0, tutus: 0, kirp: 1, nefes: .5, koy: 0, gor: 0, ucus: 0, parla: 0, kirmizi: 0, sicak: 0, guc: 1 }); renk(RENK.gunAlt, RENK.gunUst, 3); nesil++; bekleyenler = []; ton('gun', 1, 3); ton('safak', 0, 2); taktiSn = 0; oyna(0); sek = { a: 'fener', b: 'yuz', t0: Ses.t, s: 3 }; kamera('yuz', 3); };
+$('basa').onclick = () => { $('son').classList.remove('gir'); $('son').hidden = true; Ses.hepsiniSus(2); ara.clear(); $('ust').classList.remove('yan'); Object.assign(U, { gun: 0, safak: .2, lamba: 0, koz: 0, tutus: 0, kirp: 1, nefes: .5, koy: 0, gor: 0, ucus: 0, parla: 0, kirmizi: 0, sicak: 0, guc: 1 }); renk(RENK.gunAlt, RENK.gunUst, 3); nesil++; bekleyenler = []; ton('gun', 1, 3); ton('safak', 0, 2); taktiSn = 0; oyna(0); sek = { a: 'fener', b: 'yuz', t0: Ses.t, s: 3 }; kamera('yuz', 3); };
 (async () => {
   const V = await (await fetch('veri.json')).json(), N = MOBIL ? 62000 : 110000; Motor.var = Motor.kur($('tuval'), N); if (!Motor.var) $('yok').hidden = false; await Promise.race([Promise.all([document.fonts.load('600 100px "Instrument Sans"', 'RİCA'), document.fonts.load('900 100px "Vollkorn"', 'HAYIR')]), new Promise(r => setTimeout(r, 2500))]).catch(() => { });
   const yap = { yuz: () => Sekil.yuz(N, V), ad: () => Sekil.yazi(N, 'RİCA', '600 330px "Instrument Sans", sans-serif', 3.3), hayir: () => Sekil.yazi(N, 'HAYIR', '900 330px Vollkorn, serif', 4.0) }; for (const k of ['tohum', 'kure', 'zihin', 'sehir', 'kalabalik', 'harita', 'fener', 'bosluk']) yap[k] = () => Sekil[k](N); yap.dunya = () => Sekil.dunya(N, V);

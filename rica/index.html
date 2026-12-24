@@ -38,6 +38,7 @@ button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
 #film:not(.gece) #alt { text-shadow: 0 0 20px #e6ebe4, 0 0 10px #e6ebe4, 0 0 5px #e6ebe4, 0 0 2px #e6ebe4 }
 #ust, #ipucu { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; opacity: 0; transition: opacity .7s; font-variant-numeric: tabular-nums; margin: 0 }
 #ust { top: max(5vh, 26px); font-size: 17px; font-weight: 500 }
+@media (min-aspect-ratio: 1/1) { #ust.yan { text-align: left; padding-left: max(4vw, 26px) } }
 #ipucu { bottom: max(3.4vh, 20px); font-size: 16px } #ust.gir { opacity: .85 } #ipucu.gir { opacity: .72 }
 
 #secim { position: absolute; left: 0; right: 0; bottom: max(19vh, 128px); display: flex; justify-content: center; gap: 16px; opacity: 0; transition: opacity .4s; padding: 0 20px } #secim.gir { opacity: 1 }
