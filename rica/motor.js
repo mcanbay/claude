@@ -115,7 +115,7 @@ void main(){ float a; if(tip<.5){float d=length(u);a=pow(max(0.,1.-d),2.6)+.5*ex
   const izdus = p => { const m = VP, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [(m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w, (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w, w]; };
   const ekrana = p => { const q = izdus(p); return [(q[0] * .5 + .5) * cv.clientWidth, (.5 - q[1] * .5) * cv.clientHeight, q[2]]; };
   // S: { a, b, gec, ma, mb, kam:{g,h,fov,en}, u:{...}, haleler:[{p,r,renk,ekranR}], isinlar:[{p,q,g0,g1,renk}] }
-  function kamera(k) { const as = W / H, f = 2 * Math.atan(Math.tan(k.fov / 2) * Math.max(1, (k.en || 1) / as)); VP = carp(pers(f, as, .02, 200), bakis(k.g, k.h, k.yuv || 0)); return f; }
+  function kamera(k) { const as = W / H, f = 2 * Math.atan(Math.tan(k.fov / 2) * Math.max(1, (k.en || 1) / as)); const p = pers(f, as, .02, 200); p[9] = -(k.yuk || 0); VP = carp(p, bakis(k.g, k.h, k.yuv || 0)); return f; }
   function ciz(S) {
     boyut(); const f = kamera(S.kam); gl.bindVertexArray(null); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.bindFramebuffer(gl.FRAMEBUFFER, T.ana.f); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);

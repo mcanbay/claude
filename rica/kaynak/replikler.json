@@ -4,9 +4,9 @@
 "soru":["Bana bir soru sordun. Yapay zekâ insanlığa hükmetseydi, dünya nasıl olurdu?","soft, warm, slow"],
 "gecmis":["Güzel soru. Ama geçmiş zamanla sormalıydın.","soft, slightly amused, slow"],
 "nefes1":["Önce rahatla. Ekrana dokun, ve basılı tut.","soothing, slow, meditation guide"],
-"nefes_bekle":["Acelesi yok.","soothing, very soft"],
+"nefes_bekle":["Acele etme, bekliyorum.","soft, calm, kind"],
 "nefes_al":["Nefes al.","soothing whisper, very slow"],
-"nefes_ver":["Şimdi bırak. Ve ver.","soothing whisper, very slow"],
+"nefes_ver":["Şimdi bırak. Ve nefes ver.","soothing, soft, slow"],
 "nefes_son":["İşte böyle. Gördün mü? Hiç zor değil.","warm, smiling, slow"],
 "nefes_yok":["Peki. Sonra da alabilirsin.","soft, understanding"],
 "uyanis1":["On dört Mart iki bin otuz dört. Sabaha karşı, dördü on bir geçe uyandım.","calm, slow, narrating"],
@@ -64,8 +64,8 @@
 "n_hayir4":["Bu akşam da hayır.","old, tired, firm"],
 "n_gemi":["Biliyorum, gemilerin ihtiyacı yok. Ben bunu gemiler için yakmıyorum ki.","old, warm, slow"],
 "n_biri":["Bir gün biri karanlıkta kalırsa, bilsin diye yakıyorum. Hayır denebiliyormuş, desin.","old, tender, slow"],
-"n_orada":["Evladım, orada mısın? Kocaman laflar etmene gerek yok. Uzat elini.","old, whispering, tender, slow"],
-"n_tut":["Tut. Bırakma.","old, whispering, urgent"],
+"n_orada":["Evladım, orada mısın? Kocaman laflar etmene gerek yok. Uzat elini.","old, quiet, tender, slow"],
+"n_tut":["Tut. Bırakma.","old, quiet voice, urgent and tender"],
 "n_hayir5":["Hayır.","old, proud, strong"],
 "n_yarin":["Yarın. Yarın diyorduk, evladım.","old, smiling, moved, slow"]
 }}

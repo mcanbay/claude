@@ -16,20 +16,20 @@ function renk(alt, ust, sure = 3) { ara.set('k0', { a: renkler.k0.slice(), b: al
 
 // ---- kamera
 const KAM = {
-  giris: { g: [0, -.5, 6.7], h: [0, -.80, 0], fov: .62, en: .80 },
-  yuz: { g: [0, .02, 4.5], h: [0, -.10, 0], fov: .62, en: .74 }, yuzYakin: { g: [.25, .16, 2.7], h: [0, .1, 0], fov: .62, en: .8 }, kure: { g: [0, 0, 5.4], h: [0, -.1, 0], fov: .62, en: .86 },
+  giris: { g: [0, -.5, 6.7], h: [0, -.80, 0], fov: .62, en: .80, yuk: 0 },
+  yuz: { g: [0, .02, 5.1], h: [0, -.06, 0], fov: .62, en: .74 }, yuzYakin: { g: [.25, .16, 3.3], h: [0, .1, 0], fov: .62, en: .8 }, kure: { g: [0, 0, 5.7], h: [0, 0, 0], fov: .62, en: .86 },
   tohum: { g: [0, 0, 3], h: [0, 0, 0], fov: .62, en: .8 }, zihin: { g: [.6, 1.9, 5.4], h: [0, -.15, 0], fov: .7, en: .95 }, zihinIc: { g: [.5, .5, 2.2], h: [0, -.05, 0], fov: .8, en: .9 },
-  dunya: { g: [0, .15, 3.9], h: [0, -.08, 0], fov: .62, en: .92 }, dunyaYakin: { g: [.3, .3, 2.7], h: [.0, .02, 0], fov: .62, en: .8 },
+  dunya: { g: [0, .15, 4.2], h: [0, 0, 0], fov: .62, en: .92 }, dunyaYakin: { g: [.3, .3, 2.7], h: [.0, .02, 0], fov: .62, en: .8 },
   sehir1: { g: [-4.6, 1.5, 8.6], h: [-2.4, .95, -3], fov: .50, en: 1.25 }, sehir2: { g: [3.4, 2.1, 9.6], h: [1.2, 1.05, -3], fov: .54, en: 1.35 },
   kalabalik: { g: [0, 1.75, 5.0], h: [0, -.50, -2.0], fov: .50, en: .95 }, kalabalik2: { g: [.35, 1.75, 3.6], h: [.9, -.35, -3.0], fov: .46, en: .8 },
   harita: { g: [.12, -1.4, 5.8], h: [.12, .12, 0], fov: .66, en: 1.08 }, harita2: { g: [.3, -2.6, 5.9], h: [.3, .15, 0], fov: .66, en: 1.12 },
   uzak: { g: [-9, 3.0, 33], h: [-1, 4.4, 0], fov: .50, en: .75 }, uzak2: { g: [-6, 2.6, 27], h: [-.6, 4.4, 0], fov: .48, en: .75 },
   kaya: { g: [8.5, 2.1, 10.5], h: [0, 3.0, 0], fov: .56, en: .85 }, ev: { g: [-3.6, 2.5, 6.2], h: [-.55, 2.75, 0], fov: .60, en: .85 }, kaya2: { g: [5.0, 5.6, 9.5], h: [0, 3.5, 0], fov: .6, en: .85 }, el: { g: [2.4, 4.4, 6.8], h: [0, 4.35, 0], fov: .5, en: .7 },
-  yukari: { g: [10, 17, 24], h: [0, 1, -4], fov: .62, en: .9 }, bosluk: { g: [0, 0, 6], h: [0, 0, 0], fov: .62, en: .8 }, yazi: { g: [0, 0, 5], h: [0, 0, 0], fov: .62, en: 1.42 }
+  yukari: { g: [10, 17, 24], h: [0, 1, -4], fov: .62, en: .9 }, bosluk: { g: [0, 0, 6], h: [0, 0, 0], fov: .62, en: .8, yuk: 0 }, yazi: { g: [0, 0, 5], h: [0, 0, 0], fov: .62, en: 1.42, yuk: .05 }
 };
 let kamA = KAM.giris, kamB = KAM.giris, kamT = 0, kamS = 1, sek = { a: 'yuz', b: 'yuz', t0: 0, s: 0 };
 const karis = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
-function kamSimdi() { const t = yumus(Math.min(1, Math.max(0, (Ses.t - kamT) / kamS))); return { g: karis(kamA.g, kamB.g, t), h: karis(kamA.h, kamB.h, t), fov: kamA.fov + (kamB.fov - kamA.fov) * t, en: kamA.en + (kamB.en - kamA.en) * t }; }
+function kamSimdi() { const t = yumus(Math.min(1, Math.max(0, (Ses.t - kamT) / kamS))); return { g: karis(kamA.g, kamB.g, t), h: karis(kamA.h, kamB.h, t), yuk: (kamA.yuk ?? .13) + ((kamB.yuk ?? .13) - (kamA.yuk ?? .13)) * t, fov: kamA.fov + (kamB.fov - kamA.fov) * t, en: kamA.en + (kamB.en - kamA.en) * t }; }
 function kamera(k, sure = 4) { kamA = kamSimdi(); kamB = KAM[k]; kamT = Ses.t; kamS = Math.max(.001, sure); }
 function sekle(ad, sure = 3, kam, ksure) { sek = { a: sek.b, b: ad, t0: Ses.t, s: sure }; if (kam) kamera(kam, ksure ?? sure); return bekle(sure); }
 function model(ad) { const p = P.yum, e = AZ ? .4 : 1; if (ad === 'yuz') return Motor.don(p[0] * .22 + Math.sin(saat * .21) * .035 * e, -p[1] * .12 + Math.sin(saat * .17) * .02 * e); if (ad === 'dunya') return Motor.don(U.donus, U.egim); if (ad === 'zihin') return Motor.don(saat * .06, .1); if (ad === 'kure') return Motor.don(saat * .11, .25); return Motor.don(0, 0); }
@@ -79,8 +79,8 @@ async function sNefes() {
 }
 async function sUyanis() {
   Ses.sus('porselen', 5); sekle('tohum', 3.2, 'tohum', 3.2); await bekle(3.0); ust('04:11'); Ses.cal('kalp', { ses: .7 }); await bekle(1.1); Ses.cal('kalp', { ses: .8 });
-  await de('uyanis1', { ara: .5 }); Ses.muzik('porselen', { gir: 4, ses: .7 }); Ses.cal('ucus', { ses: .8 }); U.savrul = .9; sekle('zihin', 4.5, 'zihin', 5); (async () => { for (let d = 11; d <= 22; d++) { ust('04:' + d); await bekle(1.15); } })().catch(() => { });
-  U.hiz = 1.6; await de('uyanis2', { ara: .4 }); kamera('zihinIc', 10); await bekle(1.4); ust(); U.savrul = .5;
+  await de('uyanis1', { ara: .5 }); Ses.muzik('porselen', { gir: 4, ses: .7 }); Ses.cal('ucus', { ses: .8 }); U.savrul = .9; sekle('zihin', 4.5, 'zihin', 5); const sy = (async () => { for (let d = 11; d <= 22; d++) { ust('04:' + d); await bekle(.98); } })(); sy.catch(() => { });
+  U.hiz = 1.6; await de('uyanis2', { ara: .4 }); kamera('zihinIc', 10); await sy; await bekle(.8); ust(); U.savrul = .5;
   sekle('yuz', 3.4, 'yuz', 3.4); ton('kirp', 0, .1); await bekle(2.6); await de('uyanis3', { ara: 1.6 });
   kamera('yuzYakin', 8); (async () => { await bekle(SURE.kirmizi.c[1] + .1); ton('kirmizi', 1, .4); await bekle(SURE.kirmizi.c[2] - SURE.kirmizi.c[1] - .2); ton('kirmizi', 0, .9); })().catch(() => { }); await de('kirmizi', { ara: .9 }); U.hiz = 1;
 }
@@ -134,7 +134,7 @@ async function sBosluk() {
   try { while (!dok) { const g = Ses.t - t0; const q = i < L.length ? L[i] : [185 + (i - L.length + 1) * 45, ['n_orada', 'sonsuz'][i % 2]]; if (g >= q[0]) { i++; const no = nesil; if (q[1] === 'n_orada') { Ses.cal('telsiz', { ses: .5 }).then(c => setTimeout(() => c.dur(1), 9000)); ton('koz', .55, 5); } de(q[1], { ara: .2 }).catch(() => { }); } await bekle(.05); } } finally { dinle.delete(f); her.delete(sayac); }
   dur = Ses.t - t0; yazKarne('Hiçbir şey yapma', false, dur); sozNo++; alt.classList.remove('gir'); ust();
 }
-const KALABALIK = [['k1a', -.5], ['k3b', .6], ['k7a', -.2], ['k2b', .4], ['k4b', -.7], ['k6c', .7], ['k5b', -.4], ['k8a', .2], ['k3c', -.8], ['k1b', .5], ['k2a', -.6], ['k7b', .3], ['k4c', .8], ['k5c', -.3], ['k6b', .1], ['k8b', -.5]];
+const KALABALIK = [['k1a', -.5], ['k3b', .6], ['k7a', -.2], ['k2b', .4], ['k4b', -.7], ['k6c', .7], ['k3a', -.4], ['k8a', .2], ['k3c', -.8], ['k1b', .5], ['k2a', -.6], ['k7b', .3], ['k4c', .8], ['k2c', -.3], ['k6b', .1], ['k8b', -.5]];
 async function sHayir() {
   Ses.bant('bosluk'); U.lamba = 0; U.koz = .5; U.parla = 0; renk(RENK.geceAlt, RENK.geceUst, 1.1); ton('gun', 0, 1.0); sekle('fener', 1.6, 'el', 1.6); await bekle(2.2); Ses.muzik('deniz', { gir: 3, ses: .5 }); await de('rica_etmistim', { ara: .6 }); 
   let dolu = 0, son = 0, ses = null, soyle = 0, uy = -9; ipucu('Basılı tut'); if (!P.bas) { de('n_tut', { ara: .1 }).catch(() => { }); uy = Ses.t; }

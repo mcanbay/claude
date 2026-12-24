@@ -28,14 +28,15 @@ def baslar(x,sr,cum):
         j=max(A)[1] if A else int(b); out.append(round(max(0,j/sr-.06),2)); son=j
     return out
 def yaz(k,x,sr): sf.write('/tmp/_s.wav',x,sr); subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/_s.wav','-ac','1','-ar','44100','-b:a','80k',f'{KOK}/ses/s_{k}.mp3'],check=True)
+BAS=json.load(open(K+'/baslar.json')) if os.path.exists(K+'/baslar.json') else {}
 CUM={};SURE={};eksik=[]
 for w in 'on':
     for k,v in R[w].items():
         CUM[k]=[GOR.get(c,c) for c in re.findall(r'[^.?!]+[.?!]+',v[0])]; CUM[k]=[c.strip() for c in CUM[k]]; CUM[k]=[GOR.get(c,c) for c in CUM[k]]
         f=f'{ham}/{k}{SEC.get(k,"")}.wav'
         if not os.path.exists(f): eksik.append(k); SURE[k]={'s':round(1+len(v[0])*.075,2),'c':[round(sum(map(len,CUM[k][:i]))*.075,2) for i in range(len(CUM[k]))]}; continue
-        x,sr=sf.read(f); x=seviye(kirp(x,sr),sr,.115 if w=='o' else .125); yaz(k,x,sr); SURE[k]={'s':round(len(x)/sr,2),'c':baslar(x,sr,CUM[k])}
-for i in range(1,9):   # kalabalık: her kayıttan üç "hayır"
+        x,sr=sf.read(f); x=seviye(kirp(x,sr),sr,.115 if w=='o' else .125); yaz(k,x,sr); SURE[k]={'s':round(len(x)/sr,2),'c':[h if b is None else b for h,b in zip(baslar(x,sr,CUM[k]),BAS.get(k) or [None]*9)]}
+for i in (1,2,3,4,6,7,8):   # kalabalık: her kayıttan üç "hayır"
     f=f'{ham}/k{i}{SEC.get("k%d"%i,"")}.wav'
     if not os.path.exists(f): eksik.append(f'k{i}'); continue
     x,sr=sf.read(f); x=seviye(kirp(x,sr),sr,.12); e=zarf(x,sr,.04); s=e>e.max()*.07; par=[];i0=None
