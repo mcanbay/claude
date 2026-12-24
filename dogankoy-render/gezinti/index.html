@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Doğanköy içinde gezinti</title>
+<meta name="claude:search" content="Doğanköy konut ve ticaret projesinin içinde yürünebilen 3D modeli. Ziyaretçi bahçede, havuz başında, merdivenlerde, döşenmiş 2+1 ve 3+1 örnek dairelerde ve çarşı önünde klavye, fare ya da dokunmayla dolaşır; asansörle kat değiştirir. Birinci şahıs mimari tur, sanal gezinti, virtual walkthrough.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap');
+:root{color-scheme:dark;--k:#1f1a17;--a:#c9824f;--y:#f6f1ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#8fa9bf;color:var(--y);font:16px/1.4 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}canvas:active{cursor:grabbing}
+.kart{position:fixed;background:#1f1a17d9;border-radius:12px}
+#yer{top:12px;left:12px;padding:9px 14px;max-width:calc(100% - 84px)}#yer h1{font-size:14px;font-weight:400;margin:0;color:#d8cdc0}#yer p{margin:0;font-weight:700;font-size:18px;line-height:1.2}
+#tam{top:12px;right:12px;width:44px;height:44px;padding:0;display:grid;place-items:center}
+button{font:600 15px/1 Figtree,system-ui,sans-serif;color:var(--y);background:#1f1a17d9;border:0;border-radius:10px;min-height:44px;padding:0 15px;cursor:pointer;white-space:nowrap;flex:none}
+button:hover{background:#3a302a}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#git{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px 14px;overflow-x:auto;scrollbar-width:none}#git::-webkit-scrollbar{display:none}@media(min-width:900px){#git{justify-content:center}}
+#asn{bottom:84px;left:50%;transform:translateX(-50%);padding:12px 14px;max-width:calc(100% - 24px)}#asn p{margin:0 0 8px;font-weight:700}#asn div{display:flex;gap:6px;flex-wrap:wrap}#asn button{background:#4a3c33;min-width:46px;padding:0 12px}#asn button:hover{background:#65513f}#asn button[aria-current=true]{background:var(--a);color:#1f1a17}
+#ip{bottom:84px;left:12px;padding:10px 14px;max-width:min(340px,calc(100% - 24px));font-size:15px;transition:opacity .6s}
+#kol{position:fixed;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #ffffffa0;background:#00000030;pointer-events:none}#kol i{position:absolute;left:33px;top:33px;width:42px;height:42px;border-radius:50%;background:#ffffffc8}
+#yuk{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#2a211b;text-align:center;padding:20px}#yuk b{font-size:34px;line-height:1.05}#yuk p{margin:0;color:#d8cdc0}progress{width:min(300px,70vw);height:8px;accent-color:var(--a)}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="t" tabindex="0" aria-label="Yürünebilen 3D model"></canvas>
+<div class="kart" id="yer"><h1>Doğanköy içinde gezinti</h1><p id="ad" aria-live="polite">Site girişi</p></div>
+<button id="tam" aria-label="Tam ekran"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
+<div class="kart" id="asn" hidden><p>Asansör: kat seç</p><div></div></div>
+<div class="kart" id="ip"></div>
+<div id="kol" hidden><i></i></div>
+<nav id="git" aria-label="Hazır noktalar"></nav>
+<div id="yuk"><b>Doğanköy</b><p id="yt">Model yükleniyor</p><progress id="pr" max="100" value="0"></progress></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="gez.js"></script>
+</body></html>

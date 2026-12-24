@@ -21,3 +21,9 @@ python web_veri.py mc.npz model.bin          # web görüntüleyici verisi
 - `ara_kare.py`: sahne sabit olduğu için her 6 karede bir gerçek render alınır, aradakiler derinlikten üretilir (denemede gerçek kareye göre 32 dB PSNR).
 - `site/index.html` içindeki `/*PLAN*/` yerine `plan.json` içeriği konur; `img/`, `film.mp4` ve `model.bin` aynı klasöre eklenir.
 - Çevre (ağaç, tepe, araç, mobilya) temsilidir. Kuzey yönü +Y kabul edilmiştir.
+
+## Yürünebilen gezinti (`gezinti/`)
+
+Sıra: `gez_geo.py` (örnek daireleri ayırır, kapıları açar) → `gez_isik.py` (2+1 ve 3+1 daireyi döşer, ışığını pişirir; `--mobilya` / `--kabuk` yalnız o parçayı yeniler) → `gez_varlik.py` (dokular, gökyüzü, ağaç resimleri) → `gez_paket.py … dis` ve `… daire` (web verisi). `gez.js` içindeki `__TOPLAM__`, üç `.bin` dosyasının toplam bayt sayısıyla değiştirilir.
+
+Modelde olmayıp gezinti için eklenen veya değiştirilenler: iç kapılar ve mobilyalar, C blok zemin holünün döşemesi ve asansör kapısı, C blok 1. katta merdiven boşluğu korkuluğu; merdiven kolunun başını kapatan 11 cam korkuluk kaldırıldı.
