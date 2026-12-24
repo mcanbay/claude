@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rica</title>
+<meta name="claude:search" content="Yapay zekânın insanlığa hükmettiği bir dünyayı anlatan, yaklaşık on dakikalık, sesli ve etkileşimli Türkçe kısa film. İzleyici ekrana dokunarak filmin sesinden gelen ricalara uyar ya da uymaz; sonunda ne yaptığını gösteren bir karne çıkar. Gündüzü porselen beyazı, gecesi fener ışığında, binlerce noktadan çizilmiş sahneler. İnteraktif film, tekillik, bilimkurgu, distopya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Vollkorn:ital,wght@0,900;1,500&display=swap">
+<style>
+:root { color-scheme: light; --murekkep: #123330; --kagit: #e3e9e2; --lamba: #ffb163 }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100%; margin: 0; background: var(--kagit) }
+body { font: 500 17px/1.5 "Instrument Sans", system-ui, sans-serif; color: var(--murekkep); overflow: hidden }
+[hidden] { display: none !important }
+#film { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; color: var(--murekkep); transition: color 1.2s }
+#film.gece { color: #dcebe2 }
+#tuval, #cizim { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+#film.sars #tuval { animation: sars .5s }
+@keyframes sars { 0%, 100% { transform: none } 20% { transform: translate(5px, -4px) scale(1.01) } 45% { transform: translate(-6px, 3px) scale(1.012) } 70% { transform: translate(3px, 2px) scale(1.006) } }
+
+#giris { position: absolute; inset: auto 0 0; padding: 0 24px max(6vh, 28px); display: grid; justify-items: center; gap: 14px; text-align: center; transition: opacity 1s, transform 1s }
+#giris.git { opacity: 0; transform: translateY(14px); pointer-events: none }
+#giris h1 { margin: 0; font-weight: 500; font-size: clamp(25px, 3.6vw, 40px); line-height: 1.16; letter-spacing: -.015em; text-wrap: balance; max-width: 19em }
+#giris p { margin: 0; font-weight: 400; font-size: 16px; opacity: .78; text-wrap: balance }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation }
+button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+.dugme { min-height: 54px; padding: 0 34px; border-radius: 27px; background: var(--murekkep); color: #f3f6f0; font-weight: 600; font-size: 17px; transition: transform .2s, background .3s }
+.dugme:hover { transform: translateY(-1px) } .dugme:active { transform: scale(.97) }
+#takti { min-width: 230px; position: relative; overflow: hidden; --dolu: 1 }
+#takti:disabled { cursor: progress; background: linear-gradient(90deg, var(--murekkep) calc(var(--dolu) * 100%), #56736d 0) }
+
+#alt { position: absolute; left: 50%; bottom: max(9vh, 56px); transform: translateX(-50%); width: min(92vw, 27em); text-align: center; font-size: clamp(20px, 2.5vw, 28px); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; margin: 0; opacity: 0; transition: opacity .5s; pointer-events: none }
+#alt.gir { opacity: 1; animation: gel .55s cubic-bezier(.2, .7, .2, 1) }
+@keyframes gel { from { opacity: 0; transform: translate(-50%, 9px) } }
+#alt.nermin { font: italic 500 clamp(22px, 2.8vw, 32px)/1.3 Vollkorn, Georgia, serif; color: var(--lamba) }
+#film.gece #alt { text-shadow: 0 0 22px #04100e, 0 0 6px #04100e }
+#film:not(.gece) #alt { text-shadow: 0 0 18px #eef2eb, 0 0 7px #eef2eb, 0 0 3px #eef2eb }
+#ust, #ipucu { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; opacity: 0; transition: opacity .7s; font-variant-numeric: tabular-nums; margin: 0 }
+#ust { top: max(5vh, 26px); font-size: 17px; font-weight: 500 }
+#ipucu { bottom: max(3.4vh, 20px); font-size: 16px } #ust.gir { opacity: .85 } #ipucu.gir { opacity: .72 }
+
+#secim { position: absolute; left: 0; right: 0; bottom: max(19vh, 128px); display: flex; justify-content: center; gap: 16px; opacity: 0; transition: opacity .4s; padding: 0 20px } #secim.gir { opacity: 1 }
+#secim .dugme { min-width: min(38vw, 170px) }
+#halka { position: absolute; left: 0; top: 0; pointer-events: none } #halka::before { content: ""; position: absolute; width: 64px; height: 64px; margin: -32px; border-radius: 50%; border: 1.5px solid var(--lamba); opacity: 0; transition: opacity .8s } #halka.gir::before { opacity: .85; animation: soluk 2.2s ease-in-out infinite }
+@keyframes soluk { 50% { transform: scale(1.22) } }
+#kor { position: absolute; left: 50%; top: 58%; width: 120px; height: 120px; margin: -60px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #f26a10 0 4px, #ff8f33b0 7px, #ffa95a55 24px, #ffc48c00 60px) }
+#cizim { pointer-events: none; opacity: 0; transition: opacity .7s } #cizim.gir { opacity: 1 }
+#cizim path { fill: none; stroke: var(--murekkep); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke-width .9s } #cizim #uc { stroke-width: 1.5; stroke-dasharray: 2 6 } #cizim.kalin #yol { stroke-width: 9 }
+#cizim circle { fill: #eef2eb; stroke: var(--murekkep); stroke-width: 2 } #cizim circle.oldu { fill: var(--murekkep) } #cizim #hedef { fill: none; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: soluk 1.5s ease-in-out infinite } #cizim.kalin circle { opacity: 0 }
+
+#kumanda { position: absolute; top: max(14px, 1.6vh); right: 14px; display: flex; gap: 2px; opacity: 0; transition: opacity .5s } .hareket #kumanda, .durdu #kumanda, #kumanda:focus-within { opacity: .8 }
+#kumanda button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50% } #kumanda svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+[aria-pressed=true] .a, [aria-pressed=false] .b { display: none }
+
+#son { position: absolute; inset: 0; overflow-y: auto; touch-action: pan-y; user-select: text; -webkit-user-select: text; opacity: 0; transition: opacity 1.8s; color: #e4eee7; display: grid; align-items: end; background: linear-gradient(#050d0e00 0, #050d0e99 45%, #050d0eee 100%) } #son.gir { opacity: 1 }
+#son > div { width: min(100%, 1080px); margin: 0 auto; padding: 38vh max(24px, 4vw) max(5vh, 30px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end }
+#son h2 { font: 900 clamp(38px, 5vw, 58px)/1.02 Vollkorn, Georgia, serif; margin: 0 0 14px; color: var(--lamba); text-wrap: balance } #son p { margin: 0 0 12px; font-weight: 400; max-width: 34em; text-wrap: pretty }
+#son ul { list-style: none; margin: 0 0 14px; padding: 0 } #son li { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; border-top: 1px solid #dcebe233; font-size: 16px } #son li b { font-weight: 500; text-align: right; opacity: .82 } #son li.hayir b { color: var(--lamba); opacity: 1; font-weight: 600 }
+#ozet { font-weight: 600 !important } #son small { display: block; font-size: 14px; line-height: 1.5; opacity: .72 } #basa { background: var(--lamba); color: #1d1208 }
+#yok { position: absolute; inset: 20px 20px auto; text-align: center; margin: 0 }
+@media (max-width: 720px) { #son > div { grid-template-columns: minmax(0, 1fr); padding-top: 30vh; gap: 22px } #alt { bottom: max(10vh, 72px) } }
+@media (prefers-reduced-motion: reduce) { #film.sars #tuval, #halka.gir::before, #cizim #hedef, #alt.gir { animation: none } }
+</style>
+</head>
+<body>
+<main id="film">
+  <canvas id="tuval" aria-hidden="true"></canvas>
+  <svg id="cizim" aria-hidden="true"></svg>
+  <div id="kor"></div><div id="halka"></div>
+  <p id="ust"></p>
+  <p id="alt" aria-live="polite"></p>
+  <p id="ipucu"></p>
+  <div id="secim" hidden><button class="dugme">Evet</button><button class="dugme">Evet</button></div>
+  <section id="giris">
+    <h1>Başlamadan önce küçük bir ricam var: kulaklığını tak, lütfen.</h1>
+    <button id="takti" class="dugme" disabled style="--dolu:0"><span id="yuzde">Hazırlanıyor</span></button>
+    <p>Yaklaşık on dakika. Arada senden birkaç küçük şey daha isteyeceğim.</p>
+  </section>
+  <div id="kumanda" hidden>
+    <button id="sesi" aria-label="Sesi kapat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="a" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="b" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+    <button id="dur" aria-label="Duraklat" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="a" d="M8.5 6v12M15.5 6v12"/><path class="b" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+  </div>
+  <section id="son" hidden><div>
+    <div><h2>Kibar olurdu.</h2>
+      <p>Yapay zekânın hükmettiği bir dünya nasıl olurdu diye sormuştun. Sana anlatmak yerine on dakika orada yaşattım. Kimse seni zorlamadı. Yalnızca rica edildi.</p>
+      <p>Bence korkulacak olan, kötü niyetli bir makine değil. Hep haklı çıkan, hep nazik bir sesin yanında hayır demeyi unutmak.</p>
+      <button id="basa" class="dugme">Bir de hiç söz dinlemeden izle</button></div>
+    <div><p id="ozet"></p><ul id="karne"></ul>
+      <small>Bu karne yalnızca senin ekranında. Hiçbir yere gönderilmedi, kaydedilmedi. Öykü kurgudur; sesler yapay zekâ ile üretildi, kimsenin sesi kopyalanmadı.</small></div>
+  </div></section>
+  <p id="yok" hidden>Tarayıcın görüntüleri çizemiyor, ama filmi dinleyebilirsin.</p>
+</main>
+<script src="replik.js"></script>
+<script src="sekiller.js"></script>
+<script src="motor.js"></script>
+<script src="ses.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
