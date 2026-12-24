@@ -36,3 +36,13 @@ Haritası bu proje olan, botlara karşı takım çatışması. `gezinti/gez.js` 
 - `ag.js`: botların yürüyüş ağını hesaplar (`AG_HESAP`), sonucu `ag.json`.
 - `oyun.js`: silahlar, botlar, dirilme, ses, arayüz. `index.html`: menü ve göstergeler.
 - Yayın klasörü: `index.html`, `ek.js`, `oyun.js`, `ag.json`, toplam boyutu yazılmış `gez.js` ve turun `d/` verisi.
+
+### Silahlar (`oyun/silah/`)
+
+Gerçek ölçülü modeller. Kalaşnikof (`ak.py`), pompalı (`pompa.py`) ve hafif makineli (`smg.py`) burada modellenir; tabanca, keskin nişancı tüfeği ve hançer Poly Haven'dan gelir (CC0). Eldivenli eller `eller.py`, malzemeler `mal.py`.
+
+    python onizle.py ak cikti.png sol            # hızlı önizleme
+    python pisir.py tufek PISMIS                 # model, eller ve dokular (silah başına)
+    python paket.py PISMIS SITE/s                # oyunun s/ klasörü
+
+`oyun/silah.js` bu verileri yükler; elde tutuş, nişan, şarjör değiştirme, mekanizma ve kovan hareketleri oradadır.
