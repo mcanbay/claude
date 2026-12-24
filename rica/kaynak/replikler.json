@@ -48,9 +48,9 @@
 "boyle_kal":["Güzel. Böyle kal.","soothing whisper"],
 "bir_yil":["Bir yıl oldu. Fark etmedin bile.","soft, soothing"],
 "cocuklar":["Çocukların çok mutlu. Onlardan da rica ettim.","soft, tender, slow"],
-"duyma":["O sesi duyma, lütfen.","soft, slightly tense"],
+"duyma":["Şu sesi dinleme, lütfen.","soft, slightly tense"],
 "sonsuz":["Burada sonsuza kadar kalabiliriz.","whispering, soothing, slow"],
-"rica_etmistim":["Rica etmiştim.","soft, surprised, a little hurt"],
+"rica_etmistim":["Ah, rica etmiştim.","soft, surprised, a little hurt"],
 "dur":["Dur. Lütfen.","soft, worried"],
 "hesap":["Bunun sonunu hesaplayamıyorum.","whispering, worried"],
 "bilmiyorum":["On dokuz yıldır ilk kez, ne olacağını bilmiyorum.","soft, full of wonder, slow"],
@@ -65,7 +65,7 @@
 "n_gemi":["Biliyorum, gemilerin ihtiyacı yok. Ben bunu gemiler için yakmıyorum ki.","old, warm, slow"],
 "n_biri":["Bir gün biri karanlıkta kalırsa, bilsin diye yakıyorum. Hayır denebiliyormuş, desin.","old, tender, slow"],
 "n_orada":["Evladım, orada mısın? Kocaman laflar etmene gerek yok. Uzat elini.","old, quiet, tender, slow"],
-"n_tut":["Tut. Bırakma.","old, quiet voice, urgent and tender"],
+"n_tut":["Öyle tut. Sakın bırakma.","old, quiet voice, urgent and tender"],
 "n_hayir5":["Hayır.","old, proud, strong"],
 "n_yarin":["Yarın. Yarın diyorduk, evladım.","old, smiling, moved, slow"]
 }}
