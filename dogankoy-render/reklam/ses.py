@@ -88,12 +88,12 @@ a=int((SURE-35.6)*SR);t=np.arange(a)/SR
 for f,h,p in((4150,15.5,-.6),(4480,13.2,.6)):koy(35.6,np.sin(6.283*f*t)*np.clip(np.sin(6.283*h*t),0,1)**2*(np.sin(6.283*t/1.7+p)>-.3)*zarf(a,1.5,3),.0035,p)
 fx=yanki(fx,1.1,.16)
 # --- anlatım
-ZM=[float(x) for x in os.environ.get('ANLATIM','0.95,4.55,12.3,16.0,28.15,31.25,33.65,36.65,45.2').split(',')];an=np.zeros((N,2))
+ZM=[float(x) for x in os.environ.get('ANLATIM','0.95,4.55,12.3,16.0,28.15,31.25,33.65,36.65,45.2').split(',')];an=np.zeros((N,2));KAZ={a.split(':')[0]:float(a.split(':')[1]) for a in os.environ.get('KAZ','').split(',') if a}   # cümle vurguları
 for i,z in enumerate(ZM):
     fn=f"{KOK}/ses/{os.environ.get('SEC','sec')}/{i}.wav"
     if not os.path.exists(fn):print('anlatim yok',i);continue
     x,r=sf.read(fn);x=x if x.ndim==1 else x.mean(1);x=resample_poly(x,SR//100,r//100);k=np.where(np.abs(x)>.02*np.abs(x).max())[0];x=x[max(0,k[0]-1500):k[-1]+4000];x=sosfilt(butter(2,75,'high',fs=SR,output='sos'),x);al=sosfilt(butter(1,260,fs=SR,output='sos'),x);hv=sosfilt(butter(2,[2600,5200],'band',fs=SR,output='sos'),x);x=x+float(os.environ.get('SICAK','.18'))*al+.16*hv
-    e=np.sqrt(fftconvolve(x**2,np.ones(2400)/2400,'same'));x=x*(np.maximum(e,.02)/.1)**-float(os.environ.get('SIKI','.25'));x*=.165/np.sqrt((x[np.abs(x)>.02]**2).mean());i0=int(z*SR);x=x[:N-i0];an[i0:i0+len(x)]+=x[:,None]*.95;print(i,z,'->',round(z+len(x)/SR,2))
+    e=np.sqrt(fftconvolve(x**2,np.ones(2400)/2400,'same').clip(0));x=x*(np.maximum(e,.02)/.1)**-float(os.environ.get('SIKI','.25'));x*=.165/np.sqrt((x[np.abs(x)>.02]**2).mean());i0=int(z*SR);x=x[:N-i0]*KAZ.get(str(i),1.);an[i0:i0+len(x)]+=x[:,None]*.95;print(i,z,'->',round(z+len(x)/SR,2))
 an=yanki(an,.9,.10)
 e=np.sqrt(fftconvolve((an**2).mean(1),np.ones(9600)/9600,'same').clip(0));dk=1-.55*np.clip(e/.05,0,1);dk=fftconvolve(dk,np.ones(12000)/12000,'same')
 mx=muz*dk[:,None]+fx+an;son=np.interp(T,[0,.02,SURE-1.3,SURE],[0,1,1,0]);mx*=son[:,None];mx=np.tanh(mx*1.45)/1.0;mx*=.89/np.abs(mx).max();sf.write(OUT,mx[:int(SURE*SR)],SR,subtype='PCM_16')
