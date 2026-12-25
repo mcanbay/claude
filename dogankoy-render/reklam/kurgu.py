@@ -47,10 +47,11 @@ class Tuval:
         if len(P)<2 or a<=0:return
         s.c.set_source_rgba(*r,a);s.c.set_line_width(w);s.c.move_to(*P[0]);[s.c.line_to(*p) for p in P[1:]];s.c.stroke()
     def nokta(s,p,r,k,a=1.):s.c.set_source_rgba(*k,a);s.c.arc(p[0],p[1],r,0,7);s.c.fill()
-    def yazi(s,t,x,y,b,r,a=1.,font='Inter Display',kal=cairo.FONT_WEIGHT_NORMAL,ara=0,hiza=.5,ilerle=1.):
+    def yazi(s,t,x,y,b,r,a=1.,font='Inter Display',kal=cairo.FONT_WEIGHT_NORMAL,ara=0,hiza=.5,ilerle=1.,cep=None):
         c=s.c;c.select_font_face(font,cairo.FONT_SLANT_NORMAL,kal);c.set_font_size(b);w=[c.text_extents(q).x_advance+ara for q in t];X=x-hiza*(sum(w)-ara);n=len(t)
         for i,q in enumerate(t):
             k=sm(ilerle*(n+6)/6-i/6) if ilerle<1 else 1
+            if k>0 and cep:c.move_to(X,y);c.text_path(q);c.set_source_rgba(*cep,.16*a*k);[(c.set_line_width(v),c.stroke_preserve()) for v in(34,26,18,12,7)];c.new_path()
             if k>0:c.set_source_rgba(*r,a*k);c.move_to(X,y+(1-k)*b*.12);c.show_text(q)
             X+=w[i]
     def dizi(s):s.s.flush();a=np.ndarray((H,W,4),'u1',s.s.get_data()).astype('f4')/255;return a[...,2::-1],a[...,3:]
@@ -82,7 +83,7 @@ def s_cizgi(f):
         m=ysm((k*1.5*H*.9-(yy-y[None])-(gur(150,4)-.5)*420)/170)*(yy>y[None]-1)*sm(k*3);im=im*(1-m[...,None])+d['rgb']*doku()*m[...,None]
     t=Tuval();Q=kes_uz(P[100:],u);t.cizgi(Q,4.2,CZ);t.cizgi(kes_uz(P[:101][::-1],sm(ara(f,12,50))),4.2,CZ);h=Q[-1]
     if f<96:t.nokta(h,5.5+1.2*math.sin(f*.5) if u<1 else 5.5*(1-ara(f,86,95)),CZ,clamp(f/7))
-    return t.bindir(im)*VG
+    return t.bindir(im)*VG*1.04
 def s_arazi(f):
     d=exr(f'{KOK}/rk/arazi/{f:04d}.exr');a=d['a'][...,None];M=KA[f];g=np.clip((yy/(H*.36)),0,1)[...,None]
     mv=sm(ara(f,8,60));gok=KG*(1-.0*g)*(1-mv*(1-g)*.5)+np.array((.62,.72,.80))*mv*(1-g)*.5;im=d['rgb']*a+gok*(1-a)
@@ -96,20 +97,20 @@ def s_arazi(f):
             P,w=izdus(M,c*np.array([.001,.001,.0017])+(0,0,.004))
             if w.min()>.05 and (np.abs(P-(W/2,H/2)).min(0)<(1400,900)).all():t.cizgi(P,{'motorway':4.5,'primary':3.6,'secondary':3.,'tertiary':2.4}.get(s,1.5),INK,.62*k)
     # rota
-    u=ara(f,44,136);u=1-(1-u)**1.35
+    u=ara(f,40,130);u=1-(1-u)**1.6
     if u>0:
         P,w=izdus(M,kes_uz(C['rota'],u)*np.array([.001,.001,.0017])+(0,0,.006));ok=w>.08;P=P[ok]
         if len(P)>1:t.cizgi(P,11,(1,.97,.92),.55);t.cizgi(P,5.6,CZ);t.nokta(P[-1],10,(1,.97,.92),.8);t.nokta(P[-1],7,CZ)
-    m,_=izdus(M,np.array([[0,0,.145]]));m=m[0]
+    m,_=izdus(M,C['rota'][-1:]*np.array([.001,.001,.0017])+(0,0,.006));m=m[0]
     for q in(0,9):
         r=ara(f,136+q,164+q)
         if r>0:t.c.set_source_rgba(*CZ,(1-r)*.9);t.c.set_line_width(3);t.c.arc(*m,10+110*sm(r),0,7);t.c.stroke()
     im=t.bindir(im);y=ara(f,122,150)
     if y>0:
-        t=Tuval();a_=1-sm(ara(f,160,167));t.yazi('DOĞANKÖY MAHALLESİ',m[0]+40,m[1]-34,40,INK,a_,ara=9,hiza=0,ilerle=y);t.yazi('Nilüfer · Bursa',m[0]+42,m[1]+4,26,INK,.8*a_,ara=3,hiza=0,ilerle=y);im=t.bindir(im)
+        t=Tuval();a_=1-sm(ara(f,160,167));t.yazi('DOĞANKÖY MAHALLESİ',m[0]+40,m[1]-92,40,INK,a_,ara=9,hiza=0,ilerle=y,cep=tuple(KG*.96));t.yazi('Nilüfer · Bursa',m[0]+42,m[1]-54,26,INK,.8*a_,ara=3,hiza=0,ilerle=y,cep=tuple(KG*.96));im=t.bindir(im)
     b=ara(f,154,AR-1)
     if b>0:k=math.exp(1.25*b**1.7);im=buyut(im,k,m[0]/W,m[1]/H);im=im*(1-sm(b))+kagit()*sm(b)
-    return im*VG
+    return im*VG*1.04
 @functools.lru_cache(1)
 def plan_sira():
     O=[]
@@ -133,7 +134,7 @@ def s_maket(f):
         T=ara(f,MK+18,MK+98);g=s_gercek(f-MK);r=np.hypot(w[...,0]-78,(w[...,1]-181)*1.15)+w[...,2]*.9;r=np.where(z>2500,2600,r);R=2600**(T**.62)-1 if T<1 else 1e9
         q=np.log1p(r)-np.log1p(max(R,0))+(gur(120,6)-.5)*1.5;m=ysm(.5-q*2.4)[...,None];kn=np.exp(-(q*7)**2)[...,None]*(T<.98)*sm(T*8)
         im=im*(1-m)+g*m;im=im*(1-kn*.55)+np.array((1.,.95,.86))*kn*.55
-    return im*VG
+    return im*VG*(1.04-.04*ara(f,MK+18,MK+98))
 def s_gercek(f):
     a=jpg(f'{KOK}/vo/a_drone/{min(f,DR-1):04d}.jpg');return isle(a)
 def isle(a,s=1.06,k=.06):   # hafif renk düzeltme

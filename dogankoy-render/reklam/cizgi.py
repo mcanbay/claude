@@ -19,7 +19,11 @@ while h:
         if d+w<D.get(v,1e18):D[v]=d+w;on[v]=u;heapq.heappush(h,(d+w,v))
 a=min((k for k in D),key=lambda k:np.hypot(k[0]*2-7800,k[1]*2+7300));Y=[a]
 while Y[-1]!=b:Y.append(on[Y[-1]])
-R['rota']=np.array([ko[k] for k in Y])[:, :3];print('rota',len(Y),'nokta',R['rota'][0],round(D[a]))
+An={}
+for s_,c in YL:
+    for p in c:An.setdefault(tuple(np.round(p[:2]/2).astype(int)),set()).add(s_)
+while not An.get(Y[-1],set())&{'tertiary','secondary','primary'}:Y.pop()   # ana yolda dur: tek bir evi işaret etme
+R['rota']=np.array([ko[k] for k in Y])[:, :3];print('rota',len(Y),R['rota'][-1],'nokta',R['rota'][0],round(D[a]))
 R['yollar']=[(s,c) for s,c in YL if np.abs(c[:,:2]).max(1).min()<3500]
 # --- plan çizgileri
 d=np.load(MC);T=d['T'].astype(float);mat=d['mat'];L=[]
