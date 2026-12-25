@@ -19,7 +19,7 @@ def yol(f):
     p=h+R*Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)));return p,h,0.
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;c=bpy.data.cameras.new('k');k=bpy.data.objects.new('k',c);sc.collection.objects.link(k);sc.camera=k;c.clip_start=1;c.clip_end=6000;c.lens=32;c.sensor_width=36
 def kam(f):
-    p,h,_=yol(f);d=(h-p).normalized();y=Vector((0,0,1)) if abs(d.z)<.999 else Vector((0,1,0));y=(y-d*y.dot(d)).normalized();x=d.cross(y);k.location=p;k.rotation_mode='QUATERNION';k.rotation_quaternion=Matrix((x,y,-d)).transposed().to_quaternion()
+    p,h,_=yol(f);d=(h-p).normalized();y=Vector((0,0,1));y=(y-d*y.dot(d)).normalized();x=d.cross(y);k.location=p;k.rotation_mode='QUATERNION';k.rotation_quaternion=Matrix((x,y,-d)).transposed().to_quaternion()
 if KR=='yol':
     sc.render.resolution_x=1920;sc.render.resolution_y=1080;L=[]
     for f in range(N):
