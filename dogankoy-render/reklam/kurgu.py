@@ -167,7 +167,7 @@ def s_pencere(f):
     R=gruplar('pencere');g=1-.35*ara(f,0,PEN);L=R['gok']*np.float32(g*.95);Y={'salon':yan(f,53)*1.,'led':.0}
     for k,q in R.items():
         if k!='gok' and Y.get(k,0)>0:L=L+q*np.array((1.,.84,.62),'f4')*np.float32(.72*Y[k])
-    return buyut(ton(L,1.0),1.0+.10*sm(f/PEN),.55,.45)*VG
+    return buyut(ton(L,1.2),1.0+.10*sm(f/PEN),.55,.45)*VG
 def cadde_isik():
     r=np.random.default_rng(12);K=[k for k in sorted(gruplar('cadde')) if k[0] in'ABC' and k[1:2].isdigit()];r.shuffle(K);Z={'salon':-9}
     for i,k in enumerate(K):Z[k]=int(14+62*(i/len(K))**.8)
@@ -177,8 +177,8 @@ def s_cadde(f):
     for k,q in R.items():
         if k!='gok':
             y=yan(f,Z.get(k,60),k not in('led','dukkan','sokak','salon'))
-            if y>0:L=L+q*np.float32(y)
-    return buyut(ton(L,1.0),1.07-.07*sm(f/CAD),.3,.4)*VG
+            if y>0:L=L+q*np.array((1.,.95,.86) if k in('dukkan','sokak') else (1.,.86,.66),'f4')*np.float32(y)
+    return buyut(ton(L,1.4),1.07-.07*sm(f/CAD),.3,.4)*VG
 def s_son(f):
     g=np.array((.055,.075,.125));im=np.broadcast_to(g*(1.25-.5*(yy/H)[...,None]),(H,W,3))*doku()
     t=Tuval();S=C['siluet'];U=C['ufuk'];ol=11.2;x0,yb=W/2-78.5*ol,652
