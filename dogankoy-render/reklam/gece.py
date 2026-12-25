@@ -12,7 +12,7 @@ FG=[]
 for k in d:
     if not k.endswith('v'):continue
     n,a,i,_=k.split('|');me=bpy.data.meshes.new(k);me.from_pydata(d[k].tolist(),[],[[j for j in f if j>=0] for f in d[k[:-1]+'f'].tolist()]);me.materials.append(M[a] if a in M else M[n]);me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
-    o=bpy.data.objects.new(k,me);x,y,r={'anne':(82.1,179.95,166),'cocuk':(81.42,179.72,186)}[n];o.location=(x,y,Z+.012);o.rotation_euler=(0,0,math.radians(r));sc.collection.objects.link(o);FG.append(o)
+    o=bpy.data.objects.new(k,me);x,y,r={'anne':(81.9,179.95,128),'cocuk':(81.25,179.75,222)}[n];o.location=(x,y,Z+.012);o.rotation_euler=(0,0,math.radians(r));sc.collection.objects.link(o);FG.append(o)
 for o in bpy.data.collections['IC'].objects:   # tv ünitesi bu açıda figürleri örtüyor
     if o.type=='MESH' and 81.5<o.location.x<82.5 and 179.3<o.location.y<179.9:o.hide_render=True;print('gizlendi',o.name)
 def lamba(p,w,renk,boy):

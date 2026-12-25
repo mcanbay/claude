@@ -125,7 +125,7 @@ def s_maket(f):
     t=Tuval()
     for k,c,b,s in plan_sira():
         u=ara(f,b,b+s)
-        if u<=0:continue
+        if u<=.03:continue
         q=1-ara(f,b+s+4,b+s+26);r=tuple(np.array(INK)*(1-q)+np.array(CZ)*q);a={'duvar':1-.85*ara(f,70,120),'cam':.7*(1-ara(f,60,90))}.get(k,1-.55*ara(f,90,170))
         P,ww=izdus(M,kes_uz(c,sm(u)))
         if ww.min()>1:t.cizgi(P,{'yol':3.,'parsel':2.6,'duvar':2.4}.get(k,1.6),r,a*.95)
