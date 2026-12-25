@@ -22,6 +22,23 @@ python web_veri.py mc.npz model.bin          # web görüntüleyici verisi
 - `site/index.html` içindeki `/*PLAN*/` yerine `plan.json` içeriği konur; `img/`, `film.mp4` ve `model.json` (`{"b64": model.bin}`) aynı klasöre eklenir.
 - Çevre (ağaç, tepe, araç, mobilya) temsilidir. Kuzey yönü +Y kabul edilmiştir.
 
+## Reklam filmi (`reklam/`): "Çizgi, ev olur."
+
+51,5 saniye, 1920×1080, 24 kare/sn, 1236 kare. Tek bir çizgi Uludağ'ın siluetini çizer, gerçek yolları izleyip 7500 ada 5 parsele iner, sınırı dolaşır; plan maket olur, maket gerçeğe döner, gün geçer ve pencereler yanar.
+
+| Dosya | İş |
+|---|---|
+| `parsel.py` | modeli TKGM parsel sınırına oturtur (KML kullanıcıdan) |
+| `arazi.py`, `cizgi.py` | uydu görüntüsü ve yükseklikle arazi; çizginin yolu, parsel ve plan çizgileri |
+| `maket.py` | planın makete, maketin gerçeğe dönüşmesi |
+| `gun.py` | sabah salonu, öğlen havuzu, akşamüstü bahçesi |
+| `gece.py`, `insan.py` | akşam ışıkları ve penceredeki figürler |
+| `ses.py`, `seslendir.py` | müzik, efekt ve karışım; anlatıcı (VoxCPM2, yapay zekâ sesi) |
+| `kurgu.py`, `bitir.sh` | kareleri birleştirir, yazıları ekler; iki anlatıcıyla filmi yazar |
+
+- `gun.py` sahnelerinde kamera sabittir: ışığın hareketi 960 pikselde hesaplanır (`gun/<ad>_k`), ince ayrıntı üç tam çözünürlüklü kareden (`gun/<ad>`) eklenir.
+- Modelin parsele oturuşu en iyi eşleştirmedir (örtüşme 0,97; sınırda en büyük fark 4,9 m), aplikasyon ölçüsü değildir. Çevre, bitki ve figürler temsilidir.
+
 ## Yürünebilen gezinti (`gezinti/`)
 
 Sıra: `gez_geo.py` (örnek daireleri ayırır, kapıları açar) → `gez_isik.py` (2+1 ve 3+1 daireyi döşer, ışığını pişirir; `--mobilya` / `--kabuk` yalnız o parçayı yeniler) → `gez_varlik.py` (dokular, gökyüzü, ağaç resimleri) → `gez_paket.py … dis` ve `… daire` (web verisi). `gez.js` içindeki `__TOPLAM__`, üç `.json` dosyasının toplam bayt sayısıyla değiştirilir (`.bin` dosyaları `{"b64":"…"}` biçiminde JSON'a çevrilerek yayınlanır).
