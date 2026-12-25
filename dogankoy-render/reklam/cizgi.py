@@ -11,7 +11,8 @@ for s,c in YL:
     for a,b,p,q in zip(k,k[1:],c,c[1:]):
         if a!=b:d=np.hypot(*(p[:2]-q[:2]))*AG.get(s,1.6);g[a].append((b,d));g[b].append((a,d));ko[a]=p;ko[b]=q
 K=np.array(list(ko));P=K*2.;yak=lambda x,y:tuple(K[np.hypot(P[:,0]-x,P[:,1]-y).argmin()])
-b=yak(0,0);D={b:0};on={};h=[(0,b)]
+PJ=json.load(open(V+'/parsel.json'));PS=np.array(PJ['parsel']);PM=np.array(PJ['parsel_model']);md=lambda x,y:PS[0]+np.linalg.lstsq(PM[:-1]-PM[0],PS[:-1]-PS[0],rcond=None)[0].T@(np.array([x,y])-PM[0])
+b=yak(*md(62,155));D={b:0};on={};h=[(0,b)]
 while h:
     d,u=heapq.heappop(h)
     if d>D[u]:continue
@@ -19,12 +20,10 @@ while h:
         if d+w<D.get(v,1e18):D[v]=d+w;on[v]=u;heapq.heappush(h,(d+w,v))
 a=min((k for k in D),key=lambda k:np.hypot(k[0]*2-7800,k[1]*2+7300));Y=[a]
 while Y[-1]!=b:Y.append(on[Y[-1]])
-An={}
-for s_,c in YL:
-    for p in c:An.setdefault(tuple(np.round(p[:2]/2).astype(int)),set()).add(s_)
-while not An.get(Y[-1],set())&{'tertiary','secondary','primary'}:Y.pop()   # ana yolda dur: tek bir evi işaret etme
 R['rota']=np.array([ko[k] for k in Y])[:, :3];print('rota',len(Y),R['rota'][-1],'nokta',R['rota'][0],round(D[a]))
-R['yollar']=[(s,c) for s,c in YL if np.abs(c[:,:2]).max(1).min()<3500]
+zp=json.load(open(V+'/parsel_z.json'));g0=md(62,164.6);R['rota']=np.r_[R['rota'],[[*g0,zp]]]   # çizgi parsel sınırına değer, oradan sınırı dolaşır
+ps=Polygon(PS);k=ps.exterior;u0=k.project(__import__('shapely').geometry.Point(*g0));R['parsel']=np.array([[*k.interpolate((u0+t)%k.length).coords[0],zp] for t in np.linspace(0,k.length,500)]);R['parsel_model']=np.array([PM[0]+np.linalg.lstsq(PS[:-1]-PS[0],PM[:-1]-PM[0],rcond=None)[0].T@(q[:2]-PS[0]) for q in R['parsel']])
+R['yollar']=[(s,c) for s,c in YL if np.abs(c[:,:2]).max(1).min()<3500 and not LineString(c[:,:2]).intersects(ps.buffer(-2))]
 # --- plan çizgileri
 d=np.load(MC);T=d['T'].astype(float);mat=d['mat'];L=[]
 def sinir(kum):   # düz yüzeylerin dış sınırı

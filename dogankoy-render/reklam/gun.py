@@ -3,8 +3,10 @@ import sys,os,time
 A=sys.argv[:];sys.argv=A[:1]+A[1:4]+['x',A[5],A[6]];sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));import render as rr,bpy
 sc=rr.sc;W=int(A[5]);sc.render.resolution_x=W;sc.render.resolution_y=W*9//16;sc.cycles.samples=int(A[6]);sc.render.use_persistent_data=True
 rr.IS['salon']=('qwantani_late_afternoon_puresky',0,1.0,1.7,0)
+# Gerçek yön: modelin +y ekseni kuzeyden 29° doğuya bakıyor (resmi parsel) -> güneşin pusula açısı = 119 - az
 # ad: (kare sayısı, ışık, (güneş azimutu baş, son), (konum,hedef,lens,kaydırma), (pozlama baş, son))
-C={'salon':(84,'salon',(-100,-150),((83.0,183.2,15.35),(78.6,180.1,15.35),17,-.03),(1.5,1.5)),
+AZS=tuple(map(float,os.environ.get('AZS','-22,-66').split(',')))
+C={'salon':(84,'salon',AZS,((83.0,183.2,15.35),(78.6,180.1,15.35),17,-.03),(1.5,1.5)),
  'havuz':(66,'gunduz',(-30,-78),((73.3,172.3,2.1),(61.5,184.5,2.1),19,.15),(.35,.35)),
  'bahce':(84,'ikindi',(-108,-150),((23.5,168.0,1.7),(52,180,1.7),22,.16),(.45,.15))}
 if __name__=='__main__':

@@ -95,22 +95,21 @@ def s_arazi(f):
     if k>0:
         for s,c in C['yollar']:
             P,w=izdus(M,c*np.array([.001,.001,.0017])+(0,0,.004))
-            if w.min()>.05 and (np.abs(P-(W/2,H/2)).min(0)<(1400,900)).all():t.cizgi(P,{'motorway':4.5,'primary':3.6,'secondary':3.,'tertiary':2.4}.get(s,1.5),INK,.62*k)
+            if w.min()>.05 and (np.abs(P-(W/2,H/2)).min(0)<(1400,900)).all():t.cizgi(P,{'motorway':4.5,'primary':3.6,'secondary':3.,'tertiary':2.4}.get(s,1.5),INK,.62*k*(1-ara(f,146,164)))
     # rota
-    u=ara(f,40,130);u=1-(1-u)**1.6
+    u=ara(f,40,122);u=1-(1-u)**2.1
     if u>0:
         P,w=izdus(M,kes_uz(C['rota'],u)*np.array([.001,.001,.0017])+(0,0,.006));ok=w>.08;P=P[ok]
         if len(P)>1:t.cizgi(P,11,(1,.97,.92),.55);t.cizgi(P,5.6,CZ);t.nokta(P[-1],10,(1,.97,.92),.8);t.nokta(P[-1],7,CZ)
-    m,_=izdus(M,C['rota'][-1:]*np.array([.001,.001,.0017])+(0,0,.006));m=m[0]
-    for q in(0,9):
-        r=ara(f,136+q,164+q)
-        if r>0:t.c.set_source_rgba(*CZ,(1-r)*.9);t.c.set_line_width(3);t.c.arc(*m,10+110*sm(r),0,7);t.c.stroke()
-    im=t.bindir(im);y=ara(f,122,150)
-    if y>0:
-        t=Tuval();a_=1-sm(ara(f,160,167));t.yazi('DOĞANKÖY MAHALLESİ',m[0]+40,m[1]-92,40,INK,a_,ara=9,hiza=0,ilerle=y,cep=tuple(KG*.96));t.yazi('Nilüfer · Bursa',m[0]+42,m[1]-54,26,INK,.8*a_,ara=3,hiza=0,ilerle=y,cep=tuple(KG*.96));im=t.bindir(im)
-    b=ara(f,154,AR-1)
-    if b>0:k=math.exp(1.25*b**1.7);im=buyut(im,k,m[0]/W,m[1]/H);im=im*(1-sm(b))+kagit()*sm(b)
-    return im*VG*1.04
+    u=ara(f,121,152)
+    if u>0:   # çizgi, resmi parsel sınırını dolaşır
+        P,w=izdus(M,kes_uz(C['parsel'],sm(u))*np.array([.001,.001,.0017]));t.cizgi(P,9,(1,.97,.92),.6);t.cizgi(P,4.6,CZ)
+        if u<1:t.nokta(P[-1],10,(1,.97,.92),.8);t.nokta(P[-1],7,CZ)
+    return baslik(t.bindir(im),f)*VG*1.04
+def baslik(im,f):   # yer yazısı: haritadan makete kesintisiz geçer
+    y=ara(f,124,152);a=1-sm(ara(f,190,202))
+    if y<=0 or a<=0:return im
+    t=Tuval();k=tuple(KG*.96);t.yazi('DOĞANKÖY MAHALLESİ',112,150,46,INK,a,ara=10,hiza=0,ilerle=y,cep=k);t.yazi('7500 ada 5 parsel  ·  Nilüfer / Bursa',114,196,27,INK,.85*a,ara=2.5,hiza=0,ilerle=ara(f,132,158),cep=k);return t.bindir(im)
 @functools.lru_cache(1)
 def plan_sira():
     O=[]
@@ -129,7 +128,9 @@ def s_maket(f):
         q=1-ara(f,b+s+4,b+s+26);r=tuple(np.array(INK)*(1-q)+np.array(CZ)*q);a={'duvar':1-.85*ara(f,70,120),'cam':.7*(1-ara(f,60,90))}.get(k,1-.55*ara(f,90,170))
         P,ww=izdus(M,kes_uz(c,sm(u)))
         if ww.min()>1:t.cizgi(P,{'yol':3.,'parsel':2.6,'duvar':2.4}.get(k,1.6),r,a*.95)
+    if f<40:P,_=izdus(M,np.c_[C['parsel_model'],np.zeros(len(C['parsel_model']))]);t.cizgi(P,4.6,CZ,1-sm(ara(f,16,40)))
     im=t.bindir(im,np.clip(1-(w[...,2]-.12)/.25,0,1))
+    im=baslik(im,f+AR-14)
     if f>=MK+18:   # kâğıttan gerçeğe
         T=ara(f,MK+18,MK+98);g=s_gercek(f-MK);r=np.hypot(w[...,0]-78,(w[...,1]-181)*1.15)+w[...,2]*.9;r=np.where(z>2500,2600,r);R=2600**(T**.62)-1 if T<1 else 1e9
         q=np.log1p(r)-np.log1p(max(R,0))+(gur(120,6)-.5)*1.5;m=ysm(.5-q*2.4)[...,None];kn=np.exp(-(q*7)**2)[...,None]*(T<.98)*sm(T*8)
@@ -202,7 +203,7 @@ def s_son(f):
     t.yazi('DOĞANKÖY',W/2,800,96,(.97,.94,.89),1,font='Inter Display Light',ara=40,ilerle=ara(f,64,104))
     t.yazi('Çizgi, ev olur.',W/2,866,34,AMB,1,ara=2,ilerle=ara(f,88,118))
     k=sm(ara(f,104,128));t.yazi('Doğanköy Mahallesi  ·  7500 ada 5 parsel  ·  Nilüfer / Bursa',W/2,926,25,(.80,.84,.90),.95*k,ara=1.5)
-    t.yazi('Görüntüler bilgisayar canlandırmasıdır.  Uydu: Copernicus Sentinel-2 verisi 2025  ·  Harita: © OpenStreetMap katkıcıları, Overture Maps  ·  Yükseklik: Mapzen Terrain Tiles  ·  Ses: yapay zekâ',W/2,1040,15,(.62,.68,.78),.85*k,ara=.3)
+    t.yazi('Görüntüler bilgisayar canlandırmasıdır.  Uydu: Copernicus Sentinel-2 verisi 2025  ·  Harita: © OpenStreetMap katkıcıları, Overture Maps  ·  Parsel sınırı: TKGM  ·  Yükseklik: Mapzen Terrain Tiles  ·  Ses: yapay zekâ',W/2,1040,15,(.62,.68,.78),.85*k,ara=.3)
     return t.bindir(im)*(1-sm(ara(f,SON-16,SON-1)))
 FN={a:globals()['s_'+a] for a,_,_ in G}
 def kare(n):

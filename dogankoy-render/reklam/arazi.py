@@ -14,11 +14,20 @@ def cr(P,t):
     n=len(P)-1;x=min(max(t,0)*n,n-1e-6);i=int(x);u=x-i;g=lambda j:P[max(0,min(n,j))];a,b,c,d=map(Vector,(g(i-1),g(i),g(i+1),g(i+2)))
     return .5*((2*b)+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u**3)
 sm=lambda t:t*t*(3-2*t)
-c=bpy.data.cameras.new('k');k=bpy.data.objects.new('k',c);sc.collection.objects.link(k);sc.camera=k;c.clip_start=.01;c.clip_end=200;c.lens=30
+# --- parsel: uçuş, maketin ilk karesiyle birebir aynı bakışta biter (resmi sınıra oturan konum ve dönüş)
+PJ=json.load(open(V+'/parsel.json'));r_=math.radians(PJ['p'][2]);ZP=float(gaussian_filter(H,1.0)[int((N1-ny-PJ['p'][1])/30),int((PJ['p'][0]+ex-E0)/30)])
+md=lambda x,y:((PJ['p'][0]+(x-78)*math.cos(r_)-(y-180)*math.sin(r_))*K,(PJ['p'][1]+(x-78)*math.sin(r_)+(y-180)*math.cos(r_))*K)
+CP=Vector((*md(76,179.5),ZP*K*DZ));QS=Matrix(((math.cos(r_),-math.sin(r_),0),(math.sin(r_),math.cos(r_),0),(0,0,1))).to_quaternion()
+c=bpy.data.cameras.new('k');k=bpy.data.objects.new('k',c);sc.collection.objects.link(k);sc.camera=k;c.clip_start=.005;c.clip_end=200;c.lens=30
 def kam(f):
     t=sm(min(1,f/(N-1)));p,h=cr(P,t),cr(T,t);d=(h-p).normalized();k.location=p
     a=math.radians(130*(1-sm(min(1,max(0,(t-.45)/.55)))));y=Vector((math.sin(a),math.cos(a),0))+Vector((0,0,1));y=(y-d*y.dot(d)).normalized();x=d.cross(y)   # dalarken kuzey yukarı gelecek şekilde döner
-    k.rotation_mode='QUATERNION';k.rotation_quaternion=Matrix((x,y,-d)).transposed().to_quaternion();return t
+    k.rotation_mode='QUATERNION';k.rotation_quaternion=Matrix((x,y,-d)).transposed().to_quaternion()
+    b=sm(min(1,max(0,(f-86)/66)))
+    if b>0:
+        v=k.location-CP;hs=(126-.25*(f-154))*30/32*K;z_=math.exp((1-b)*math.log(v.z)+b*math.log(hs));q=z_/v.z;k.location=CP+Vector((v.x*q*(1-b),v.y*q*(1-b),z_));k.rotation_quaternion=k.rotation_quaternion.slerp(QS,b)
+    return t
+if KR=='yol':print('ZP',ZP);json.dump(ZP,open(V+'/parsel_z.json','w'))
 if KR=='yol':   # 2B çizim için kamera matrisleri
     from bpy_extras.object_utils import world_to_camera_view
     sc.render.resolution_x=1920;sc.render.resolution_y=1080;L=[]
@@ -72,7 +81,10 @@ def mal(ad,arazi):
     kg=mix(ciz,KG,(.16,.2,.3));L.new(mix(msk,kg,hs.outputs[0]),b.inputs[0]);return mt
 DAG=(16.,-13.)
 AR=mal('arazi',True);BN=mal('bina',False);agi('arazi',xy,F,AR).data.polygons.foreach_set('use_smooth',np.ones(len(F),bool))
-S=np.load(V+'/sehir.npy');S=S*np.array([K,K,K*DZ],'f4');agi('sehir',S.reshape(-1,3),np.arange(len(S)*3).reshape(-1,3),BN)
+S=np.load(V+'/sehir.npy')
+import shapely
+_m=S.mean(1);S=S[~shapely.contains_xy(shapely.Polygon(PJ['parsel']),_m[:,0],_m[:,1])]   # parselin üstü boş: proje buraya oturacak
+S=S*np.array([K,K,K*DZ],'f4');agi('sehir',S.reshape(-1,3),np.arange(len(S)*3).reshape(-1,3),BN)
 # --- ışık + pus
 s=bpy.data.lights.new('g','SUN');s.energy=2.7;s.color=(1,.93,.82);s.angle=.02;so=bpy.data.objects.new('g',s);so.rotation_euler=(math.radians(58),0,math.radians(-58));sc.collection.objects.link(so)
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.86,.9,1,1);w.node_tree.nodes['Background'].inputs[1].default_value=.40
@@ -86,5 +98,5 @@ for q in KR.split(','):
 for f in L:
     fn=os.path.abspath(f'{OUT}/{f:04d}.exr')
     if os.path.exists(fn):continue
-    z=time.time();t=kam(f);AR.node_tree.nodes['yay'].outputs[0].default_value=-6+44*min(1,f/62)**1.3;AR.node_tree.nodes['sil'].outputs[0].default_value=-1.5+4.4*sm(min(1,max(0,(f-98)/44)))
+    z=time.time();t=kam(f);AR.node_tree.nodes['yay'].outputs[0].default_value=-6+44*min(1,f/62)**1.3;AR.node_tree.nodes['sil'].outputs[0].default_value=-1.5+4.4*sm(min(1,max(0,(f-84)/46)))
     sc.frame_set(f);sc.render.filepath=fn;bpy.ops.render.render(write_still=True);print('KARE',f,round(time.time()-z,1),flush=True)
