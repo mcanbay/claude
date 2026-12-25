@@ -140,9 +140,18 @@ def s_gercek(f):
     a=jpg(f'{KOK}/vo/a_drone/{min(f,DR-1):04d}.jpg');return isle(a)
 def isle(a,s=1.06,k=.06):   # hafif renk düzeltme
     a=np.clip(a,0,1);g=a.mean(-1,keepdims=True);a=g+(a-g)*s;a=a+k*(a-a*a)*(a-.5)*4;return a*np.array((1.012,1.,.975))
+@functools.lru_cache(2)
+def ayrinti(ad):   # sabit kamera: tam çözünürlüklü ana karelerdeki ince ayrıntı / aynı karenin küçük hali
+    R=[]
+    for x in sorted(glob.glob(f'{KOK}/gun/{ad}/*.png')):
+        y=f'{KOK}/gun/{ad}_k/{os.path.basename(x)}'
+        if os.path.exists(y):R.append((jpg(x)+.02)/(jpg(y)+.02))
+    if not R:return 1.
+    R=np.log(np.clip(np.stack(R),.4,2.5));return np.exp(np.median(R,0)) if len(R)>2 else np.exp(np.take_along_axis(R,np.abs(R).argmin(0)[None],0)[0])
+def gunkare(ad,i):return np.clip((jpg(f'{KOK}/gun/{ad}_k/{i:04d}.png')+.02)*ayrinti(ad)-.02,0,1)
 def gun(ad,n,f,k0,k1,cx,cy):
-    F=sorted(int(os.path.basename(x)[:4]) for x in glob.glob(f'{KOK}/gun/{ad}/*.png'));i=max([q for q in F if q<=f]);j=min([q for q in F if q>=f],default=i);a=jpg(f'{KOK}/gun/{ad}/{i:04d}.png')
-    if j!=i:t=(f-i)/(j-i);a=np.sqrt(a*a*(1-t)+jpg(f'{KOK}/gun/{ad}/{j:04d}.png')**2*t)
+    F=sorted(int(os.path.basename(x)[:4]) for x in glob.glob(f'{KOK}/gun/{ad}_k/*.png'));i=max([q for q in F if q<=f]);j=min([q for q in F if q>=f],default=i);a=gunkare(ad,i)
+    if j!=i:t=(f-i)/(j-i);a=np.sqrt(a*a*(1-t)+gunkare(ad,j)**2*t)
     return buyut(isle(a),k0+(k1-k0)*f/n,cx,cy)*VG
 s_salon=lambda f:gun('salon',SAL,f,1.0,1.06,.35,.6)
 s_havuz=lambda f:gun('havuz',HAV,f,1.06,1.0,.6,.7)
@@ -189,7 +198,7 @@ def s_son(f):
     for i in range(len(X)):
         if i and abs(Yk[i]-Yk[i-1])>6:P.append((X[i],Yk[i-1]))
         P.append((X[i],Yk[i]))
-    P+=[(X[-1],yb),(W,yb)];P=np.array(P,float);t.c.move_to(*P[0]);[t.c.line_to(*q) for q in P];t.c.line_to(W,H);t.c.line_to(0,H);t.c.close_path();t.c.set_source_rgba(.052,.068,.112,1);t.c.fill();u=ara(f,8,92);u=.4*u+.6*sm(u);Q=kes_uz(P,u)
+    P+=[(X[-1],yb),(W,yb)];P=np.array(P,float);t.c.move_to(*P[0]);[t.c.line_to(*q) for q in P];t.c.line_to(W,H);t.c.line_to(0,H);t.c.close_path();t.c.set_source_rgba(.052,.068,.112,sm(ara(f,78,100)));t.c.fill();u=ara(f,8,92);u=.4*u+.6*sm(u);Q=kes_uz(P,u)
     for w,a in((22,.06),(12,.12),(4,1.)):t.cizgi(Q,w,AMB,a)
     if u<1:t.nokta(Q[-1],16,AMB,.25);t.nokta(Q[-1],6,(1,.9,.7))
     # pencereler: yer yer yanan ışıklar
